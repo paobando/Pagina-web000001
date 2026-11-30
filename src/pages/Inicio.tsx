@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Book, Database, FileText, Calendar, Info, ArrowRight, Newspaper, Bookmark, Users, Globe, GraduationCap, ChevronDown, Lightbulb, Video, Sparkles, ExternalLink, DoorOpen, Smile } from 'lucide-react';
+import { Search, Book, Database, FileText, Calendar, ArrowRight, Newspaper, GraduationCap, ChevronDown, Video, Sparkles, DoorOpen, Clock } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { SectionReveal } from '../components/UI';
@@ -21,12 +21,16 @@ import colibri from '../assets/territorio/colibri.svg';
 /* Regla: máximo 3 ítems por bloque curado para no saturar.           */
 /* ------------------------------------------------------------------ */
 
-const QUICK_LINKS = [
-  { label: 'Bases de datos', path: '/bases-de-datos' },
-  { label: 'Catálogo físico', path: '/catalogo-publico' },
-  { label: 'Repositorio', path: '/repositorio-academico' },
-  { label: 'Salas de estudio', path: '/reserva-de-salas' },
+// Accesos de tarea bajo el buscador (como los "quick links" de LAPL): verbos, no destinos.
+const TASK_LINKS = [
+  { label: 'Mi cuenta', path: '/login' },
+  { label: 'Renovar préstamos', path: '/prestamo-de-material-impreso' },
+  { label: 'Reservar sala', path: '/reserva-de-salas' },
+  { label: 'Pregúntale a un bibliotecario', path: '/contacto' },
 ];
+
+// Horario de atención (mismo que el pie de página). 0 = domingo.
+const HOURS: Record<number, string | null> = { 0: null, 1: '7:00 a.m. – 9:00 p.m.', 2: '7:00 a.m. – 9:00 p.m.', 3: '7:00 a.m. – 9:00 p.m.', 4: '7:00 a.m. – 9:00 p.m.', 5: '7:00 a.m. – 9:00 p.m.', 6: '8:00 a.m. – 5:00 p.m.' };
 
 type Pillar = 'investigacion' | 'creatividad' | 'cultura';
 
@@ -39,20 +43,43 @@ const PILLARS: Record<Pillar, { label: string; bar: string; dot: string; chipDar
 
 type CardItem = { title: string; description: string; path: string; icon: React.ReactNode; externalUrl?: string; pillar?: Pillar };
 
-const ESSENTIAL_TOOLS: CardItem[] = [
-  { pillar: 'investigacion', title: 'Bases de datos', icon: <Database className="w-5 h-5" />, path: '/bases-de-datos', description: 'Contenidos digitales y revistas científicas indexadas.', externalUrl: 'https://basesdedatos.icesi.edu.co' },
-  { pillar: 'investigacion', title: 'Catálogo público', icon: <Book className="w-5 h-5" />, path: '/catalogo-publico', description: 'Libros físicos, revistas y material impreso.', externalUrl: 'https://biblioteca-opac.icesi.edu.co' },
-  { pillar: 'investigacion', title: 'Repositorio', icon: <FileText className="w-5 h-5" />, path: '/repositorio-academico', description: 'Tesis y producción académica icesista.', externalUrl: 'https://repository.icesi.edu.co' },
-  { pillar: 'creatividad', title: 'Reserva de salas', icon: <DoorOpen className="w-5 h-5" />, path: '/reserva-de-salas', description: 'Espacios individuales y grupales.', externalUrl: 'https://salas.icesi.edu.co' },
-  { pillar: 'investigacion', title: 'Formación y asesoría', icon: <GraduationCap className="w-5 h-5" />, path: '/formacion-y-asesoria', description: 'Talleres de búsqueda y citación APA.' },
-  { pillar: 'cultura', title: 'Cultura y creatividad', icon: <Sparkles className="w-5 h-5" />, path: '/cultura-y-creatividad', description: 'Clubes, cineforo, vinilos y eventos.' },
+// 02 · Lee, consulta y toma prestado: tres puertas grandes, máximo 3 enlaces cada una.
+const BORROW_DOORS: { pillar: Pillar; title: string; description: string; path: string; icon: React.ReactNode; links: { label: string; path: string }[] }[] = [
+  {
+    pillar: 'investigacion', title: 'Libros y colección física', icon: <Book className="w-6 h-6" />, path: '/catalogo-publico',
+    description: 'Busca en el catálogo, pide prestado y, si no lo tenemos, lo traemos de otra universidad.',
+    links: [
+      { label: 'Catálogo público', path: '/catalogo-publico' },
+      { label: 'Préstamo de material impreso', path: '/prestamo-de-material-impreso' },
+      { label: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario' },
+    ],
+  },
+  {
+    pillar: 'investigacion', title: 'Biblioteca digital', icon: <Database className="w-6 h-6" />, path: '/recursos-de-informacion',
+    description: 'Bases de datos, libros electrónicos y la producción académica Icesi, desde donde estés.',
+    links: [
+      { label: 'Bases de datos', path: '/bases-de-datos' },
+      { label: 'Libros electrónicos', path: '/libros-electronicos' },
+      { label: 'Repositorio académico', path: '/repositorio-academico' },
+    ],
+  },
+  {
+    pillar: 'creatividad', title: 'Equipos y espacios', icon: <DoorOpen className="w-6 h-6" />, path: '/servicios-y-prestamos',
+    description: 'Salas para estudiar o crear en grupo, portátiles y otros recursos para llevar.',
+    links: [
+      { label: 'Reserva de salas', path: '/reserva-de-salas' },
+      { label: 'Portátiles y recursos móviles', path: '/prestamo-de-recursos-moviles' },
+      { label: 'Todos los servicios', path: '/servicios-y-prestamos' },
+    ],
+  },
 ];
 
+// Perfiles: ya no son una sección; viven en una línea "Yo soy…" bajo el buscador (y en el menú).
 const PROFILES = [
-  { label: 'Estudiantes', icon: <Users className="w-10 h-10" strokeWidth={1.25} />, path: '/yo-soy/estudiante', hint: 'Ingresar al panel' },
-  { label: 'Profesores', icon: <Smile className="w-10 h-10" strokeWidth={1.25} />, path: '/yo-soy/profesor', hint: 'Ingresar al panel' },
-  { label: 'Graduados', icon: <GraduationCap className="w-10 h-10" strokeWidth={1.25} />, path: '/yo-soy/graduado', hint: 'Ingresar al panel' },
-  { label: 'Visitantes', icon: <Globe className="w-10 h-10" strokeWidth={1.25} />, path: '/la-biblioteca', hint: 'Horarios y acceso' },
+  { label: 'Estudiante', path: '/yo-soy/estudiante' },
+  { label: 'Profesor', path: '/yo-soy/profesor' },
+  { label: 'Graduado', path: '/yo-soy/graduado' },
+  { label: 'Visitante', path: '/la-biblioteca' },
 ];
 
 // Los tres pisos del documento "Territorio de saberes": cada piso es un elemento y se asocia a un pilar.
@@ -78,11 +105,11 @@ const THEME_OF_MONTH = {
   ],
 };
 
-// Cierre "Sigue explorando": tres puertas distintas a lo ya visto en la página.
-const KEEP_EXPLORING: CardItem[] = [
-  { title: 'Formación y asesoría', description: 'Aprende a buscar, evaluar y citar fuentes con el equipo de la biblioteca.', path: '/formacion-y-asesoria', icon: <Lightbulb className="w-5 h-5" /> },
-  { title: 'Préstamo interbibliotecario', description: '¿No tenemos el libro? Lo pedimos a otra universidad por ti.', path: '/prestamo-interbibliotecario', icon: <Globe className="w-5 h-5" /> },
-  { title: 'Guías y tutoriales', description: 'Paso a paso para sacarle provecho a cada recurso.', path: '/guias-y-tutoriales', icon: <Info className="w-5 h-5" /> },
+// 07 · Motivos de orgullo: lo que la biblioteca hace posible, contado como logro (sin cifras inventadas).
+const PRIDE: { pillar: Pillar; text: string; cta: string; path: string }[] = [
+  { pillar: 'investigacion', text: 'Te enseñamos a buscar, evaluar y citar fuentes, en talleres y asesorías uno a uno.', cta: 'Formación y asesoría', path: '/formacion-y-asesoria' },
+  { pillar: 'creatividad', text: '¿No tenemos el libro? Lo pedimos a otra universidad por ti, sin costo.', cta: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario' },
+  { pillar: 'cultura', text: 'Las tesis y la investigación Icesi quedan abiertas para cualquiera, en el repositorio.', cta: 'Repositorio académico', path: '/repositorio-academico' },
 ];
 
 // Colores de chip por tipo de evento (color al 10% de fondo, como en el prototipo).
@@ -102,43 +129,6 @@ function Eyebrow({ n, children, dark = false, className = '' }: { n?: string; ch
     </p>
   );
 }
-
-/** Tarjeta del prototipo: blanca, recta, sombra suave, ícono en cuadro gris, título + línea + descripción. */
-const ToolCard: React.FC<{ item: CardItem }> = ({ item }) => {
-  return (
-    <div className="group relative bg-white shadow-card hover:shadow-lg transition-shadow p-6 flex flex-col gap-6 h-full">
-      {item.pillar && <span className={`absolute top-0 inset-x-0 h-1 ${PILLARS[item.pillar].bar}`} aria-hidden="true" />}
-      <span className="w-[52px] h-[52px] bg-brand-border/20 text-brand-gray flex items-center justify-center group-hover:bg-brand-blue group-hover:text-white transition-colors">
-        {item.icon}
-      </span>
-      <div className="flex flex-col gap-4 opacity-60 group-hover:opacity-100 transition-opacity flex-grow">
-        <div className="flex flex-col gap-[11px]">
-          {item.pillar && (
-            <span className="inline-flex items-center gap-1.5 text-xs text-black">
-              <img src={PILLARS[item.pillar].symbol} alt="" className="w-4 h-4" />
-              {PILLARS[item.pillar].label}
-            </span>
-          )}
-          <Link to={item.path} className="text-lg font-bold leading-[1.3] text-black after:absolute after:inset-0">
-            {item.title}
-          </Link>
-          <span className="h-px w-full bg-black/60" />
-        </div>
-        <p className="text-sm md:text-base leading-[1.3] text-black">{item.description}</p>
-      </div>
-      {item.externalUrl && (
-        <a
-          href={item.externalUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative z-10 self-start inline-flex items-center gap-1 text-xs font-bold text-brand-blue hover:underline"
-        >
-          Ir al servicio <ExternalLink className="w-3 h-3" />
-        </a>
-      )}
-    </div>
-  );
-};
 
 export default function Inicio() {
   const navigate = useNavigate();
@@ -177,11 +167,14 @@ export default function Inicio() {
     { id: 2, title: 'Horarios especiales por temporada de exámenes', date: '25 abril, 2026', category: 'Servicios', excerpt: 'Para apoyar el estudio intensivo del cierre de semestre, la biblioteca amplía su horario nocturno.' },
   ];
 
-  const events = [
-    { id: 1, title: 'Taller: Citación Normas APA 7ma edición', date: '22', month: 'abril', time: '10:00 AM - 12:00 PM', type: 'Formación' },
-    { id: 2, title: 'Club de lectura: Voces Latinoamericanas', date: '24', month: 'abril', time: '04:00 PM - 05:30 PM', type: 'Cultura' },
-    { id: 3, title: 'Webinar: Estrategias de búsqueda avanzada', date: '28', month: 'abril', time: '02:00 PM - 03:30 PM', type: 'Virtual' },
+  // Agenda por pilar: el próximo evento de cada piso (ids = los de Agenda.tsx).
+  const pillarEvents: { pillar: Pillar; id: number; title: string; date: string; month: string; time: string }[] = [
+    { pillar: 'investigacion', id: 1, title: 'Taller: Citación Normas APA 7ma edición', date: '22', month: 'mayo', time: '10:00 a.m.' },
+    { pillar: 'creatividad', id: 4, title: 'Exposición: Patrimonio del Valle', date: '2', month: 'junio', time: '8:00 a.m.' },
+    { pillar: 'cultura', id: 2, title: 'Club de lectura: Voces Latinoamericanas', date: '24', month: 'mayo', time: '4:00 p.m.' },
   ];
+
+  const today = HOURS[new Date().getDay()];
 
   return (
     <div className="flex flex-col">
@@ -199,12 +192,12 @@ export default function Inicio() {
               <span className="font-extralight">Territorio de saberes</span>
             </p>
             <h1 className="text-[34px] sm:text-5xl md:text-[56px] font-bold text-brand-gray leading-[1.15] mb-5 text-balance">
-              <span className="underline decoration-aire decoration-[3px] underline-offset-[8px]">Investigación</span>,{' '}
-              <span className="underline decoration-tierra decoration-[3px] underline-offset-[8px]">cultura</span> y{' '}
-              <span className="underline decoration-agua decoration-[3px] underline-offset-[8px]">creatividad</span>, abiertas a todos.
+              ¿Qué quieres encontrar hoy?
             </h1>
-            <p className="text-lg md:text-xl font-extralight leading-[1.3] text-brand-gray max-w-xl mb-8">
-              Cuatro elementos, cuatro maneras de aprender y un Valle que nos inspira a crecer.
+            <p className="text-lg md:text-xl font-extralight leading-[1.4] text-brand-gray max-w-xl mb-8">
+              <span className="underline decoration-aire decoration-2 underline-offset-[6px]">Investigación</span>,{' '}
+              <span className="underline decoration-tierra decoration-2 underline-offset-[6px]">cultura</span> y{' '}
+              <span className="underline decoration-agua decoration-2 underline-offset-[6px]">creatividad</span>, abiertas a todos.
             </p>
 
           <motion.div
@@ -276,13 +269,31 @@ export default function Inicio() {
               </button>
             </form>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-brand-muted mr-1">Accesos rápidos:</span>
-              {QUICK_LINKS.map(({ label, path }) => (
-                <Link key={path} to={path} className="chip bg-brand-light text-brand-gray border border-brand-border hover:bg-agua hover:text-white hover:border-agua transition-colors">
-                  {label}
-                </Link>
+            <ul className="mt-4 grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+              {TASK_LINKS.map(({ label, path }) => (
+                <li key={path}>
+                  <Link to={path} className="h-10 px-3.5 flex items-center justify-between sm:justify-start gap-1.5 text-sm font-bold text-brand-gray bg-brand-light border border-brand-border hover:bg-agua hover:text-white hover:border-agua transition-colors">
+                    {label} <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  </Link>
+                </li>
               ))}
+            </ul>
+
+            <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-6 gap-y-2 text-sm text-brand-gray">
+              <span className="inline-flex items-center gap-2">
+                <Clock className="w-4 h-4 text-brand-muted" />
+                {today ? <><span className="font-bold">Abierto hoy</span> {today}</> : <span className="font-bold">Hoy cerrado</span>}
+                <Link to="/la-biblioteca" className="text-brand-blue underline underline-offset-4 hover:text-black">Horarios</Link>
+              </span>
+              <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="text-brand-muted">Yo soy:</span>
+                {PROFILES.map((p, i) => (
+                  <React.Fragment key={p.path}>
+                    {i > 0 && <span className="text-brand-border" aria-hidden="true">·</span>}
+                    <Link to={p.path} className="font-bold hover:text-agua transition-colors">{p.label}</Link>
+                  </React.Fragment>
+                ))}
+              </span>
             </div>
           </motion.div>
           </div>
@@ -292,23 +303,52 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* 02 · Lo esencial */}
-      <SectionReveal className="bg-brand-light py-16 md:py-20">
+      {/* 02 · Lee, consulta y toma prestado — tres puertas + títulos del tema del mes */}
+      <section className="bg-brand-light pt-16 md:pt-20">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="max-w-3xl mb-10 md:mb-12">
             <Eyebrow n="02">Lo esencial</Eyebrow>
             <h2 className="section-title">
-              Herramientas para tu <span className="text-brand-purple">éxito</span>
+              Lee, consulta y <span className="text-brand-purple">toma prestado</span>
             </h2>
-            <p className="eyebrow text-brand-gray mt-4 !text-base md:!text-xl">
-              Lo que más usa la comunidad Icesi para estudiar, investigar y crear.
-            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 xl:gap-6">
-            {ESSENTIAL_TOOLS.map((item) => <ToolCard key={item.path} item={item} />)}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 xl:gap-6">
+            {BORROW_DOORS.map((d) => (
+              <div key={d.path} className="group relative bg-white shadow-card hover:shadow-lg transition-shadow flex flex-col">
+                <span className={`absolute top-0 inset-x-0 h-1 ${PILLARS[d.pillar].bar}`} aria-hidden="true" />
+                <div className="p-6 md:p-8 flex flex-col gap-4 flex-grow">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="w-[52px] h-[52px] bg-brand-border/20 text-brand-gray flex items-center justify-center group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                      {d.icon}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs text-black/70">
+                      <img src={PILLARS[d.pillar].symbol} alt="" className="w-4 h-4" />
+                      {PILLARS[d.pillar].label}
+                    </span>
+                  </div>
+                  <Link to={d.path} className="text-2xl font-bold leading-[1.2] text-black hover:text-brand-blue transition-colors">{d.title}</Link>
+                  <p className="text-base leading-[1.35] text-black/70">{d.description}</p>
+                </div>
+                <ul className="border-t border-brand-border">
+                  {d.links.map((l) => (
+                    <li key={l.path}>
+                      <Link to={l.path} className="group/l flex items-center justify-between gap-4 px-6 md:px-8 py-3 border-b border-brand-border last:border-b-0 text-sm font-bold text-brand-gray hover:text-brand-blue hover:bg-brand-light transition-colors">
+                        {l.label} <ArrowRight className="w-4 h-4 shrink-0 group-hover/l:translate-x-1 transition-transform" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
-      </SectionReveal>
+        <BookSlider
+          className="pt-14 pb-16 md:pb-20"
+          eyebrow={<p className="eyebrow text-brand-gray">Para leer este mes</p>}
+          title={<>Títulos <span className="text-brand-blue">destacados</span></>}
+          description="Novedades, recomendados del tema del mes y lo más pedido por la comunidad."
+        />
+      </section>
 
       {/* 03 · Tema del mes — spotlight curado: 1 protagonista + 2 pasos */}
       <SectionReveal className="bg-white py-16 md:py-20">
@@ -354,100 +394,11 @@ export default function Inicio() {
         </div>
       </SectionReveal>
 
-      {/* 04 · Lee */}
-      <BookSlider eyebrow={<Eyebrow n="04">Colección destacada</Eyebrow>} />
-
-      {/* 05 · Participa — noticias + agenda */}
-      <SectionReveal className="bg-white py-16 md:py-20 border-t border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* Noticias */}
-          <div className="lg:col-span-7 flex flex-col gap-8">
-            <div className="flex items-end justify-between gap-4 pb-8 border-b border-brand-border">
-              <div>
-                <Eyebrow n="05">Lo más reciente</Eyebrow>
-                <h2 className="section-title">Noticias y actualidad</h2>
-              </div>
-              <Link to="/noticias-y-novedades" className="shrink-0 inline-flex items-center gap-1 text-base text-black hover:text-brand-blue transition-colors">
-                Ver todas <ArrowRight className="w-[18px] h-[18px]" />
-              </Link>
-            </div>
-
-            <Link to={`/noticia/${news[0].id}`} className="group flex flex-col gap-6">
-              <div className="relative aspect-[797/424] bg-brand-gray flex items-center justify-center overflow-hidden">
-                <span className="text-white/20 font-bold text-xl md:text-2xl">Imagen destacada</span>
-                <span className="chip absolute bottom-6 right-6 bg-fuego text-black font-bold">Destacada</span>
-              </div>
-              <div className="flex flex-col gap-3.5 py-4">
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex items-center gap-2 text-lg font-bold text-brand-blue">{NEWS_PILLAR[news[0].category] && <span className={`w-2.5 h-2.5 ${PILLARS[NEWS_PILLAR[news[0].category]!].dot}`} title={PILLARS[NEWS_PILLAR[news[0].category]!].label} />}{news[0].category}</span>
-                  <span className="text-sm text-brand-muted">•</span>
-                  <span className="text-sm text-brand-muted">{news[0].date}</span>
-                </div>
-                <h3 className="text-2xl md:text-[32px] font-bold leading-[1.3] text-brand-gray group-hover:text-brand-blue transition-colors">{news[0].title}</h3>
-                <p className="text-base leading-[1.3] text-brand-gray">{news[0].excerpt}</p>
-              </div>
-            </Link>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-              {news.slice(1).map((item) => (
-                <Link key={item.id} to={`/noticia/${item.id}`} className="group flex flex-col gap-3.5 py-4 border-t border-brand-border">
-                  <div className="flex items-center gap-4">
-                    <span className="inline-flex items-center gap-2 text-lg font-bold text-brand-blue">{NEWS_PILLAR[item.category] && <span className={`w-2.5 h-2.5 ${PILLARS[NEWS_PILLAR[item.category]!].dot}`} title={PILLARS[NEWS_PILLAR[item.category]!].label} />}{item.category}</span>
-                    <span className="text-sm text-brand-muted">•</span>
-                    <span className="text-sm text-brand-muted">{item.date}</span>
-                  </div>
-                  <h3 className="text-xl md:text-2xl font-bold leading-[1.3] text-brand-gray group-hover:text-brand-blue transition-colors">{item.title}</h3>
-                  <p className="text-base leading-[1.3] text-brand-gray">{item.excerpt}</p>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Agenda */}
-          <aside className="lg:col-span-5 bg-black text-white px-6 py-10 md:px-12 md:py-16 flex flex-col justify-between gap-12">
-            <div className="flex flex-col gap-12">
-              <div>
-                <Eyebrow dark>Agenda</Eyebrow>
-                <h2 className="section-title !text-white">Próximos eventos</h2>
-              </div>
-              <ul className="flex flex-col gap-4">
-                {events.map((event, i) => (
-                  <li key={event.id}>
-                    <Link to={`/agenda/evento/${event.id}`} className="group flex items-center gap-6">
-                      <span className="w-20 h-20 shrink-0 bg-brand-gray flex flex-col items-center justify-center group-hover:bg-brand-yellow group-hover:text-black transition-colors">
-                        <span className="text-2xl font-bold leading-[1.3] -mb-1">{event.date}</span>
-                        <span className="text-xs leading-[1.3]">{event.month}</span>
-                      </span>
-                      <span className="flex flex-col gap-2 min-w-0">
-                        <span className="flex items-center gap-2">
-                          <span className={`chip ${PILLARS[EVENT_PILLAR[event.type] ?? 'investigacion'].chipDark}`}>{event.type}</span>
-                          {i === 0 && <span className="chip bg-fuego text-black font-bold">Próximo</span>}
-                        </span>
-                        <span className="flex flex-col gap-1">
-                          <span className="text-lg font-bold leading-[1.3] group-hover:text-brand-yellow transition-colors">{event.title}</span>
-                          <span className="text-sm leading-[1.3] opacity-60">{event.time}</span>
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-col gap-12">
-              <span className="h-px w-full bg-white/20" />
-              <Link to="/agenda" className="wireframe-button-secondary w-full hover:!bg-brand-yellow hover:!text-black hover:!border-brand-yellow">
-                Ver calendario completo <Calendar className="w-5 h-5" />
-              </Link>
-            </div>
-          </aside>
-        </div>
-      </SectionReveal>
-
-      {/* 06 · Territorio de saberes — tres pisos, tres elementos; el fuego los atraviesa */}
+      {/* 04 · Visítanos por pisos — nuestro «Encuentra tu sucursal»: un edificio, tres pisos, tres elementos */}
       <SectionReveal className="bg-white py-16 md:py-24 border-t border-brand-border">
         <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Eyebrow n="06">Territorio de saberes</Eyebrow>
+            <Eyebrow n="04">Territorio de saberes</Eyebrow>
             <h2 className="section-title -mt-6 lg:!text-[44px]">Explora la biblioteca <span className="text-agua">por pisos</span></h2>
             <p className="text-base md:text-lg leading-[1.3] text-brand-gray/80">
               Ven y conoce la Biblioteca Icesi, donde el aire, el agua, la tierra y el fuego se convierten en metáforas del conocimiento y de las diferentes formas de redescubrir el Valle del Cauca.
@@ -465,7 +416,13 @@ export default function Inicio() {
                 </li>
               ))}
             </ul>
-            <Link to="/la-biblioteca" className="wireframe-button-primary self-start !bg-black hover:!bg-agua">Conoce la biblioteca</Link>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <Link to="/la-biblioteca" className="wireframe-button-primary self-start !bg-black hover:!bg-agua">Conoce la biblioteca</Link>
+              <span className="inline-flex items-center gap-2 text-sm text-brand-gray">
+                <Clock className="w-4 h-4 text-brand-muted" />
+                {today ? <>Abierto hoy, {today}</> : 'Hoy cerrado'}
+              </span>
+            </div>
           </div>
 
           <div className="lg:col-span-7 relative pl-5 md:pl-7">
@@ -495,48 +452,99 @@ export default function Inicio() {
         </div>
       </SectionReveal>
 
-      {/* 07 · Puertas abiertas — perfiles como invitación, no como filtro */}
+      {/* 05 · Agenda por pilar — puertas por piso, como los "eventos por público" de LAPL */}
       <SectionReveal className="bg-black text-white py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="text-center mb-12 md:mb-16">
-            <Eyebrow n="07" dark>Puertas abiertas</Eyebrow>
-            <h2 className="section-title !text-white">
-              Diseñado para <span className="text-brand-yellow">todos.</span>
-            </h2>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
+            <div>
+              <Eyebrow n="05" dark>Agenda</Eyebrow>
+              <h2 className="section-title !text-white">Encuentra tu <span className="text-fuego">próximo plan</span></h2>
+            </div>
+            <Link to="/agenda" className="shrink-0 inline-flex items-center gap-1 text-base text-white hover:text-brand-yellow transition-colors">
+              Ver calendario completo <ArrowRight className="w-[18px] h-[18px]" />
+            </Link>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-            {PROFILES.map((p) => (
-              <Link
-                key={p.path}
-                to={p.path}
-                className="group border border-brand-gray-400 hover:border-white flex flex-col items-center justify-center gap-4 px-4 md:px-8 py-10 md:py-16 transition-colors"
-              >
-                <span className="text-white group-hover:text-brand-yellow transition-colors">{p.icon}</span>
-                <span className="text-lg md:text-2xl font-bold leading-[1.3]">{p.label}</span>
-                <span className="inline-flex items-center gap-1 text-sm text-brand-gray-200 group-hover:text-white transition-colors">
-                  {p.hint} <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+            {pillarEvents.map((e) => (
+              <Link key={e.id} to={`/agenda/evento/${e.id}`} className="group relative flex flex-col gap-6 border border-brand-gray-400 hover:border-white p-6 transition-colors">
+                <span className={`absolute top-0 inset-x-0 h-1 ${PILLARS[e.pillar].bar}`} aria-hidden="true" />
+                <span className="flex items-center justify-between gap-3">
+                  <span className={`chip ${PILLARS[e.pillar].chipDark}`}>{PILLARS[e.pillar].label}</span>
+                  <img src={PILLARS[e.pillar].symbol} alt="" className={`w-7 h-7 ${e.pillar === 'creatividad' ? 'brightness-[2.4]' : 'opacity-80'}`} />
                 </span>
+                <span className="flex items-end gap-3">
+                  <span className="text-5xl font-bold leading-none tabular-nums">{e.date}</span>
+                  <span className="text-sm leading-tight text-white/70 pb-1">{e.month}<br />{e.time}</span>
+                </span>
+                <span className="text-lg font-bold leading-[1.3] group-hover:text-brand-yellow transition-colors flex-grow">{e.title}</span>
+                <span className="inline-flex items-center gap-1 text-sm text-brand-gray-200 group-hover:text-white transition-colors">
+                  Más de {PILLARS[e.pillar].label.toLowerCase()} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+            ))}
+            <Link to="/agenda" className="group flex flex-col justify-between gap-6 bg-fuego text-black p-6 hover:bg-brand-yellow transition-colors">
+              <img src={simboloFuego} alt="" className="w-8 h-8 brightness-0" />
+              <span className="flex flex-col gap-2">
+                <span className="text-2xl font-bold leading-[1.2]">Toda la agenda</span>
+                <span className="text-sm leading-[1.35]">{FIRE.phrase}</span>
+              </span>
+              <span className="inline-flex items-center gap-1 text-sm font-bold">
+                Ver calendario <Calendar className="w-4 h-4" />
+              </span>
+            </Link>
+          </div>
+        </div>
+      </SectionReveal>
+
+      {/* 06 · Historias — noticias y novedades, separadas de la agenda */}
+      <SectionReveal className="bg-white py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex items-end justify-between gap-4 pb-8 mb-8 border-b border-brand-border">
+            <div>
+              <Eyebrow n="06">Historias</Eyebrow>
+              <h2 className="section-title">Noticias y actualidad</h2>
+            </div>
+            <Link to="/noticias-y-novedades" className="shrink-0 inline-flex items-center gap-1 text-base text-black hover:text-brand-blue transition-colors">
+              Ver todas <ArrowRight className="w-[18px] h-[18px]" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
+            {news.map((item) => (
+              <Link key={item.id} to={`/noticia/${item.id}`} className="group flex flex-col gap-4">
+                <div className="relative aspect-[16/10] bg-brand-gray flex items-center justify-center overflow-hidden">
+                  <span className="text-white/20 font-bold text-lg">Imagen</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex items-center gap-2 text-base font-bold text-brand-blue">{NEWS_PILLAR[item.category] && <span className={`w-2.5 h-2.5 ${PILLARS[NEWS_PILLAR[item.category]!].dot}`} title={PILLARS[NEWS_PILLAR[item.category]!].label} />}{item.category}</span>
+                  <span className="text-sm text-brand-muted">•</span>
+                  <span className="text-sm text-brand-muted">{item.date}</span>
+                </div>
+                <h3 className="text-xl md:text-2xl font-bold leading-[1.3] text-brand-gray group-hover:text-brand-blue transition-colors">{item.title}</h3>
+                <p className="text-base leading-[1.35] text-brand-gray/80">{item.excerpt}</p>
               </Link>
             ))}
           </div>
         </div>
       </SectionReveal>
 
-      {/* 07 · Sigue explorando — cierre suave con 3 recomendados curados */}
-      <SectionReveal className="bg-brand-light py-16 md:py-20">
+      {/* 07 · Motivos de orgullo — cierre: lo que la biblioteca hace posible */}
+      <SectionReveal className="bg-brand-light py-16 md:py-20 border-t border-brand-border">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-              <Eyebrow n="08">Sigue explorando</Eyebrow>
-              <h2 className="section-title">¿Ya conocías <span className="text-brand-green">esto?</span></h2>
-            </div>
-            <p className="text-base leading-[1.3] text-brand-gray/80 max-w-sm">
-              La biblioteca es más que libros: tres servicios que la comunidad suele descubrir tarde.
-            </p>
+          <div className="max-w-3xl mb-10 md:mb-12">
+            <Eyebrow n="07">Motivos de orgullo</Eyebrow>
+            <h2 className="section-title">Lo que hacemos <span className="text-brand-green">posible</span></h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {KEEP_EXPLORING.map((item) => <ToolCard key={item.path} item={item} />)}
-          </div>
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PRIDE.map((p) => (
+              <li key={p.path} className="relative bg-white p-6 md:p-8 flex flex-col justify-between gap-8 shadow-card">
+                <span className={`absolute top-0 inset-x-0 h-1 ${PILLARS[p.pillar].bar}`} aria-hidden="true" />
+                <p className="text-xl md:text-2xl font-bold leading-[1.3] text-brand-gray">{p.text}</p>
+                <Link to={p.path} className="self-start inline-flex items-center gap-1 text-sm font-bold text-brand-blue hover:text-black transition-colors">
+                  {p.cta} <ArrowRight className="w-4 h-4" />
+                </Link>
+              </li>
+            ))}
+          </ul>
           <p className="mt-12 text-center text-base text-brand-gray">
             ¿No encuentras lo que buscas?{' '}
             <Link to="/contacto" className="font-bold text-brand-blue underline underline-offset-4 hover:text-black transition-colors">

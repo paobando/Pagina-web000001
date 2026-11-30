@@ -68,13 +68,6 @@ const THEME_OF_MONTH = {
   ],
 };
 
-// 07 · Motivos de orgullo: lo que la biblioteca hace posible, contado como logro (sin cifras inventadas).
-const PRIDE: { pillar: Pillar; text: string; cta: string; path: string }[] = [
-  { pillar: 'investigacion', text: 'Te enseñamos a buscar, evaluar y citar fuentes, en talleres y asesorías uno a uno.', cta: 'Formación y asesoría', path: '/formacion-y-asesoria' },
-  { pillar: 'creatividad', text: '¿No tenemos el libro? Lo pedimos a otra universidad por ti, sin costo.', cta: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario' },
-  { pillar: 'cultura', text: 'Las tesis y la investigación Icesi quedan abiertas para cualquiera, en el repositorio.', cta: 'Repositorio académico', path: '/repositorio-academico' },
-];
-
 // Colores de chip por tipo de evento (color al 10% de fondo, como en el prototipo).
 const EVENT_PILLAR: Record<string, Pillar> = { Formación: 'investigacion', Cultura: 'cultura', Virtual: 'investigacion' };
 const NEWS_PILLAR: Record<string, Pillar | undefined> = { Recursos: 'investigacion', Cultura: 'cultura' };
@@ -452,33 +445,6 @@ export default function Inicio() {
         eyebrow={<p className="eyebrow text-brand-gray">Para leer</p>}
         title={<>Novedades <span className="text-brand-blue">bibliográficas</span></>}
       />
-
-      {/* 07 · Motivos de orgullo — cierre: lo que la biblioteca hace posible */}
-      <SectionReveal className="bg-brand-light py-16 md:py-20 border-t border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="max-w-3xl mb-10 md:mb-12">
-            <Eyebrow n="07">Motivos de orgullo</Eyebrow>
-            <h2 className="section-title">Lo que hacemos <span className="text-brand-green">posible</span></h2>
-          </div>
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PRIDE.map((p) => (
-              <li key={p.path} className="relative bg-white p-6 md:p-8 flex flex-col justify-between gap-8 shadow-card">
-                <span className={`absolute top-0 inset-x-0 h-1 ${PILLARS[p.pillar].bar}`} aria-hidden="true" />
-                <p className="text-xl md:text-2xl font-bold leading-[1.3] text-brand-gray">{p.text}</p>
-                <Link to={p.path} className="self-start inline-flex items-center gap-1 text-sm font-bold text-brand-blue hover:text-black transition-colors">
-                  {p.cta} <ArrowRight className="w-4 h-4" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-12 text-center text-base text-brand-gray">
-            ¿No encuentras lo que buscas?{' '}
-            <Link to="/contacto" className="font-bold text-brand-blue underline underline-offset-4 hover:text-black transition-colors">
-              Habla con un bibliotecario
-            </Link>
-          </p>
-        </div>
-      </SectionReveal>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Header, Footer } from './components/Layout';
 import Inicio from './pages/Inicio';
 import { RecursosInformacion, BuscarTodo, BasesDeDatos } from './pages/RecursosInformacion';
@@ -13,6 +13,8 @@ import Agenda, { EventoDetalle } from './pages/Agenda';
 import Login from './pages/Login';
 import { CategoriaBasesDatos, ConveniosInterbibliotecarios } from './pages/CategoriasConvenios';
 import AIChatBot from './components/AIChatBot';
+import { TerritorioRecorrido } from './components/UI';
+import { elementoDeRuta, varsDeElemento } from './constants/territorio';
 import { motion, AnimatePresence } from 'motion/react';
 
 function ScrollToTop() {
@@ -35,6 +37,7 @@ function AnimatedRoutes() {
         exit={{ opacity: 0, y: -10 }}
         transition={{ duration: 0.3, ease: 'easeOut' }}
         className="flex-grow flex flex-col"
+        style={varsDeElemento(elementoDeRuta(location.pathname)) as React.CSSProperties}
       >
         <Routes location={location}>
           <Route path="/" element={<Navigate to="/inicio" replace />} />
@@ -102,6 +105,7 @@ function AnimatedRoutes() {
           {/* Fallback */}
           <Route path="*" element={<Navigate to="/inicio" replace />} />
         </Routes>
+        {location.pathname !== '/inicio' && location.pathname !== '/login' && location.pathname !== '/' && <TerritorioRecorrido />}
       </motion.div>
     </AnimatePresence>
   );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Book, Database, FileText, Calendar, ArrowRight, Newspaper, GraduationCap, ChevronDown, Video, Sparkles, DoorOpen, Clock } from 'lucide-react';
+import { Search, Book, Database, FileText, Calendar, ArrowRight, Newspaper, GraduationCap, ChevronDown, Video, Sparkles, DoorOpen, Clock, BookOpen, Laptop } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { SectionReveal } from '../components/UI';
@@ -43,35 +43,14 @@ const PILLARS: Record<Pillar, { label: string; bar: string; dot: string; chipDar
 
 type CardItem = { title: string; description: string; path: string; icon: React.ReactNode; externalUrl?: string; pillar?: Pillar };
 
-// 02 · Lee, consulta y toma prestado: tres puertas grandes, máximo 3 enlaces cada una.
-const BORROW_DOORS: { title: string; description: string; path: string; icon: React.ReactNode; links: { label: string; path: string }[] }[] = [
-  {
-    title: 'Libros y colección física', icon: <Book className="w-6 h-6" />, path: '/catalogo-publico',
-    description: 'Busca en el catálogo, pide prestado y, si no lo tenemos, lo traemos de otra universidad.',
-    links: [
-      { label: 'Catálogo público', path: '/catalogo-publico' },
-      { label: 'Préstamo de material impreso', path: '/prestamo-de-material-impreso' },
-      { label: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario' },
-    ],
-  },
-  {
-    title: 'Biblioteca digital', icon: <Database className="w-6 h-6" />, path: '/recursos-de-informacion',
-    description: 'Bases de datos, libros electrónicos y la producción académica Icesi, desde donde estés.',
-    links: [
-      { label: 'Bases de datos', path: '/bases-de-datos' },
-      { label: 'Libros electrónicos', path: '/libros-electronicos' },
-      { label: 'Repositorio académico', path: '/repositorio-academico' },
-    ],
-  },
-  {
-    title: 'Equipos y espacios', icon: <DoorOpen className="w-6 h-6" />, path: '/servicios-y-prestamos',
-    description: 'Salas para estudiar o crear en grupo, portátiles y otros recursos para llevar.',
-    links: [
-      { label: 'Reserva de salas', path: '/reserva-de-salas' },
-      { label: 'Portátiles y recursos móviles', path: '/prestamo-de-recursos-moviles' },
-      { label: 'Todos los servicios', path: '/servicios-y-prestamos' },
-    ],
-  },
+// 02 · Lee, consulta y toma prestado: cuadritos cortos al estilo LAPL (ícono + 1–2 palabras).
+const BORROW_TILES: { label: string; path: string; icon: React.ReactNode }[] = [
+  { label: 'Catálogo', path: '/catalogo-publico', icon: <Book className="w-6 h-6" strokeWidth={1.5} /> },
+  { label: 'Bases de datos', path: '/bases-de-datos', icon: <Database className="w-6 h-6" strokeWidth={1.5} /> },
+  { label: 'Libros electrónicos', path: '/libros-electronicos', icon: <BookOpen className="w-6 h-6" strokeWidth={1.5} /> },
+  { label: 'Repositorio', path: '/repositorio-academico', icon: <FileText className="w-6 h-6" strokeWidth={1.5} /> },
+  { label: 'Salas', path: '/reserva-de-salas', icon: <DoorOpen className="w-6 h-6" strokeWidth={1.5} /> },
+  { label: 'Portátiles', path: '/prestamo-de-recursos-moviles', icon: <Laptop className="w-6 h-6" strokeWidth={1.5} /> },
 ];
 
 // Perfiles: ya no son una sección; viven en una línea "Yo soy…" bajo el buscador (y en el menú).
@@ -303,44 +282,33 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* 02 · Lee, consulta y toma prestado — tres puertas + títulos del tema del mes */}
-      <section className="bg-brand-light pt-16 md:pt-20">
+      {/* 02 · Lee, consulta y toma prestado — cuadritos cortos */}
+      <section className="bg-brand-light py-14 md:py-16">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="max-w-3xl mb-10 md:mb-12">
-            <Eyebrow n="02">Lo esencial</Eyebrow>
-            <h2 className="section-title">
-              Lee, consulta y <span className="text-brand-purple">toma prestado</span>
-            </h2>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8">
+            <div>
+              <Eyebrow n="02">Lo esencial</Eyebrow>
+              <h2 className="section-title">
+                Lee, consulta y <span className="text-brand-purple">toma prestado</span>
+              </h2>
+            </div>
+            <Link to="/servicios-y-prestamos" className="shrink-0 inline-flex items-center gap-1 text-base text-black hover:text-brand-blue transition-colors">
+              Todos los servicios <ArrowRight className="w-[18px] h-[18px]" />
+            </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 xl:gap-6">
-            {BORROW_DOORS.map((d) => (
-              <div key={d.path} className="group bg-white shadow-card hover:shadow-lg transition-shadow flex flex-col">
-                <div className="p-6 md:p-8 flex flex-col gap-4 flex-grow">
-                  <span className="w-[52px] h-[52px] bg-brand-border/20 text-brand-gray flex items-center justify-center group-hover:bg-brand-blue group-hover:text-white transition-colors">
-                    {d.icon}
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+            {BORROW_TILES.map((t) => (
+              <li key={t.path}>
+                <Link to={t.path} className="group h-full flex flex-col items-start gap-6 bg-white shadow-card hover:shadow-lg hover:bg-brand-blue hover:text-white p-5 transition-all">
+                  <span className="text-brand-gray group-hover:text-white transition-colors">{t.icon}</span>
+                  <span className="flex items-center justify-between gap-2 w-full text-base font-bold leading-[1.2]">
+                    {t.label} <ArrowRight className="w-4 h-4 shrink-0 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                   </span>
-                  <Link to={d.path} className="text-2xl font-bold leading-[1.2] text-black hover:text-brand-blue transition-colors">{d.title}</Link>
-                  <p className="text-base leading-[1.35] text-black/70">{d.description}</p>
-                </div>
-                <ul className="border-t border-brand-border">
-                  {d.links.map((l) => (
-                    <li key={l.path}>
-                      <Link to={l.path} className="group/l flex items-center justify-between gap-4 px-6 md:px-8 py-3 border-b border-brand-border last:border-b-0 text-sm font-bold text-brand-gray hover:text-brand-blue hover:bg-brand-light transition-colors">
-                        {l.label} <ArrowRight className="w-4 h-4 shrink-0 group-hover/l:translate-x-1 transition-transform" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
-        <BookSlider
-          className="pt-14 pb-16 md:pb-20"
-          eyebrow={<p className="eyebrow text-brand-gray">Para leer este mes</p>}
-          title={<>Títulos <span className="text-brand-blue">destacados</span></>}
-          description="Novedades, recomendados del tema del mes y lo más pedido por la comunidad."
-        />
       </section>
 
       {/* 03 · Tema del mes — spotlight curado: 1 protagonista + 2 pasos */}
@@ -519,6 +487,14 @@ export default function Inicio() {
           </div>
         </div>
       </SectionReveal>
+
+      {/* Novedades — carrusel compacto, secundario */}
+      <BookSlider
+        compact
+        className="pt-10 pb-12 bg-white border-t border-brand-border"
+        eyebrow={<p className="eyebrow text-brand-gray">Para leer</p>}
+        title={<>Novedades <span className="text-brand-blue">bibliográficas</span></>}
+      />
 
       {/* 07 · Motivos de orgullo — cierre: lo que la biblioteca hace posible */}
       <SectionReveal className="bg-brand-light py-16 md:py-20 border-t border-brand-border">

@@ -44,9 +44,9 @@ const PILLARS: Record<Pillar, { label: string; bar: string; dot: string; chipDar
 type CardItem = { title: string; description: string; path: string; icon: React.ReactNode; externalUrl?: string; pillar?: Pillar };
 
 // 02 · Lee, consulta y toma prestado: tres puertas grandes, máximo 3 enlaces cada una.
-const BORROW_DOORS: { pillar: Pillar; title: string; description: string; path: string; icon: React.ReactNode; links: { label: string; path: string }[] }[] = [
+const BORROW_DOORS: { title: string; description: string; path: string; icon: React.ReactNode; links: { label: string; path: string }[] }[] = [
   {
-    pillar: 'investigacion', title: 'Libros y colección física', icon: <Book className="w-6 h-6" />, path: '/catalogo-publico',
+    title: 'Libros y colección física', icon: <Book className="w-6 h-6" />, path: '/catalogo-publico',
     description: 'Busca en el catálogo, pide prestado y, si no lo tenemos, lo traemos de otra universidad.',
     links: [
       { label: 'Catálogo público', path: '/catalogo-publico' },
@@ -55,7 +55,7 @@ const BORROW_DOORS: { pillar: Pillar; title: string; description: string; path: 
     ],
   },
   {
-    pillar: 'investigacion', title: 'Biblioteca digital', icon: <Database className="w-6 h-6" />, path: '/recursos-de-informacion',
+    title: 'Biblioteca digital', icon: <Database className="w-6 h-6" />, path: '/recursos-de-informacion',
     description: 'Bases de datos, libros electrónicos y la producción académica Icesi, desde donde estés.',
     links: [
       { label: 'Bases de datos', path: '/bases-de-datos' },
@@ -64,7 +64,7 @@ const BORROW_DOORS: { pillar: Pillar; title: string; description: string; path: 
     ],
   },
   {
-    pillar: 'creatividad', title: 'Equipos y espacios', icon: <DoorOpen className="w-6 h-6" />, path: '/servicios-y-prestamos',
+    title: 'Equipos y espacios', icon: <DoorOpen className="w-6 h-6" />, path: '/servicios-y-prestamos',
     description: 'Salas para estudiar o crear en grupo, portátiles y otros recursos para llevar.',
     links: [
       { label: 'Reserva de salas', path: '/reserva-de-salas' },
@@ -314,18 +314,11 @@ export default function Inicio() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 xl:gap-6">
             {BORROW_DOORS.map((d) => (
-              <div key={d.path} className="group relative bg-white shadow-card hover:shadow-lg transition-shadow flex flex-col">
-                <span className={`absolute top-0 inset-x-0 h-1 ${PILLARS[d.pillar].bar}`} aria-hidden="true" />
+              <div key={d.path} className="group bg-white shadow-card hover:shadow-lg transition-shadow flex flex-col">
                 <div className="p-6 md:p-8 flex flex-col gap-4 flex-grow">
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="w-[52px] h-[52px] bg-brand-border/20 text-brand-gray flex items-center justify-center group-hover:bg-brand-blue group-hover:text-white transition-colors">
-                      {d.icon}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs text-black/70">
-                      <img src={PILLARS[d.pillar].symbol} alt="" className="w-4 h-4" />
-                      {PILLARS[d.pillar].label}
-                    </span>
-                  </div>
+                  <span className="w-[52px] h-[52px] bg-brand-border/20 text-brand-gray flex items-center justify-center group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                    {d.icon}
+                  </span>
                   <Link to={d.path} className="text-2xl font-bold leading-[1.2] text-black hover:text-brand-blue transition-colors">{d.title}</Link>
                   <p className="text-base leading-[1.35] text-black/70">{d.description}</p>
                 </div>

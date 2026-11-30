@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ELEMENTOS, elementoDeRuta, type Elemento } from '../constants/territorio';
+import simboloFuego from '../assets/territorio/simbolo-fuego.svg';
 import { ChevronRight, ArrowRight, Clock, ExternalLink } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -32,10 +33,10 @@ export const WireframeCard: React.FC<WireframeCardProps> = ({
       whileHover={{ y: -8, transition: { duration: 0.2 } }}
       className={`wireframe-card flex flex-col h-full group relative overflow-hidden ${variant === 'compact' ? 'p-4' : 'p-6 md:p-8'}`}
     >
-      <div className="absolute top-0 left-0 w-1 h-0 bg-brand-blue group-hover:h-full transition-all duration-300" />
+      <div className="absolute top-0 left-0 w-1 h-0 bg-[var(--el,var(--color-brand-blue))] group-hover:h-full transition-all duration-300" />
       
       <div className="flex items-start justify-between mb-4 relative z-10">
-        <div className="w-12 h-12 bg-brand-light flex items-center justify-center text-brand-blue rounded-lg group-hover:bg-brand-blue group-hover:text-white transition-all duration-300 transform group-hover:rotate-12">
+        <div className="w-12 h-12 bg-brand-light flex items-center justify-center text-brand-blue rounded-lg group-hover:bg-[var(--el-ink,var(--color-brand-blue))] group-hover:text-white transition-all duration-300 transform group-hover:rotate-12">
           {icon || <ChevronRight className="w-6 h-6" />}
         </div>
         <motion.div 
@@ -46,7 +47,7 @@ export const WireframeCard: React.FC<WireframeCardProps> = ({
         </motion.div>
       </div>
       
-      <h3 className="text-xl font-bold mb-3 text-brand-gray group-hover:text-brand-blue transition-colors relative z-10">{title}</h3>
+      <h3 className="text-xl font-bold mb-3 text-brand-gray group-hover:text-[var(--el-ink,var(--color-brand-blue))] transition-colors relative z-10">{title}</h3>
       <p className="text-gray-500 text-sm leading-relaxed mb-6 flex-grow relative z-10">{description}</p>
       
       {externalUrl ? (
@@ -72,7 +73,7 @@ export const WireframeCard: React.FC<WireframeCardProps> = ({
       ) : (
         <Link 
           to={path} 
-          className="text-brand-blue font-bold text-sm flex items-center gap-2 group-hover:gap-4 transition-all relative z-10 mt-auto"
+          className="text-brand-blue group-hover:text-[var(--el-ink,var(--color-brand-blue))] font-bold text-sm flex items-center gap-2 group-hover:gap-4 transition-all relative z-10 mt-auto"
         >
           <span>Ver más</span>
           <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -137,6 +138,56 @@ export function PageHeader({ title, description, breadcrumbs, element }: { title
             {description}
           </p>
         </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Cierre de las páginas internas: los tres pisos del territorio en una franja compacta, con el
+ * piso de la sección actual marcado. Misma gramática que los pisos de Inicio (filo de color,
+ * símbolo, animal en trazo tenue) para que cada página devuelva al recorrido completo.
+ */
+export function TerritorioRecorrido() {
+  const { pathname } = useLocation();
+  const actual = elementoDeRuta(pathname);
+  const pisos: Elemento[] = ['aire', 'agua', 'tierra'];
+  return (
+    <section aria-labelledby="recorrido-titulo" className="bg-white border-t border-brand-border py-12 md:py-16">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2 mb-6">
+          <h2 id="recorrido-titulo" className="text-2xl md:text-[28px] font-bold text-brand-gray">Sigue recorriendo el territorio</h2>
+          <p className="flex items-center gap-2 text-xs text-brand-gray/80">
+            <img src={simboloFuego} alt="" className="w-4 h-4 shrink-0" />
+            <span><span className="font-bold text-fuego-ink">Fuego · transversal.</span> Lo que nos reúne en los tres pisos.</span>
+          </p>
+        </div>
+        <ol className="relative grid grid-cols-1 md:grid-cols-3 gap-3 pt-3">
+          {/* Fuego: línea fina que atraviesa los tres pisos */}
+          <span className="absolute top-0 inset-x-0 h-[3px] bg-fuego" aria-hidden="true" />
+          {pisos.map((k) => {
+            const el = ELEMENTOS[k];
+            const aqui = k === actual;
+            return (
+              <li key={k}>
+                <Link
+                  to={el.path}
+                  aria-current={aqui ? 'page' : undefined}
+                  className={`group relative flex items-center gap-4 h-full bg-white border hover:shadow-card transition-shadow pl-5 pr-4 py-4 overflow-hidden ${aqui ? 'border-brand-gray' : 'border-brand-border'}`}
+                >
+                  <span className={`absolute left-0 inset-y-0 w-1 ${el.edge}`} aria-hidden="true" />
+                  <img src={el.symbol} alt="" className="w-8 h-8 shrink-0" />
+                  <span className="relative z-10 flex flex-col gap-0.5 min-w-0 pr-16">
+                    <span className="text-[11px] text-brand-muted">Piso {el.piso} · {el.label} · {el.room}</span>
+                    <span className="text-lg font-bold leading-[1.2] text-brand-gray group-hover:text-agua transition-colors">{el.pillar}</span>
+                    {aqui && <span className="text-[11px] font-bold text-brand-gray">Estás aquí</span>}
+                  </span>
+                  <img src={el.animal} alt="" className={`absolute right-3 bottom-1 h-[80%] w-auto max-w-[80px] object-contain object-bottom transition-opacity ${aqui ? 'opacity-50' : 'opacity-20 group-hover:opacity-50'}`} />
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

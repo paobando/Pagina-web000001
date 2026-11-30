@@ -179,9 +179,11 @@ type BookSliderProps = {
   description?: React.ReactNode;
   /** Clases de la sección; por defecto, fondo blanco con borde superior. */
   className?: string;
+  /** Versión corta: portadas pequeñas, sin descripción ni filtros. */
+  compact?: boolean;
 };
 
-export default function BookSlider({ eyebrow, title, description, className }: BookSliderProps = {}) {
+export default function BookSlider({ eyebrow, title, description, className, compact = false }: BookSliderProps = {}) {
   const [selectedCategory, setSelectedCategory] = useState('todos');
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -228,15 +230,15 @@ export default function BookSlider({ eyebrow, title, description, className }: B
 
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
+        <div className={`flex flex-col md:flex-row md:items-end justify-between ${compact ? 'mb-6 gap-4' : 'mb-8 gap-6'}`}>
           <div>
             {eyebrow ?? <p className="eyebrow text-brand-gray">Colección destacada</p>}
-            <h2 className="section-title mb-3">
+            <h2 className={`section-title ${compact ? '!text-2xl md:!text-[32px] mb-0' : 'mb-3'}`}>
               {title ?? <>Novedades <span className="text-brand-blue">bibliográficas</span></>}
             </h2>
-            <p className="text-brand-gray/80 text-base leading-[1.3] max-w-2xl">
+            {!compact && <p className="text-brand-gray/80 text-base leading-[1.3] max-w-2xl">
               {description ?? 'Descubre las adquisiciones más recientes, títulos recomendados y obras más solicitadas por la comunidad.'}
-            </p>
+            </p>}
           </div>
 
           {/* Navigation Handles */}
@@ -259,7 +261,7 @@ export default function BookSlider({ eyebrow, title, description, className }: B
         </div>
 
         {/* Category Filters Grid */}
-        <div className="flex flex-wrap gap-2 md:gap-3 mb-12 overflow-x-auto pb-2 no-scrollbar">
+        <div className={`${compact ? 'hidden' : 'flex'} flex-wrap gap-2 md:gap-3 mb-12 overflow-x-auto pb-2 no-scrollbar`}>
           {CATEGORIES.map(cat => (
             <button
               key={cat.id}
@@ -280,7 +282,7 @@ export default function BookSlider({ eyebrow, title, description, className }: B
           <div
             ref={sliderRef}
             onScroll={handleScroll}
-            className="flex gap-8 overflow-x-auto snap-x snap-mandatory pb-12 cursor-grab active:cursor-grabbing no-scrollbar scroll-smooth"
+            className={`flex ${compact ? 'gap-5 pb-6' : 'gap-8 pb-12'} overflow-x-auto snap-x snap-mandatory cursor-grab active:cursor-grabbing no-scrollbar scroll-smooth`}
             style={{ scrollbarWidth: 'none' }}
           >
             <AnimatePresence mode="popLayout">
@@ -292,14 +294,14 @@ export default function BookSlider({ eyebrow, title, description, className }: B
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.4, delay: idx * 0.05 }}
-                  className="snap-start shrink-0 w-[280px] md:w-[320px] select-none"
+                  className={`snap-start shrink-0 select-none ${compact ? 'w-[150px] md:w-[170px]' : 'w-[280px] md:w-[320px]'}`}
                 >
                   <div 
                     onClick={() => setSelectedBook(book)}
                     className="flex flex-col group/book cursor-pointer text-left h-full"
                   >
                     {/* Visual 3D Book Cover Simulator */}
-                    <div className="aspect-[3/4] rounded-2xl relative mb-6 overflow-hidden transition-all duration-500 transform group-hover/book:-translate-y-4 group-hover/book:rotate-[-2deg] group-hover/book:shadow-[0_24px_45px_0_rgba(0,0,0,0.12)] bg-brand-light border border-brand-border flex flex-col justify-between p-7 shadow-md">
+                    <div className={`aspect-[3/4] rounded-2xl relative ${compact ? '' : 'mb-6'} overflow-hidden transition-all duration-500 transform group-hover/book:-translate-y-4 group-hover/book:rotate-[-2deg] group-hover/book:shadow-[0_24px_45px_0_rgba(0,0,0,0.12)] bg-brand-light border border-brand-border flex flex-col justify-between ${compact ? 'p-4 mb-3' : 'p-7'} shadow-md`}>
                       
                       {/* Paper Thickness/Edge Simulation (Modern Wireframe Detail) */}
                       <div className="absolute right-0 top-0 w-3 h-full bg-slate-100 opacity-60 border-l border-brand-border/40 origin-right transform tracking-normal skew-y-3 z-10" />
@@ -330,7 +332,7 @@ export default function BookSlider({ eyebrow, title, description, className }: B
                         <span className="text-[9px] font-black uppercase text-brand-blue tracking-widest mb-1.5 block">
                           EDICIÓN {book.year}
                         </span>
-                        <h4 className="text-xl md:text-2xl font-black text-brand-gray leading-tight tracking-tight line-clamp-3 group-hover/book:text-brand-blue transition-colors">
+                        <h4 className={`${compact ? 'text-sm' : 'text-xl md:text-2xl'} font-black text-brand-gray leading-tight tracking-tight line-clamp-3 group-hover/book:text-brand-blue transition-colors`}>
                           {book.title}
                         </h4>
                         <p className="text-gray-400 text-xs font-semibold uppercase tracking-widest mt-3 whitespace-nowrap overflow-hidden text-ellipsis">
@@ -339,7 +341,7 @@ export default function BookSlider({ eyebrow, title, description, className }: B
                       </div>
 
                       {/* Bottom Details panel */}
-                      <div className="flex items-center justify-between border-t border-brand-border/50 pt-4 mt-2 relative z-10">
+                      <div className={`${compact ? 'hidden' : 'flex'} items-center justify-between border-t border-brand-border/50 pt-4 mt-2 relative z-10`}>
                         <span className="text-[9px] font-bold text-gray-400">
                           {book.pages} Páginas
                         </span>
@@ -355,17 +357,17 @@ export default function BookSlider({ eyebrow, title, description, className }: B
 
                     {/* Meta labels outside cover: floor and call number (piso y signatura) */}
                     <div className="px-1 mt-1">
-                      <h5 className="text-base font-bold text-brand-gray mb-1.5 line-clamp-1 group-hover/book:text-brand-blue transition-colors">
+                      <h5 className={`${compact ? 'text-sm' : 'text-base'} font-bold text-brand-gray mb-1.5 line-clamp-1 group-hover/book:text-brand-blue transition-colors`}>
                         {book.title}
                       </h5>
-                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-700 bg-slate-50 border border-slate-200 px-2 py-1 rounded-md mb-2">
+                      <div className={`${compact ? 'hidden' : 'flex'} items-center gap-1.5 text-[11px] font-semibold text-gray-700 bg-slate-50 border border-slate-200 px-2 py-1 rounded-md mb-2`}>
                         <MapPin className="w-3.5 h-3.5 text-brand-blue shrink-0" />
                         <span className="font-bold text-gray-900">{book.location.split(' - ')[0]}</span>
                         <span className="text-gray-300">·</span>
                         <span className="font-mono text-[10px] text-gray-600 font-bold tracking-tight">{book.callNumber}</span>
                       </div>
                       <div className="flex items-center justify-between text-[10px]">
-                        <span className="text-gray-400 font-medium truncate max-w-[170px]">{book.author}</span>
+                        <span className={`text-gray-400 font-medium truncate ${compact ? 'max-w-[90px]' : 'max-w-[170px]'}`}>{book.author}</span>
                         <span className={`font-black uppercase tracking-wider flex items-center gap-1 ${book.available ? 'text-green-600' : 'text-amber-600'}`}>
                           <span className={`w-1.5 h-1.5 rounded-full ${book.available ? 'bg-green-500' : 'bg-amber-500'}`} />
                           {book.available ? 'Disponible' : 'Prestado'}

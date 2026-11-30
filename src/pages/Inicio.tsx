@@ -21,14 +21,6 @@ import colibri from '../assets/territorio/colibri.svg';
 /* Regla: máximo 3 ítems por bloque curado para no saturar.           */
 /* ------------------------------------------------------------------ */
 
-// Accesos de tarea bajo el buscador (como los "quick links" de LAPL): verbos, no destinos.
-const TASK_LINKS = [
-  { label: 'Mi cuenta', path: '/login' },
-  { label: 'Renovar préstamos', path: '/prestamo-de-material-impreso' },
-  { label: 'Reservar sala', path: '/reserva-de-salas' },
-  { label: 'Pregúntale a un bibliotecario', path: '/contacto' },
-];
-
 // Horario de atención (mismo que el pie de página). 0 = domingo.
 const HOURS: Record<number, string | null> = { 0: null, 1: '7:00 a.m. – 9:00 p.m.', 2: '7:00 a.m. – 9:00 p.m.', 3: '7:00 a.m. – 9:00 p.m.', 4: '7:00 a.m. – 9:00 p.m.', 5: '7:00 a.m. – 9:00 p.m.', 6: '8:00 a.m. – 5:00 p.m.' };
 
@@ -51,14 +43,6 @@ const BORROW_TILES: { label: string; path: string; icon: React.ReactNode }[] = [
   { label: 'Repositorio', path: '/repositorio-academico', icon: <FileText className="w-6 h-6" strokeWidth={1.5} /> },
   { label: 'Salas', path: '/reserva-de-salas', icon: <DoorOpen className="w-6 h-6" strokeWidth={1.5} /> },
   { label: 'Portátiles', path: '/prestamo-de-recursos-moviles', icon: <Laptop className="w-6 h-6" strokeWidth={1.5} /> },
-];
-
-// Perfiles: ya no son una sección; viven en una línea "Yo soy…" bajo el buscador (y en el menú).
-const PROFILES = [
-  { label: 'Estudiante', path: '/yo-soy/estudiante' },
-  { label: 'Profesor', path: '/yo-soy/profesor' },
-  { label: 'Graduado', path: '/yo-soy/graduado' },
-  { label: 'Visitante', path: '/la-biblioteca' },
 ];
 
 // Los tres pisos del documento "Territorio de saberes": cada piso es un elemento y se asocia a un pilar.
@@ -247,33 +231,6 @@ export default function Inicio() {
                 <Search className="w-5 h-5" />
               </button>
             </form>
-
-            <ul className="mt-4 grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
-              {TASK_LINKS.map(({ label, path }) => (
-                <li key={path}>
-                  <Link to={path} className="h-10 px-3.5 flex items-center justify-between sm:justify-start gap-1.5 text-sm font-bold text-brand-gray bg-brand-light border border-brand-border hover:bg-agua hover:text-white hover:border-agua transition-colors">
-                    {label} <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-6 gap-y-2 text-sm text-brand-gray">
-              <span className="inline-flex items-center gap-2">
-                <Clock className="w-4 h-4 text-brand-muted" />
-                {today ? <><span className="font-bold">Abierto hoy</span> {today}</> : <span className="font-bold">Hoy cerrado</span>}
-                <Link to="/la-biblioteca" className="text-brand-blue underline underline-offset-4 hover:text-black">Horarios</Link>
-              </span>
-              <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="text-brand-muted">Yo soy:</span>
-                {PROFILES.map((p, i) => (
-                  <React.Fragment key={p.path}>
-                    {i > 0 && <span className="text-brand-border" aria-hidden="true">·</span>}
-                    <Link to={p.path} className="font-bold hover:text-agua transition-colors">{p.label}</Link>
-                  </React.Fragment>
-                ))}
-              </span>
-            </div>
           </motion.div>
           </div>
           <div className="hidden lg:block lg:col-span-5" aria-hidden="true">

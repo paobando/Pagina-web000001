@@ -172,7 +172,16 @@ const CATEGORIES = [
   { id: 'economia', label: 'Economía & Negocios' }
 ];
 
-export default function BookSlider({ eyebrow }: { eyebrow?: React.ReactNode } = {}) {
+type BookSliderProps = {
+  eyebrow?: React.ReactNode;
+  /** Reemplaza el título por defecto ("Novedades bibliográficas"). */
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  /** Clases de la sección; por defecto, fondo blanco con borde superior. */
+  className?: string;
+};
+
+export default function BookSlider({ eyebrow, title, description, className }: BookSliderProps = {}) {
   const [selectedCategory, setSelectedCategory] = useState('todos');
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -212,7 +221,7 @@ export default function BookSlider({ eyebrow }: { eyebrow?: React.ReactNode } = 
   }, [selectedCategory]);
 
   return (
-    <section className="py-14 bg-white relative overflow-hidden border-t border-brand-border">
+    <section className={`relative overflow-hidden ${className ?? 'py-14 bg-white border-t border-brand-border'}`}>
       {/* Decorative shelf alignment */}
       <div className="absolute top-1/4 left-0 w-96 h-96 bg-brand-blue/5 rounded-full blur-3xl -z-10 pointer-events-none" />
       <div className="absolute bottom-12 right-0 w-[500px] h-[500px] bg-brand-yellow/5 rounded-full blur-[140px] -z-10 pointer-events-none" />
@@ -223,10 +232,10 @@ export default function BookSlider({ eyebrow }: { eyebrow?: React.ReactNode } = 
           <div>
             {eyebrow ?? <p className="eyebrow text-brand-gray">Colección destacada</p>}
             <h2 className="section-title mb-3">
-              Novedades <span className="text-brand-blue">bibliográficas</span>
+              {title ?? <>Novedades <span className="text-brand-blue">bibliográficas</span></>}
             </h2>
             <p className="text-brand-gray/80 text-base leading-[1.3] max-w-2xl">
-              Descubre las adquisiciones más recientes, títulos recomendados y obras más solicitadas por la comunidad.
+              {description ?? 'Descubre las adquisiciones más recientes, títulos recomendados y obras más solicitadas por la comunidad.'}
             </p>
           </div>
 

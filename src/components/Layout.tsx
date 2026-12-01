@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Search, Menu, X, User, Globe, Mail, Phone, ChevronDown, ArrowRight, Video, Sparkles, HelpCircle } from 'lucide-react';
+import { Search, Menu, X, User, Globe, Mail, Phone, ChevronDown, ArrowRight, Video, Sparkles, HelpCircle, ExternalLink } from 'lucide-react';
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SearchModal } from './SearchModal';
@@ -11,6 +11,7 @@ import simboloAireBlanco from '../assets/territorio/simbolo-aire-blanco.svg';
 interface SubNavItem {
   label: string;
   path: string;
+  externalUrl?: string;
   desc?: string;
   badge?: string;
   isDivider?: boolean;
@@ -28,10 +29,10 @@ const mainNav: NavItem[] = [
     label: 'Recursos de información', 
     path: '/recursos-de-informacion',
     children: [
-      { label: 'Catálogo público (EDS)', path: '/catalogo-publico', desc: 'Encuentra libros físicos y colecciones mediante el descubridor EDS' },
+      { label: 'Catálogo público (EDS)', path: '/catalogo-publico', externalUrl: 'https://biblioteca2.icesi.edu.co/cgi-olib/', desc: 'Encuentra libros físicos y colecciones mediante el descubridor EDS' },
       { label: 'Bases de datos', path: '/bases-de-datos', desc: 'Contenidos digitales y revistas científicas indexadas por área' },
       { label: 'Repositorio académico', path: '/repositorio-academico', desc: 'Tesis, producción científica y memoria intelectual de Icesi' },
-      { label: 'Repositorio audiovisual', path: '/repositorio-audiovisual', desc: 'Conferencias magistrales, lecciones académicas y podcasts' },
+      { label: 'Repositorio audiovisual', path: '/repositorio-audiovisual', externalUrl: 'https://audiovisuales.icesi.edu.co', desc: 'Conferencias magistrales, lecciones académicas y podcasts' },
       { label: 'Repositorio de datos institucionales', path: '/datover', desc: 'Conjuntos de datos abiertos para investigación y preservación' },
     ]
   },
@@ -171,31 +172,10 @@ export function Header() {
                       transition={{ duration: 0.18, ease: 'easeOut' }}
                       className="absolute top-full left-0 mt-0 w-80 md:w-96 bg-white text-brand-gray border border-gray-200 rounded-2xl shadow-2xl p-4 z-50 overflow-hidden"
                     >
-                      <div className="flex items-center justify-between pb-3 mb-2 border-b border-gray-100">
-                        <span className="text-[10px] font-black uppercase text-brand-blue tracking-wider">
-                          {item.label}
-                        </span>
-                        <Link 
-                          to={item.path}
-                          onClick={() => setHoveredNav(null)}
-                          className="text-[10px] font-bold text-gray-500 hover:text-brand-blue flex items-center gap-1"
-                        >
-                          <span>Ver sección</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </Link>
-                      </div>
-
                       <div className="space-y-1">
-                        {item.children.map((sub) => (
-                          <div key={sub.path}>
-                            {sub.isDivider && (
-                              <div className="my-2 border-t border-gray-100" />
-                            )}
-                            <Link
-                              to={sub.path}
-                              onClick={() => setHoveredNav(null)}
-                              className="group/sub flex items-start justify-between p-2.5 rounded-xl hover:bg-slate-50 transition-colors"
-                            >
+                        {item.children.map((sub) => {
+                          const content = (
+                            <>
                               <div className="pr-2">
                                 <div className="flex items-center gap-2">
                                   {sub.isDivider && (
@@ -216,10 +196,41 @@ export function Header() {
                                   </p>
                                 )}
                               </div>
-                              <ArrowRight className="w-3.5 h-3.5 text-gray-300 group-hover/sub:text-brand-blue group-hover/sub:translate-x-1 transition-all shrink-0 mt-1" />
-                            </Link>
-                          </div>
-                        ))}
+                              {sub.externalUrl ? (
+                                <ExternalLink className="w-3.5 h-3.5 text-gray-300 group-hover/sub:text-brand-blue transition-all shrink-0 mt-1" />
+                              ) : (
+                                <ArrowRight className="w-3.5 h-3.5 text-gray-300 group-hover/sub:text-brand-blue group-hover/sub:translate-x-1 transition-all shrink-0 mt-1" />
+                              )}
+                            </>
+                          );
+
+                          return (
+                            <div key={sub.path}>
+                              {sub.isDivider && (
+                                <div className="my-2 border-t border-gray-100" />
+                              )}
+                              {sub.externalUrl ? (
+                                <a
+                                  href={sub.externalUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={() => setHoveredNav(null)}
+                                  className="group/sub flex items-start justify-between p-2.5 rounded-xl hover:bg-slate-50 transition-colors"
+                                >
+                                  {content}
+                                </a>
+                              ) : (
+                                <Link
+                                  to={sub.path}
+                                  onClick={() => setHoveredNav(null)}
+                                  className="group/sub flex items-start justify-between p-2.5 rounded-xl hover:bg-slate-50 transition-colors"
+                                >
+                                  {content}
+                                </Link>
+                              )}
+                            </div>
+                          );
+                        })}
                       </div>
                     </motion.div>
                   )}
@@ -296,24 +307,45 @@ export function Header() {
                     {/* Submenu in Mobile */}
                     {item.children && isExpanded && (
                       <div className="mt-3 pl-3 space-y-2.5 border-l-2 border-brand-blue/50">
-                        {item.children.map((sub) => (
-                          <Link
-                            key={sub.path}
-                            to={sub.path}
-                            onClick={() => setIsOpen(false)}
-                            className="flex items-center justify-between py-1.5 text-sm font-semibold text-white/80 hover:text-white"
-                          >
-                            <span className="flex items-center gap-2">
-                              {sub.label}
-                              {sub.badge && (
-                                <span className="px-1.5 py-0.2 bg-brand-yellow text-slate-900 text-[9px] font-black rounded uppercase">
-                                  {sub.badge}
-                                </span>
-                              )}
-                            </span>
-                            <ArrowRight className="w-3.5 h-3.5 text-white/40" />
-                          </Link>
-                        ))}
+                        {item.children.map((sub) =>
+                          sub.externalUrl ? (
+                            <a
+                              key={sub.path}
+                              href={sub.externalUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => setIsOpen(false)}
+                              className="flex items-center justify-between py-1.5 text-sm font-semibold text-white/80 hover:text-white"
+                            >
+                              <span className="flex items-center gap-2">
+                                {sub.label}
+                                {sub.badge && (
+                                  <span className="px-1.5 py-0.2 bg-brand-yellow text-slate-900 text-[9px] font-black rounded uppercase">
+                                    {sub.badge}
+                                  </span>
+                                )}
+                              </span>
+                              <ExternalLink className="w-3.5 h-3.5 text-white/40" />
+                            </a>
+                          ) : (
+                            <Link
+                              key={sub.path}
+                              to={sub.path}
+                              onClick={() => setIsOpen(false)}
+                              className="flex items-center justify-between py-1.5 text-sm font-semibold text-white/80 hover:text-white"
+                            >
+                              <span className="flex items-center gap-2">
+                                {sub.label}
+                                {sub.badge && (
+                                  <span className="px-1.5 py-0.2 bg-brand-yellow text-slate-900 text-[9px] font-black rounded uppercase">
+                                    {sub.badge}
+                                  </span>
+                                )}
+                              </span>
+                              <ArrowRight className="w-3.5 h-3.5 text-white/40" />
+                            </Link>
+                          )
+                        )}
                       </div>
                     )}
                   </div>

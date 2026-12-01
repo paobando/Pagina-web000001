@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Book, Database, FileText, Calendar, ArrowRight, Newspaper, GraduationCap, ChevronDown, Video, Sparkles, DoorOpen, Clock, BookOpen, Laptop } from 'lucide-react';
+import { Search, Book, Database, FileText, Calendar, ArrowRight, Newspaper, GraduationCap, ChevronDown, Video, Sparkles, DoorOpen, Clock, Laptop, ExternalLink } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { SectionReveal } from '../components/UI';
@@ -34,10 +34,9 @@ const PILLARS: Record<Pillar, { label: string; bar: string; dot: string; chipDar
 type CardItem = { title: string; description: string; path: string; icon: React.ReactNode; externalUrl?: string; pillar?: Pillar };
 
 // 02 · Lee, consulta y toma prestado: cuadritos cortos al estilo LAPL (ícono + 1–2 palabras).
-const BORROW_TILES: { label: string; path: string; icon: React.ReactNode }[] = [
-  { label: 'Catálogo', path: '/catalogo-publico', icon: <Book className="w-6 h-6" strokeWidth={1.5} /> },
+const BORROW_TILES: { label: string; path: string; externalUrl?: string; icon: React.ReactNode }[] = [
+  { label: 'Catálogo', path: '/catalogo-publico', externalUrl: 'https://biblioteca2.icesi.edu.co/cgi-olib/', icon: <Book className="w-6 h-6" strokeWidth={1.5} /> },
   { label: 'Bases de datos', path: '/bases-de-datos', icon: <Database className="w-6 h-6" strokeWidth={1.5} /> },
-  { label: 'Libros electrónicos', path: '/libros-electronicos', icon: <BookOpen className="w-6 h-6" strokeWidth={1.5} /> },
   { label: 'Repositorio', path: '/repositorio-academico', icon: <FileText className="w-6 h-6" strokeWidth={1.5} /> },
   { label: 'Salas', path: '/reserva-de-salas', icon: <DoorOpen className="w-6 h-6" strokeWidth={1.5} /> },
   { label: 'Portátiles', path: '/prestamo-de-recursos-moviles', icon: <Laptop className="w-6 h-6" strokeWidth={1.5} /> },
@@ -56,8 +55,8 @@ const THEME_OF_MONTH = {
   },
   items: [
     { kicker: 'Escucha', title: 'Tocadiscos y audioteca', description: 'Vinilos y un espacio de audición analógica en el piso 3.', path: '/tocadiscos', icon: <Sparkles className="w-5 h-5" /> },
-    { kicker: 'Mira', title: 'Repositorio audiovisual', description: 'Conferencias, lecciones y podcasts de la comunidad Icesi.', path: '/repositorio-audiovisual', icon: <Video className="w-5 h-5" /> },
-  ],
+    { kicker: 'Mira', title: 'Repositorio audiovisual', description: 'Conferencias, lecciones y podcasts de la comunidad Icesi.', path: '/repositorio-audiovisual', externalUrl: 'https://audiovisuales.icesi.edu.co', icon: <Video className="w-5 h-5" /> },
+  ] as { kicker: string; title: string; description: string; path: string; externalUrl?: string; icon: React.ReactNode }[],
 };
 
 // Colores de chip por tipo de evento (color al 10% de fondo, como en el prototipo).
@@ -238,15 +237,24 @@ export default function Inicio() {
               Todos los servicios <ArrowRight className="w-[18px] h-[18px]" />
             </Link>
           </div>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
             {BORROW_TILES.map((t) => (
               <li key={t.path}>
-                <Link to={t.path} className="group h-full flex flex-col items-start gap-6 bg-white shadow-card hover:shadow-lg hover:bg-brand-blue hover:text-white p-5 transition-all">
-                  <span className="text-brand-gray group-hover:text-white transition-colors">{t.icon}</span>
-                  <span className="flex items-center justify-between gap-2 w-full text-base font-bold leading-[1.2]">
-                    {t.label} <ArrowRight className="w-4 h-4 shrink-0 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-                  </span>
-                </Link>
+                {t.externalUrl ? (
+                  <a href={t.externalUrl} target="_blank" rel="noopener noreferrer" className="group h-full flex flex-col items-start gap-6 bg-white shadow-card hover:shadow-lg hover:bg-brand-blue hover:text-white p-5 transition-all">
+                    <span className="text-brand-gray group-hover:text-white transition-colors">{t.icon}</span>
+                    <span className="flex items-center justify-between gap-2 w-full text-base font-bold leading-[1.2]">
+                      {t.label} <ExternalLink className="w-4 h-4 shrink-0 opacity-40 group-hover:opacity-100 transition-all" />
+                    </span>
+                  </a>
+                ) : (
+                  <Link to={t.path} className="group h-full flex flex-col items-start gap-6 bg-white shadow-card hover:shadow-lg hover:bg-brand-blue hover:text-white p-5 transition-all">
+                    <span className="text-brand-gray group-hover:text-white transition-colors">{t.icon}</span>
+                    <span className="flex items-center justify-between gap-2 w-full text-base font-bold leading-[1.2]">
+                      {t.label} <ArrowRight className="w-4 h-4 shrink-0 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                    </span>
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -280,18 +288,29 @@ export default function Inicio() {
             </Link>
 
             <div className="lg:col-span-5 grid grid-cols-1 gap-6">
-              {THEME_OF_MONTH.items.map((item) => (
-                <Link key={item.path} to={item.path} className="group flex gap-5 p-6 md:p-8 bg-white shadow-card hover:shadow-lg transition-shadow">
-                  <span className="w-[52px] h-[52px] bg-brand-border/20 text-brand-gray flex items-center justify-center shrink-0 group-hover:bg-brand-blue group-hover:text-white transition-colors">
-                    {item.icon}
-                  </span>
-                  <span className="flex flex-col gap-1">
-                    <span className="text-sm text-brand-muted">{item.kicker}</span>
-                    <span className="text-lg font-bold leading-[1.3] text-black group-hover:text-brand-blue transition-colors">{item.title}</span>
-                    <span className="text-base leading-[1.3] text-black/60">{item.description}</span>
-                  </span>
-                </Link>
-              ))}
+              {THEME_OF_MONTH.items.map((item) => {
+                const inner = (
+                  <>
+                    <span className="w-[52px] h-[52px] bg-brand-border/20 text-brand-gray flex items-center justify-center shrink-0 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                      {item.icon}
+                    </span>
+                    <span className="flex flex-col gap-1">
+                      <span className="text-sm text-brand-muted">{item.kicker}</span>
+                      <span className="text-lg font-bold leading-[1.3] text-black group-hover:text-brand-blue transition-colors">{item.title}</span>
+                      <span className="text-base leading-[1.3] text-black/60">{item.description}</span>
+                    </span>
+                  </>
+                );
+                return item.externalUrl ? (
+                  <a key={item.path} href={item.externalUrl} target="_blank" rel="noopener noreferrer" className="group flex gap-5 p-6 md:p-8 bg-white shadow-card hover:shadow-lg transition-shadow">
+                    {inner}
+                  </a>
+                ) : (
+                  <Link key={item.path} to={item.path} className="group flex gap-5 p-6 md:p-8 bg-white shadow-card hover:shadow-lg transition-shadow">
+                    {inner}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>

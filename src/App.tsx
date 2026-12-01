@@ -52,7 +52,7 @@ function AnimatedRoutes() {
           <Route path="/ingenieria-diseno-ciencias-aplicadas" element={<CategoriaBasesDatos title="Ingeniería y diseño" description="Recursos técnicos para ingeniería, diseño industrial y ciencias aplicadas." />} />
           <Route path="/multidisciplinares" element={<CategoriaBasesDatos title="Multidisciplinares" description="Grandes agregadores de contenido que cubren múltiples áreas del conocimiento." />} />
           <Route path="/negocios-y-economia" element={<CategoriaBasesDatos title="Negocios y economía" description="Bases de datos especializadas en administración, finanzas y mercadeo." />} />
-          <Route path="/libros-electronicos" element={<CategoriaBasesDatos title="Libros electrónicos" description="Colecciones de libros digitales de diversas editoriales académicas." />} />
+          <Route path="/libros-electronicos" element={<Navigate to="/bases-de-datos" replace />} />
           
           <Route path="/catalogo-publico" element={<CatalogoPublico />} />
           <Route path="/repositorio-academico" element={<RepositorioAcademico />} />

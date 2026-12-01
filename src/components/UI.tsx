@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ELEMENTOS, elementoDeRuta, type Elemento } from '../constants/territorio';
 import simboloFuego from '../assets/territorio/simbolo-fuego.svg';
-import { ChevronRight, ArrowRight, Clock, ExternalLink } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ChevronRight, ChevronDown, ArrowRight, Clock, ExternalLink } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 
 interface WireframeCardProps {
   title: string;
@@ -218,55 +218,145 @@ interface ServiceSLAProps {
   items: SLALine[];
 }
 
+type SLATab = 'resumen' | 'tiempos' | 'canales';
+
 export const ServiceSLA: React.FC<ServiceSLAProps> = ({ title = "Acuerdo de Niveles de Servicio (ANS)", items }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<SLATab>('resumen');
+
+  const tabs: { id: SLATab; label: string }[] = [
+    { id: 'resumen', label: 'Todos los compromisos' },
+    { id: 'tiempos', label: 'Tiempos de respuesta' },
+    { id: 'canales', label: 'Canales y condiciones' },
+  ];
+
   return (
     <div className="mt-12 bg-white border border-brand-border rounded-sm overflow-hidden shadow-sm">
-      <div className="bg-brand-gray/5 border-b border-brand-border px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-2 h-2 rounded-full bg-brand-blue animate-pulse" />
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-expanded={isOpen}
+        className="w-full bg-brand-gray/5 hover:bg-brand-gray/10 px-6 py-4 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-2 h-2 rounded-full bg-brand-blue shrink-0" />
           <h4 className="text-xs font-black uppercase tracking-widest text-brand-gray">
             {title}
           </h4>
         </div>
-        <span className="text-[9px] font-bold text-gray-400 uppercase tracking-widest bg-brand-light px-2 py-1 border border-brand-border">
-          Calidad Certificada
-        </span>
-      </div>
-      
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="bg-brand-light/30 border-b border-brand-border">
-              <th className="p-4 text-[10px] font-black uppercase tracking-widest text-gray-400 w-1/2">Compromiso / Servicio</th>
-              <th className="p-4 text-[10px] font-black uppercase tracking-widest text-gray-400 w-1/4">Tiempo de respuesta</th>
-              <th className="p-4 text-[10px] font-black uppercase tracking-widest text-gray-400 w-1/4">Canal o Requisito</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-brand-border">
-            {items.map((item, idx) => (
-              <tr key={idx} className="hover:bg-brand-light/10 transition-colors">
-                <td className="p-4 text-sm font-medium text-brand-gray">
-                  {item.compromiso}
-                </td>
-                <td className="p-4">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-brand-blue bg-brand-blue/5 border border-brand-blue/10">
-                    <Clock className="w-3 h-3 shrink-0" />
-                    {item.tiempo}
-                  </span>
-                </td>
-                <td className="p-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
-                  {item.canal}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      
-      <div className="bg-brand-light/50 p-4 border-t border-brand-border flex items-center justify-between text-[10px] text-gray-400 font-medium">
-        <span>* El cumplimiento de los tiempos está supeditado a solicitudes enviadas en jornada laboral ordinaria.</span>
-        <span className="font-bold text-brand-blue">Biblioteca Universidad Icesi</span>
-      </div>
+        <div className="flex items-center gap-3 shrink-0">
+          <span className="hidden sm:inline-block text-[9px] font-bold text-gray-400 uppercase tracking-widest bg-brand-light px-2 py-1 border border-brand-border">
+            {items.length} {items.length === 1 ? 'compromiso' : 'compromisos'}
+          </span>
+          <ChevronDown
+            className={`w-4 h-4 text-brand-gray transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          />
+        </div>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="overflow-hidden border-t border-brand-border"
+          >
+            {/* Pestañas */}
+            <div
+              role="tablist"
+              aria-label="Vistas del Acuerdo de Niveles de Servicio"
+              className="flex flex-wrap border-b border-brand-border bg-brand-light/40 px-4 pt-2 gap-1"
+            >
+              {tabs.map((tab) => {
+                const isSelected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'border-[var(--el-ink,var(--color-brand-blue))] text-[var(--el-ink,var(--color-brand-blue))] bg-white'
+                        : 'border-transparent text-gray-500 hover:text-brand-gray'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Contenido de cada pestaña */}
+            {activeTab === 'resumen' && (
+              <div role="tabpanel" className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-brand-light/30 border-b border-brand-border">
+                      <th className="p-4 text-[10px] font-black uppercase tracking-widest text-gray-400 w-1/2">Compromiso / Servicio</th>
+                      <th className="p-4 text-[10px] font-black uppercase tracking-widest text-gray-400 w-1/4">Tiempo de respuesta</th>
+                      <th className="p-4 text-[10px] font-black uppercase tracking-widest text-gray-400 w-1/4">Canal o Requisito</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-brand-border">
+                    {items.map((item, idx) => (
+                      <tr key={idx} className="hover:bg-brand-light/10 transition-colors">
+                        <td className="p-4 text-sm font-medium text-brand-gray">
+                          {item.compromiso}
+                        </td>
+                        <td className="p-4">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-brand-blue bg-brand-blue/5 border border-brand-blue/10">
+                            <Clock className="w-3 h-3 shrink-0" />
+                            {item.tiempo}
+                          </span>
+                        </td>
+                        <td className="p-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                          {item.canal}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {activeTab === 'tiempos' && (
+              <div role="tabpanel" className="divide-y divide-brand-border">
+                {items.map((item, idx) => (
+                  <div key={idx} className="p-4 md:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-brand-light/10 transition-colors">
+                    <p className="text-sm font-medium text-brand-gray">{item.compromiso}</p>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-brand-blue bg-brand-blue/5 border border-brand-blue/15 shrink-0 self-start sm:self-center">
+                      <Clock className="w-3.5 h-3.5 shrink-0" />
+                      {item.tiempo}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {activeTab === 'canales' && (
+              <div role="tabpanel" className="divide-y divide-brand-border">
+                {items.map((item, idx) => (
+                  <div key={idx} className="p-4 md:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-brand-light/10 transition-colors">
+                    <p className="text-sm font-medium text-brand-gray">{item.compromiso}</p>
+                    <span className="text-xs font-bold text-brand-gray bg-brand-light px-3 py-1.5 border border-brand-border shrink-0 self-start sm:self-center">
+                      {item.canal}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="bg-brand-light/50 p-4 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[10px] text-gray-400 font-medium">
+              <span>* El cumplimiento de los tiempos está supeditado a solicitudes enviadas en jornada laboral ordinaria.</span>
+              <span className="font-bold text-brand-blue shrink-0">Biblioteca Universidad Icesi</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

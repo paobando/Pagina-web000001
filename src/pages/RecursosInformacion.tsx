@@ -5,7 +5,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 
 export function RecursosInformacion() {
   const resources = [
-    { title: 'Catálogo público (EDS)', description: 'Descubre libros impresos, revistas y recursos en un solo punto con EBSCO Discovery Service (EDS).', path: '/catalogo-publico', icon: <Book />, externalUrl: 'https://biblioteca-opac.icesi.edu.co' },
+    { title: 'Catálogo público (EDS)', description: 'Descubre libros impresos, revistas y recursos en un solo punto con EBSCO Discovery Service (EDS).', path: '/catalogo-publico', icon: <Book />, externalUrl: 'https://biblioteca2.icesi.edu.co/cgi-olib/' },
     { title: 'Bases de datos', description: 'Accede a plataformas científicas, revistas indexadas y contenidos digitales especializados.', path: '/bases-de-datos', icon: <Database />, externalUrl: 'https://basesdedatos.icesi.edu.co' },
     { title: 'Repositorio académico', description: 'Tesis de grado, producción investigativa y publicaciones científicas de la comunidad Icesi.', path: '/repositorio-academico', icon: <FileText />, externalUrl: 'https://repository.icesi.edu.co' },
     { title: 'Repositorio audiovisual', description: 'Conferencias magistrales, lecciones académicas, podcasts institucionales y memoria audiovisual.', path: '/repositorio-audiovisual', icon: <Video />, externalUrl: 'https://audiovisuales.icesi.edu.co' },

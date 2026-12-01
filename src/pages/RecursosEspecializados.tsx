@@ -30,7 +30,7 @@ export function CatalogoPublico() {
                 className="w-full h-14 md:h-16 pl-6 pr-28 text-base md:text-lg text-brand-gray rounded-lg border-none focus:ring-4 focus:ring-brand-yellow/30 bg-white"
               />
               <a 
-                href="https://biblioteca-opac.icesi.edu.co" 
+                href="https://biblioteca2.icesi.edu.co/cgi-olib/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="absolute right-2 top-1/2 -translate-y-1/2 h-10 md:h-12 px-5 bg-black text-white hover:bg-neutral-800 flex items-center justify-center rounded-md font-bold text-xs uppercase tracking-wider transition-colors gap-2"
@@ -46,7 +46,7 @@ export function CatalogoPublico() {
                 <Link to="/yo-soy" className="hover:text-brand-yellow">Mi cuenta (Renovaciones de libros)</Link>
               </div>
               <a 
-                href="https://biblioteca-opac.icesi.edu.co" 
+                href="https://biblioteca2.icesi.edu.co/cgi-olib/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-brand-yellow hover:underline"

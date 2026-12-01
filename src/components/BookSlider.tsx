@@ -247,6 +247,9 @@ export function BookCover({ book }: { book: Book }) {
   );
 }
 
+/** Busca un libro del catálogo de ejemplo por título. */
+export const findBook = (title: string) => BOOKS_DATA.find((b) => b.title === title);
+
 /** Un libro real por pilar, para "También te puede interesar". */
 export function bookForPillar(p: 'investigacion' | 'creatividad' | 'cultura') {
   const title = { investigacion: 'De animales a dioses', creatividad: 'Roba como un artista', cultura: 'Cien años de soledad' }[p];

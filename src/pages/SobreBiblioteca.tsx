@@ -1,7 +1,8 @@
 import ilustracionTerritorio from '../assets/territorio/territorio.svg';
 import { Info, Newspaper, HelpCircle, Mail, Phone, Globe, ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Send, Calendar, BookOpen, Cpu, Compass, GraduationCap, MapPin } from 'lucide-react';
 import { PageHeader, WireframeCard, HubHighlights } from '../components/UI';
-import { etiquetaDePilar } from '../constants/territorio';
+import { etiquetaDePilar, ELEMENTOS } from '../constants/territorio';
+import { OPEN_HOURS } from '../constants/agenda';
 import { Link } from 'react-router-dom';
 import { useState, useRef } from 'react';
 import teamDirectorImg from '../assets/images/team_library_director_1796139252815.jpg';
@@ -112,14 +113,30 @@ export function PreguntasFrecuentes() {
   );
 }
 
+/** Hitos: 1979 es la fundación de Icesi; el resto es contenido de ejemplo para reemplazar. */
+const HISTORY = [
+  { year: '1979', title: 'Nace la Universidad Icesi', text: 'Con ella, una pequeña sala de consulta para los primeros estudiantes.' },
+  { year: '1990s', title: 'El catálogo pasa a ser digital', text: 'Las fichas de papel dan paso a la búsqueda en computador.' },
+  { year: '2000s', title: 'Llegan las bases de datos', text: 'Revistas científicas del mundo, también desde casa.' },
+  { year: '2010s', title: 'Repositorio institucional', text: 'Las tesis y la investigación de Icesi, en acceso abierto.' },
+  { year: '2026', title: 'Territorio de saberes', text: 'Tres pisos, tres pilares: investigación, creatividad y cultura.' },
+];
+
+const PROMISES = [
+  { title: 'Te respondemos en 2 días hábiles', text: 'Escríbenos por correo o por el chat. Si la pregunta es difícil, te decimos cuándo tendrás la respuesta.', cta: 'Escríbenos', path: '/contacto' },
+  { title: 'Si no lo tenemos, lo conseguimos', text: 'Pedimos el libro o el artículo a otra biblioteca de la red, sin costo para ti.', cta: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario' },
+  { title: 'Te enseñamos a buscar', text: 'No solo te damos el resultado: en 30 minutos aprendes a encontrarlo tú.', cta: 'Agenda una asesoría', path: '/formacion-y-asesoria' },
+];
+
 export function QuienesSomos() {
   const teamSliderRef = useRef<HTMLDivElement>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [openMember, setOpenMember] = useState<string | null>(null);
 
   const pillars = [
     {
       number: '01',
-      title: 'Conocimiento',
+      title: 'Investigación',
       elementLabel: etiquetaDePilar('investigacion'),
       barClass: 'bg-aire',
       textClass: 'text-aire-ink',
@@ -187,7 +204,7 @@ export function QuienesSomos() {
       initials: 'CS',
       role: 'Directora de Biblioteca',
       area: 'Dirección Estratégica',
-      pillar: 'Conocimiento · Creatividad · Cultura',
+      pillar: 'Investigación · Creatividad · Cultura',
       axis: 'Investigación y Pedagogías',
       email: 'csalazar@icesi.edu.co',
       ext: 'Ext. 4101',
@@ -202,7 +219,7 @@ export function QuienesSomos() {
       initials: 'AV',
       role: 'Coordinador de Investigación y Datos',
       area: 'Apoyo a la Investigación',
-      pillar: 'Conocimiento',
+      pillar: 'Investigación',
       axis: 'Investigación y Tecnologías',
       email: 'avillalobos@icesi.edu.co',
       ext: 'Ext. 4114',
@@ -247,7 +264,7 @@ export function QuienesSomos() {
       initials: 'LM',
       role: 'Coordinadora de Servicios y Colecciones',
       area: 'Atención y Circulación',
-      pillar: 'Conocimiento y Cultura',
+      pillar: 'Investigación y Cultura',
       axis: 'Lecturas e Investigación',
       email: 'lmontoya@icesi.edu.co',
       ext: 'Ext. 4108',
@@ -257,6 +274,9 @@ export function QuienesSomos() {
       bio: 'Gestiona el acceso a colecciones físicas y digitales, convenios interbibliotecarios y la experiencia diaria de préstamo y salas.',
     },
   ];
+
+  const current = teamMembers.find((m) => m.id === openMember);
+  const hoursPerWeek = Object.values(OPEN_HOURS).reduce((t, h) => t + (h ? h[1] - h[0] : 0), 0);
 
   const slideTeam = (direction: 'left' | 'right') => {
     if (!teamSliderRef.current) return;
@@ -285,27 +305,54 @@ export function QuienesSomos() {
               La Biblioteca de la Universidad Icesi articula colecciones científicas, tecnología, espacios colaborativos y agenda cultural para acompañar cada etapa de la vida académica e investigativa de nuestra comunidad.
             </p>
           </div>
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-            <div className="bg-brand-light border border-brand-border p-5 min-h-[110px] flex flex-col justify-between">
-              <span className="text-xs font-bold text-brand-muted tabular-nums">01</span>
-              <span className="text-base font-bold text-brand-gray">Espacios</span>
-            </div>
-            <div className="bg-brand-gray text-white p-5 min-h-[110px] flex flex-col justify-between">
-              <span className="text-xs font-bold text-white/60 tabular-nums">02</span>
-              <span className="text-base font-bold">Tecnología</span>
-            </div>
-            <div className="bg-brand-yellow text-brand-gray p-5 min-h-[110px] flex flex-col justify-between">
-              <span className="text-xs font-bold text-brand-gray/70 tabular-nums">03</span>
-              <span className="text-base font-bold">Cultura</span>
-            </div>
-            <div className="bg-brand-blue text-white p-5 min-h-[110px] flex flex-col justify-between">
-              <span className="text-xs font-bold text-white/75 tabular-nums">04</span>
-              <span className="text-base font-bold">Comunidad</span>
-            </div>
+          <div className="lg:col-span-5 flex items-center gap-6">
+            <img src={ilustracionTerritorio} alt="" aria-hidden="true" className="w-32 md:w-40 shrink-0" />
+            <ul className="space-y-3">
+              {(['aire', 'agua', 'tierra'] as const).map((k) => (
+                <li key={k} className="flex items-center gap-3">
+                  <img src={ELEMENTOS[k].symbol} alt="" aria-hidden="true" className="w-6 h-6" />
+                  <span>
+                    <span className="block font-bold text-brand-gray">{ELEMENTOS[k].pillar}</span>
+                    <span className="block text-sm text-brand-muted">Piso {ELEMENTOS[k].piso} · {ELEMENTOS[k].label}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Slider del equipo de biblioteca */}
+        {/* Historia corta + cifras. Hitos de ejemplo salvo 1979 (fundación de Icesi): reemplazar con datos reales. */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-brand-muted mb-2">Nuestra historia</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-brand-gray tracking-tight mb-8">De una sala de consulta a tres pisos</h2>
+            <ol className="relative border-l-2 border-brand-border ml-2 space-y-6">
+              {HISTORY.map((h) => (
+                <li key={h.year} className="pl-6 relative">
+                  <span className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-brand-blue" aria-hidden="true" />
+                  <span className="block text-sm font-bold text-brand-blue tabular-nums">{h.year}</span>
+                  <span className="block font-bold text-brand-gray">{h.title}</span>
+                  <span className="block text-sm text-gray-600">{h.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="lg:col-span-5 grid grid-cols-2 gap-px bg-brand-border border border-brand-border self-start">
+            {[
+              { n: '3', l: 'pisos, uno por pilar' },
+              { n: String(hoursPerWeek), l: 'horas abiertas a la semana' },
+              { n: '100+', l: 'bases de datos' },
+              { n: '5', l: 'clubes gratuitos' },
+            ].map((c) => (
+              <div key={c.l} className="bg-white p-6">
+                <span className="block text-4xl font-bold text-brand-gray tabular-nums">{c.n}</span>
+                <span className="block text-sm text-gray-600 mt-1">{c.l}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Equipo: todas las caras a la vista; los datos se abren al tocar a cada persona */}
         <div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
@@ -317,99 +364,58 @@ export function QuienesSomos() {
                 Profesionales dedicados a conectar tus proyectos académicos con las colecciones, las tecnologías y la vida cultural del campus.
               </p>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => slideTeam('left')}
-                className="w-11 h-11 border border-brand-border hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors bg-white cursor-pointer"
-                aria-label="Integrante anterior"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => slideTeam('right')}
-                className="w-11 h-11 border border-brand-border hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors bg-white cursor-pointer"
-                aria-label="Siguiente integrante"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {teamMembers.map((member) => {
+              const on = openMember === member.id;
+              return (
+                <button
+                  key={member.id}
+                  type="button"
+                  aria-expanded={on}
+                  aria-controls="team-detail"
+                  onClick={() => setOpenMember(on ? null : member.id)}
+                  className={`group text-left bg-white border transition-colors cursor-pointer ${on ? 'border-brand-gray' : 'border-brand-border hover:border-brand-gray'}`}
+                >
+                  <span className={`block h-1 ${member.accentBar}`} aria-hidden="true" />
+                  <span className="block aspect-square overflow-hidden bg-brand-light">
+                    {!failedImages[member.id] ? (
+                      <img
+                        src={member.photo}
+                        alt=""
+                        onError={() => setFailedImages((prev) => ({ ...prev, [member.id]: true }))}
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform"
+                      />
+                    ) : (
+                      <span className="w-full h-full flex items-center justify-center bg-brand-gray text-white text-3xl font-bold">{member.initials}</span>
+                    )}
+                  </span>
+                  <span className="block p-4">
+                    <span className="block font-bold text-brand-gray leading-snug">{member.name}</span>
+                    <span className="block text-sm text-gray-600 leading-snug mt-0.5">{member.role}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {current && (
+            <div id="team-detail" className="mt-4 border border-brand-gray bg-brand-light p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6">
+              <div className="md:col-span-7">
+                <span className="text-sm text-brand-muted">{current.area}</span>
+                <h3 className="text-2xl font-bold text-brand-gray">{current.name}</h3>
+                <p className="text-base text-gray-700 leading-relaxed mt-2">{current.bio}</p>
+              </div>
+              <div className="md:col-span-5 space-y-2 text-sm text-brand-gray">
+                <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-brand-muted" /> {current.office} · {current.ext}</p>
+                <p className="flex items-center gap-2"><Mail className="w-4 h-4 text-brand-muted" /> <a href={`mailto:${current.email}`} className="text-brand-blue hover:underline">{current.email}</a></p>
+                <Link to="/contacto" className="inline-flex items-center gap-1 mt-3 h-10 px-4 bg-black text-white font-bold hover:bg-brand-blue transition-colors">
+                  Pregúntale a {current.name.split(' ')[0]} <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
-          </div>
-
-          <div
-            ref={teamSliderRef}
-            className="flex flex-nowrap items-stretch gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {teamMembers.map((member) => (
-              <article
-                key={member.id}
-                className="relative w-[86%] sm:w-[320px] lg:w-[340px] shrink-0 snap-start bg-white border border-brand-border flex flex-col"
-              >
-                <span className={`absolute top-0 inset-x-0 h-1 z-10 ${member.accentBar}`} aria-hidden="true" />
-
-                {/* Foto editorial */}
-                <div className="aspect-[4/5] w-full bg-brand-light overflow-hidden border-b border-brand-border relative">
-                  {!failedImages[member.id] ? (
-                    <img
-                      src={member.photo}
-                      alt={`${member.name}, ${member.role}`}
-                      referrerPolicy="no-referrer"
-                      onError={() => setFailedImages((prev) => ({ ...prev, [member.id]: true }))}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-brand-gray text-white p-6 text-center">
-                      <span className="text-3xl font-bold tracking-tight mb-1">{member.initials}</span>
-                      <span className="text-xs text-white/70">{member.area}</span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Datos del integrante */}
-                <div className="p-6 flex flex-col justify-between flex-1 gap-5">
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-xs text-brand-muted">
-                      <span>{member.area}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{member.pillar}</span>
-                    </div>
-                    <h3 className="text-xl font-bold text-brand-gray leading-snug">{member.name}</h3>
-                    <p className="text-xs font-bold text-brand-blue">{member.role}</p>
-                    <p className="text-sm text-brand-gray/80 leading-relaxed pt-1">
-                      {member.bio}
-                    </p>
-                  </div>
-
-                  <dl className="border-t border-brand-border pt-4 space-y-2 text-xs">
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="text-brand-muted">Eje</dt>
-                      <dd className="font-semibold text-brand-gray text-right">{member.axis}</dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="text-brand-muted">Ubicación</dt>
-                      <dd className="font-medium text-brand-gray inline-flex items-center gap-1 text-right">
-                        <MapPin className="w-3.5 h-3.5 text-brand-muted shrink-0" />
-                        <span>{member.office} · {member.ext}</span>
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-3 pt-1">
-                      <dt className="text-brand-muted">Contacto</dt>
-                      <dd className="text-right truncate">
-                        <a
-                          href={`mailto:${member.email}`}
-                          className="font-semibold text-brand-blue hover:underline inline-flex items-center gap-1"
-                        >
-                          <Mail className="w-3.5 h-3.5 shrink-0" />
-                          <span>{member.email}</span>
-                        </a>
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
-              </article>
-            ))}
-          </div>
+          )}
         </div>
 
         {/* Pilares (uno por piso) + ejes transversales, en un solo bloque */}
@@ -465,22 +471,17 @@ export function QuienesSomos() {
           </div>
         </div>
 
-        {/* Nuestros Valores */}
-        <div className="bg-white border border-brand-border p-8 md:p-12">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <p className="eyebrow text-brand-muted mb-1">Principios de servicio</p>
-            <h3 className="text-2xl md:text-3xl font-bold text-brand-gray">Nuestros valores</h3>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {[
-              { title: 'Excelencia', desc: 'Buscamos la máxima calidad, oportunidad y rigor en cada servicio y colección.' },
-              { title: 'Integridad', desc: 'Promovemos la honestidad intelectual, el respeto por las fuentes y la ética académica.' },
-              { title: 'Innovación', desc: 'Evolucionamos continuamente con las nuevas tecnologías y metodologías de aprendizaje.' },
-            ].map((v, i) => (
-              <div key={i} className="text-center space-y-2">
-                <h4 className="text-lg font-bold text-brand-blue">{v.title}</h4>
-                <p className="text-sm text-brand-gray/75 leading-relaxed">{v.desc}</p>
-              </div>
+        {/* Cómo trabajamos: promesas concretas en vez de valores genéricos */}
+        <div>
+          <p className="eyebrow text-brand-muted mb-2">Cómo trabajamos</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-brand-gray tracking-tight mb-8">Lo que te prometemos</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {PROMISES.map((pr) => (
+              <Link key={pr.title} to={pr.path} className="group border border-brand-border p-6 hover:border-brand-gray transition-colors">
+                <h3 className="text-lg font-bold text-brand-gray group-hover:text-brand-blue transition-colors">{pr.title}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed mt-2">{pr.text}</p>
+                <span className="inline-flex items-center gap-1 text-sm font-bold text-brand-blue mt-4">{pr.cta} <ArrowRight className="w-4 h-4" /></span>
+              </Link>
             ))}
           </div>
         </div>

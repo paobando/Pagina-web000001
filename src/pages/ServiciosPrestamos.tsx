@@ -2,6 +2,7 @@ import { useState, useRef, FormEvent } from 'react';
 import { Calendar, Book, Smartphone, Globe, Music, Info, ArrowRight, CheckCircle, Clock, Users, UserCheck, Laptop, MapPin, Headphones, Monitor, Check, AlertCircle, Plus, Trash2, ShoppingCart, Sparkles, ShieldCheck, Film, Palette, Scissors, Gamepad2, BookOpen, CalendarDays, X, ChevronLeft, ChevronRight, Tag, Heart } from 'lucide-react';
 import { PageHeader, WireframeCard, ServiceSLA, HubHighlights } from '../components/UI';
 import { Link } from 'react-router-dom';
+import { daysFromNow, WEEKDAYS, MONTHS, cap } from '../constants/agenda';
 
 export function ServiciosPrestamos() {
   const services = [
@@ -509,6 +510,22 @@ export function PrestamoRecursosMoviles() {
   );
 }
 
+/** Próxima fecha (desde hoy) que cae en ese día de la semana. 0 = domingo. */
+function nextWeekday(dow: number) {
+  for (let i = 0; i < 7; i++) {
+    const d = daysFromNow(i);
+    if (d.getDay() === dow) return d;
+  }
+  return daysFromNow(0);
+}
+
+/** Recomendados de los clubes. Títulos reales; quién recomienda es contenido de ejemplo. */
+const COLLECTION_PICKS = [
+  { kind: 'Libro', title: 'Distancia de rescate', meta: 'Samanta Schweblin · 2014', by: 'Club de lectura', color: '#1F7A45', path: '/catalogo-publico' },
+  { kind: 'Vinilo', title: 'La candela viva', meta: 'Totó la Momposina · 1993', by: 'Sala de vinilos', color: '#B83A10', path: '/tocadiscos' },
+  { kind: 'Película', title: 'El abrazo de la serpiente', meta: 'Ciro Guerra · 2015', by: 'Club de cine', color: '#3F3F46', path: '/repositorio-audiovisual' },
+];
+
 export function CulturaCreatividad() {
   const [activeTab, setActiveTab] = useState<'clubes' | 'eventos'>('clubes');
   const [selectedClub, setSelectedClub] = useState<string | null>(null);
@@ -544,10 +561,12 @@ export function CulturaCreatividad() {
       icon: <BookOpen className="w-5 h-5" />,
       bar: 'bg-tierra',
       tint: 'bg-tierra/15 text-tierra-ink',
+      weekday: 4,
+      now: 'Estamos leyendo "Distancia de rescate", de Samanta Schweblin',
       schedule: 'Jueves cada 15 días · 4:00 p.m.',
-      location: 'Piso 2 · Sala de Lectura Creativa',
+      location: 'Piso 1 · Terraza cultural',
       coordinator: 'Juanita Osorio · Fomento Lector',
-      currentCycle: 'Narrativa contemporánea y distopías latinoamericanas · "Nuestra parte de noche"',
+      currentCycle: 'Voces latinoamericanas: Schweblin, Enríquez y Ospina',
       description: 'Encuentros para leer, debatir y compartir perspectivas sobre narrativa, poesía, cómic y ensayo.',
       bringText: 'Ganas de conversar; la biblioteca presta los ejemplares del ciclo.',
     },
@@ -560,8 +579,10 @@ export function CulturaCreatividad() {
       icon: <Scissors className="w-5 h-5" />,
       bar: 'bg-fuego',
       tint: 'bg-fuego/15 text-fuego-ink',
+      weekday: 2,
+      now: 'Estamos bordando un mural de flora del campus',
       schedule: 'Martes · 3:00 p.m. - 5:00 p.m.',
-      location: 'Piso 1 · Espacio Maker y Terraza',
+      location: 'Piso 1 · Espacio maker',
       coordinator: 'Prof. Marcela Rendón & Colectivo Textil',
       currentCycle: 'Bordado botánico, remiendo consciente y mural de flora del campus',
       description: 'Pausa creativa y trabajo táctil: puntadas tradicionales, tejido e intervención de prendas en comunidad.',
@@ -576,8 +597,10 @@ export function CulturaCreatividad() {
       icon: <Gamepad2 className="w-5 h-5" />,
       bar: 'bg-aire',
       tint: 'bg-aire/25 text-aire-ink',
+      weekday: 3,
+      now: 'Esta semana: torneo de ajedrez rápido',
       schedule: 'Miércoles · 4:30 p.m. - 7:00 p.m.',
-      location: 'Piso 3 · Sala de Co-creación',
+      location: 'Piso 3 · Sala de co-creación',
       coordinator: 'Santiago Mera · Comunidad Lúdica',
       currentCycle: 'Eurogames, ajedrez rápido y campañas de rol (35+ juegos disponibles)',
       description: 'Tardes para desconectarse de las pantallas y ejercitar el pensamiento estratégico y cooperativo.',
@@ -592,6 +615,8 @@ export function CulturaCreatividad() {
       icon: <Film className="w-5 h-5" />,
       bar: 'bg-agua',
       tint: 'bg-agua/15 text-agua',
+      weekday: 5,
+      now: 'Ciclo de cine latinoamericano y documental',
       schedule: 'Viernes · 4:00 p.m. - 6:30 p.m.',
       location: 'Piso 1 · Auditorio 1',
       coordinator: 'Carlos Andrés Gómez · Colectivo Cinéfilo',
@@ -608,8 +633,10 @@ export function CulturaCreatividad() {
       icon: <Palette className="w-5 h-5" />,
       bar: 'bg-brand-purple',
       tint: 'bg-brand-purple/15 text-brand-purple',
+      weekday: 1,
+      now: 'Dibujamos las aves del campus en acuarela',
       schedule: 'Lunes · 3:30 p.m. - 5:30 p.m.',
-      location: 'Piso 2 · Balcón Panorámico',
+      location: 'Piso 2 · Balcón panorámico',
       coordinator: 'Laura Camila Rivera · Ilustradora',
       currentCycle: 'Urban sketching del campus, figura rápida y aves del campus en acuarela',
       description: 'Taller libre para soltar la mano y explorar el trazo, la luz y el boceto, sin importar tu nivel.',
@@ -620,44 +647,40 @@ export function CulturaCreatividad() {
   const events = [
     {
       id: 1,
-      day: '10',
-      month: 'Nov – Dic',
+      offset: 0,
       title: 'Exposición patrimonial: "Cartografías y memoria visual de Cali y el Valle"',
       category: 'Exposiciones',
-      time: 'Horario habitual de biblioteca',
-      location: 'Piso 1 · Hall Central',
+      time: 'Todo el mes, en horario de biblioteca',
+      location: 'Piso 1 · Hall central',
       desc: 'Muestra cartográfica, documentos históricos y archivo fotográfico sobre la transformación de nuestra región.',
       spots: 'Acceso libre',
       highlight: true,
     },
     {
       id: 2,
-      day: '14',
-      month: 'Nov',
+      offset: 2,
       title: 'Audición analógica guiada: 50 años de "The Dark Side of the Moon"',
       category: 'Música',
       time: '5:00 p.m. - 6:30 p.m.',
-      location: 'Piso 3 · Sala de Vinilos',
+      location: 'Piso 3 · Sala de vinilos',
       desc: 'Escucha completa en tornamesas de alta fidelidad con comentarios sobre innovación sonora y masterización.',
       spots: '22 cupos',
       highlight: false,
     },
     {
       id: 3,
-      day: '20',
-      month: 'Nov',
+      offset: 3,
       title: 'Taller práctico de encuadernación artesanal japonesa (Watoji)',
       category: 'Talleres',
       time: '3:00 p.m. - 5:30 p.m.',
-      location: 'Piso 1 · Lab. de Preservación',
+      location: 'Piso 1 · Laboratorio de preservación',
       desc: 'Aprende las 4 costuras tradicionales japonesas para armar tus propias bitácoras. Materiales incluidos.',
       spots: '18 cupos',
       highlight: false,
     },
     {
       id: 4,
-      day: '28',
-      month: 'Nov',
+      offset: 5,
       title: 'Cineforo especial: "El abrazo de la serpiente" + Conversatorio',
       category: 'Cineforo',
       time: '4:00 p.m. - 7:00 p.m.',
@@ -668,12 +691,11 @@ export function CulturaCreatividad() {
     },
     {
       id: 5,
-      day: '03',
-      month: 'Dic',
+      offset: 8,
       title: 'Conversatorio: "El libro en la era de los algoritmos: ¿cómo leemos hoy?"',
       category: 'Conversatorios',
       time: '10:30 a.m. - 12:00 m.',
-      location: 'Piso 2 · Sala de Lectura Creativa',
+      location: 'Piso 2 · Sala de lectura creativa',
       desc: 'Diálogo abierto sobre el libro impreso, el audiolibro y la lectura actual con editores independientes.',
       spots: 'Entrada libre',
       highlight: false,
@@ -713,6 +735,8 @@ export function CulturaCreatividad() {
     clubSliderRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
   };
 
+  const thisWeek = [...events].sort((a, b) => a.offset - b.offset).slice(0, 3);
+
   const culturalSLA = [
     { compromiso: 'Evaluación y viabilidad de propuestas de cultura y creatividad', tiempo: '5 días hábiles', canal: 'Coordinación Cultural / Correo' },
     { compromiso: 'Reserva del hall o soportes para exhibiciones artísticas', tiempo: '3 días hábiles previos', canal: 'Coordinación Cultural / Correo' },
@@ -728,295 +752,125 @@ export function CulturaCreatividad() {
       />
       
       <section className="wireframe-section">
-        {/* Banner editorial protagonista */}
-        <div className="bg-brand-gray text-white p-8 md:p-12 mb-12 relative overflow-hidden border-l-4 border-tierra">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end relative z-10">
-            <div className="lg:col-span-8 space-y-4">
-              <span className="chip bg-tierra/20 text-tierra font-bold">
-                Piso 1 · Tierra · Comunidad activa
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold leading-[1.15]">
-                La biblioteca también se vive <span className="text-brand-yellow">creando y conversando</span>
-              </h2>
-              <p className="text-white/75 text-sm md:text-base leading-relaxed max-w-2xl">
-                Más allá del estudio individual, nuestros cinco clubes permanentes y la programación cultural invitan a compartir literatura, cine, textiles, ilustración y juegos de mesa sin costo.
-              </p>
-            </div>
-
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-4">
-              <div className="flex gap-6 lg:text-right">
-                <div>
-                  <span className="block text-3xl font-bold text-brand-yellow leading-none">5</span>
-                  <span className="text-xs text-white/60 uppercase tracking-wider">Clubes activos</span>
-                </div>
-                <div className="border-l border-white/15 pl-6">
-                  <span className="block text-3xl font-bold text-white leading-none">Libre</span>
-                  <span className="text-xs text-white/60 uppercase tracking-wider">Acceso abierto</span>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setProposalModal(true)}
-                className="wireframe-button-primary !bg-tierra !text-black hover:!bg-brand-yellow cursor-pointer"
-              >
-                <Plus className="w-4 h-4" /> Proponer actividad o club
-              </button>
-            </div>
+        {/* 1 · Esta semana en cultura: lo próximo, con fecha real y sala */}
+        <div className="mb-16">
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <h2 className="text-2xl md:text-3xl font-bold text-brand-gray">Esta semana en cultura</h2>
+            <Link to="/agenda" className="shrink-0 text-sm font-bold text-brand-blue hover:text-black inline-flex items-center gap-1">Toda la agenda <ArrowRight className="w-4 h-4" /></Link>
           </div>
-        </div>
-
-        {/* Pestañas principales */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-border mb-10">
-          <div className="flex gap-1">
-            <button
-              type="button"
-              onClick={() => setActiveTab('clubes')}
-              className={`px-5 py-3 text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
-                activeTab === 'clubes'
-                  ? 'border-tierra-ink text-brand-gray bg-brand-light'
-                  : 'border-transparent text-brand-muted hover:text-brand-gray'
-              }`}
-            >
-              <Users className="w-4 h-4" />
-              Clubes permanentes ({clubs.length})
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('eventos')}
-              className={`px-5 py-3 text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
-                activeTab === 'eventos'
-                  ? 'border-tierra-ink text-brand-gray bg-brand-light'
-                  : 'border-transparent text-brand-muted hover:text-brand-gray'
-              }`}
-            >
-              <CalendarDays className="w-4 h-4" />
-              Agenda cultural ({events.length})
-            </button>
-          </div>
-
-          <Link 
-            to="/agenda" 
-            className="text-sm font-bold text-brand-blue hover:text-black transition-colors inline-flex items-center gap-1 pb-2"
-          >
-            Calendario completo <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        {/* PESTAÑA 1: LOS 5 CLUBES EN SLIDER HORIZONTAL */}
-        {activeTab === 'clubes' && (
-          <div className="mb-16">
-            <div className="flex items-center justify-between gap-4 mb-5">
-              <p className="text-xs font-bold text-brand-muted">
-                {clubs.length} clubes
-              </p>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => slideClubs('left')}
-                  className="w-10 h-10 border border-brand-border hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors bg-white cursor-pointer"
-                  aria-label="Club anterior"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => slideClubs('right')}
-                  className="w-10 h-10 border border-brand-border hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors bg-white cursor-pointer"
-                  aria-label="Siguiente club"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            <div
-              ref={clubSliderRef}
-              className="flex flex-nowrap items-stretch gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {clubs.map((club) => {
-                const isExpanded = selectedClub === club.id;
-                return (
-                  <div
-                    key={club.id}
-                    className="group relative w-[86%] sm:w-[320px] lg:w-[340px] shrink-0 snap-start bg-white border border-brand-border shadow-card hover:shadow-lg transition-shadow p-7 flex flex-col justify-between gap-6"
-                  >
-                    <span className={`absolute top-0 inset-x-0 h-1 ${club.bar}`} aria-hidden="true" />
-
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className={`w-11 h-11 flex items-center justify-center ${club.tint}`}>
-                          {club.icon}
-                        </span>
-                        <div className="flex items-center gap-1.5">
-                          <span className={`chip font-bold ${club.tint}`}>{club.tag}</span>
-                          <span className="chip bg-brand-light border border-brand-border text-brand-gray">{club.badge}</span>
-                        </div>
-                      </div>
-
-                      <div>
-                        <span className="text-xs font-bold text-brand-muted block">{club.subtitle}</span>
-                        <h3 className="text-2xl font-bold text-brand-gray leading-snug">{club.title}</h3>
-                      </div>
-
-                      <p className="text-sm text-brand-gray/80 leading-relaxed">
-                        {club.description}
-                      </p>
-
-                      <div className="space-y-2 pt-3 border-t border-brand-border text-xs text-brand-gray">
-                        <p className="flex items-center gap-2">
-                          <Clock className="w-3.5 h-3.5 text-brand-muted shrink-0" />
-                          <span className="font-semibold">{club.schedule}</span>
-                        </p>
-                        <p className="flex items-center gap-2">
-                          <MapPin className="w-3.5 h-3.5 text-brand-muted shrink-0" />
-                          <span>{club.location}</span>
-                        </p>
-                      </div>
-
-                      {isExpanded && (
-                        <div className="bg-brand-light border border-brand-border p-4 space-y-2.5 text-xs">
-                          <div>
-                            <span className="font-bold text-brand-gray block">Ciclo actual</span>
-                            <p className="text-brand-gray/80">{club.currentCycle}</p>
-                          </div>
-                          <div>
-                            <span className="font-bold text-brand-gray block">Qué traer</span>
-                            <p className="text-brand-gray/80">{club.bringText}</p>
-                          </div>
-                          <div>
-                            <span className="font-bold text-brand-gray block">Coordina</span>
-                            <p className="text-brand-gray/80">{club.coordinator}</p>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="pt-4 border-t border-brand-border flex items-center justify-between gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedClub(isExpanded ? null : club.id)}
-                        className="text-xs font-bold text-brand-muted hover:text-brand-gray transition-colors cursor-pointer"
-                      >
-                        {isExpanded ? 'Ocultar detalles' : 'Ver ciclo y detalles'}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => handleOpenRegistration(`${club.title} · ${club.subtitle}`, 'club', club.schedule, club.location)}
-                        className="wireframe-button-primary !bg-black hover:!bg-tierra-ink !h-9 !px-4 !text-xs cursor-pointer"
-                      >
-                        Inscribirme <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {thisWeek.map((evt) => {
+              const d = daysFromNow(evt.offset);
+              return (
+                <article key={evt.id} className="relative flex flex-col gap-3 bg-white border border-brand-border p-6">
+                  <span className="absolute top-0 inset-x-0 h-1 bg-tierra" aria-hidden="true" />
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-4xl font-bold leading-none tabular-nums text-brand-gray">{d.getDate()}</span>
+                    <span className="text-sm text-brand-muted">{evt.offset === 0 ? 'Ya abierta' : `${cap(WEEKDAYS[d.getDay()])} · ${MONTHS[d.getMonth()]}`}</span>
+                    <span className="ml-auto chip bg-tierra/15 text-tierra-ink font-bold">{evt.category}</span>
                   </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* PESTAÑA 2: AGENDA CULTURAL */}
-        {activeTab === 'eventos' && (
-          <div className="space-y-6 mb-16">
-            <div className="flex flex-wrap gap-2">
-              {['todos', 'exposiciones', 'talleres', 'cineforo', 'música', 'conversatorios'].map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setEventFilter(cat)}
-                  className={`px-3.5 py-1.5 text-xs font-bold capitalize border transition-colors cursor-pointer ${
-                    eventFilter === cat
-                      ? 'bg-black border-black text-white'
-                      : 'bg-white border-brand-border text-brand-gray hover:border-black'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            <div className="space-y-4">
-              {filteredEvents.map((evt) => (
-                <div
-                  key={evt.id}
-                  className="group bg-white border border-brand-border hover:border-brand-gray p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-colors"
-                >
-                  <div className="flex items-start gap-5 flex-1">
-                    <div className={`w-20 h-20 shrink-0 flex flex-col items-center justify-center text-center p-2 ${evt.highlight ? 'bg-tierra text-black' : 'bg-brand-gray text-white'}`}>
-                      <span className="text-2xl font-bold leading-none tabular-nums">{evt.day}</span>
-                      <span className="text-xs font-medium mt-1 leading-tight">{evt.month}</span>
-                    </div>
-
-                    <div className="space-y-2 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="chip bg-brand-light border border-brand-border text-brand-gray font-bold">
-                          {evt.category}
-                        </span>
-                        {evt.highlight && (
-                          <span className="chip bg-fuego text-black font-bold">
-                            Destacado
-                          </span>
-                        )}
-                      </div>
-                      <h4 className="text-lg md:text-xl font-bold text-brand-gray leading-snug">{evt.title}</h4>
-                      <p className="text-sm text-brand-gray/75 leading-relaxed max-w-2xl">{evt.desc}</p>
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-brand-muted pt-1">
-                        <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> {evt.time}</span>
-                        <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> {evt.location}</span>
-                        <span className="inline-flex items-center gap-1.5 font-bold text-tierra-ink"><CheckCircle className="w-3.5 h-3.5" /> {evt.spots}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex sm:flex-row md:flex-col gap-2 shrink-0">
+                  <h3 className="text-lg font-bold text-brand-gray leading-snug">{evt.title}</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">{evt.desc}</p>
+                  <div className="mt-auto pt-3 border-t border-brand-border flex items-center justify-between gap-3">
+                    <span className="text-xs text-brand-muted">{evt.location}<br />{evt.spots}</span>
                     <button
                       type="button"
-                      onClick={() => handleOpenRegistration(evt.title, 'evento', `${evt.day} ${evt.month} · ${evt.time}`, evt.location)}
-                      className="wireframe-button-primary !bg-black hover:!bg-tierra-ink cursor-pointer"
+                      onClick={() => handleOpenRegistration(evt.title, 'evento', `${cap(WEEKDAYS[d.getDay()])} ${d.getDate()} · ${evt.time}`, evt.location)}
+                      className="shrink-0 h-9 px-4 bg-black text-white text-sm font-bold hover:bg-tierra-ink transition-colors cursor-pointer"
                     >
-                      Reservar cupo
+                      {evt.spots.includes('cupos') ? 'Reservar' : 'Avisarme'}
                     </button>
-                    <Link
-                      to="/agenda"
-                      className="wireframe-button-secondary"
-                    >
-                      Ver en agenda
-                    </Link>
                   </div>
-                </div>
-              ))}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 2 · Clubes: los 5 a la vista + una tarjeta para proponer el sexto */}
+        <div className="mb-16">
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold text-brand-gray">Clubes</h2>
+              <p className="text-sm text-gray-600 mt-1">Gratis y abiertos a toda la comunidad. No hace falta experiencia.</p>
             </div>
           </div>
-        )}
-
-        {/* Convocatoria abierta */}
-        <div className="bg-brand-light border border-brand-border p-8 md:p-10 mb-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="max-w-2xl">
-            <span className="chip bg-fuego text-black font-bold mb-3">Convocatoria abierta</span>
-            <h3 className="text-2xl font-bold text-brand-gray mb-2">¿Tienes una iniciativa cultural o artística?</h3>
-            <p className="text-sm text-brand-gray/75 leading-relaxed">
-              Estudiantes, profesores y colaboradores pueden solicitar el hall de exposiciones, auditorios o proponer un nuevo club o taller.
-            </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {clubs.map((club) => {
+              const next = nextWeekday(club.weekday);
+              return (
+                <article key={club.id} className="relative flex flex-col gap-4 bg-white border border-brand-border p-6">
+                  <span className={`absolute top-0 inset-x-0 h-1 ${club.bar}`} aria-hidden="true" />
+                  <div className="flex items-center gap-3">
+                    <span className={`w-10 h-10 shrink-0 flex items-center justify-center ${club.tint}`}>{club.icon}</span>
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-bold text-brand-gray leading-tight">{club.title}</h3>
+                      <span className="text-xs text-brand-muted">{club.subtitle} · {club.badge}</span>
+                    </div>
+                  </div>
+                  <p className="text-sm font-bold text-brand-gray leading-snug">{club.now}</p>
+                  <p className="text-sm text-gray-600 leading-relaxed">{club.description}</p>
+                  <details className="text-sm group/d">
+                    <summary className="cursor-pointer text-brand-muted hover:text-brand-gray font-bold list-none">Qué traer y quién coordina</summary>
+                    <p className="text-gray-600 mt-2">{club.bringText}</p>
+                    <p className="text-gray-600 mt-1">Coordina: {club.coordinator}</p>
+                  </details>
+                  <div className="mt-auto pt-4 border-t border-brand-border flex items-center justify-between gap-3">
+                    <span className="text-xs text-brand-gray">
+                      <span className="block font-bold">Próxima: {cap(WEEKDAYS[next.getDay()])} {next.getDate()}</span>
+                      <span className="text-brand-muted">{club.location}</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleOpenRegistration(`${club.title} · ${club.subtitle}`, 'club', club.schedule, club.location)}
+                      className="shrink-0 h-9 px-4 bg-black text-white text-sm font-bold hover:bg-tierra-ink transition-colors cursor-pointer"
+                    >
+                      Unirme
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+            {/* La única invitación a proponer: completa la cuadrícula */}
+            <article className="flex flex-col justify-between gap-4 border-2 border-dashed border-tierra-ink/40 bg-tierra/5 p-6">
+              <div className="space-y-2">
+                <Plus className="w-6 h-6 text-tierra-ink" />
+                <h3 className="text-lg font-bold text-brand-gray">¿Falta tu club?</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">Propón un club, un taller o una exposición. Te prestamos el hall, el auditorio o una sala, y te respondemos en 5 días hábiles.</p>
+              </div>
+              <button type="button" onClick={() => setProposalModal(true)} className="self-start h-9 px-4 border border-black text-sm font-bold hover:bg-black hover:text-white transition-colors cursor-pointer">
+                Proponer
+              </button>
+            </article>
           </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => setProposalModal(true)}
-              className="wireframe-button-primary !bg-black hover:!bg-tierra-ink cursor-pointer"
-            >
-              Presentar propuesta
-            </button>
-            <Link to="/contacto" className="wireframe-button-secondary">
-              Contactar coordinación
-            </Link>
+        </div>
+
+        {/* 3 · De la colección: lo que recomiendan los clubes */}
+        <div className="mb-16">
+          <h2 className="text-2xl md:text-3xl font-bold text-brand-gray mb-2">De la colección</h2>
+          <p className="text-sm text-gray-600 mb-6">Lo que recomiendan los clubes este mes. Todo se presta en la biblioteca.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {COLLECTION_PICKS.map((pick) => (
+              <Link key={pick.title} to={pick.path} className="group flex gap-4 items-center bg-brand-light border border-brand-border hover:border-brand-gray p-5 transition-colors">
+                {pick.kind === 'Vinilo' ? (
+                  <span className="w-16 h-16 shrink-0 rounded-full flex items-center justify-center" style={{ background: `radial-gradient(circle, ${pick.color} 0 30%, #111 31% 100%)` }} aria-hidden="true"><span className="w-2 h-2 rounded-full bg-black" /></span>
+                ) : (
+                  <span className="w-12 h-16 shrink-0 flex items-end p-1.5 text-white text-[0.65rem] font-bold leading-tight" style={{ background: pick.color }} aria-hidden="true">{pick.kind === 'Película' ? <Film className="w-5 h-5" /> : <BookOpen className="w-5 h-5" />}</span>
+                )}
+                <span className="min-w-0">
+                  <span className="block text-xs font-bold text-tierra-ink">{pick.kind} · {pick.by}</span>
+                  <span className="block font-bold text-brand-gray leading-snug group-hover:text-brand-blue transition-colors">{pick.title}</span>
+                  <span className="block text-sm text-gray-600">{pick.meta}</span>
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
 
         {/* ANS */}
         <div className="max-w-4xl mx-auto">
           <ServiceSLA 
-            title="ANS: Gestión y Espacios de Cultura y Creatividad"
+            title="Cultura y creatividad"
             items={culturalSLA}
           />
         </div>

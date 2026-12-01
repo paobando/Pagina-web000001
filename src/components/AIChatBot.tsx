@@ -88,10 +88,10 @@ export default function AIChatBot() {
                 </div>
               </div>
               <div className="flex items-center gap-2 relative z-10">
-                <button onClick={() => setIsOpen(false)} className="hover:bg-white/10 p-2 rounded-full transition-colors">
+                <button onClick={() => setIsOpen(false)} className="hover:bg-white/10 p-2 transition-colors cursor-pointer">
                   <Minus className="w-5 h-5" />
                 </button>
-                <button onClick={() => setIsOpen(false)} className="hover:bg-white/10 p-2 rounded-full transition-colors">
+                <button onClick={() => setIsOpen(false)} className="hover:bg-white/10 p-2 transition-colors cursor-pointer">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -171,7 +171,7 @@ export default function AIChatBot() {
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ scale: 1.05, y: -4 }}
         whileTap={{ scale: 0.95 }}
-        className={`w-12 h-12 md:w-14 md:h-14 flex items-center justify-center shadow-lg transition-all duration-300 rounded-full ${isOpen ? 'bg-brand-gray text-white rotate-90' : 'bg-brand-blue text-white'}`}
+        className={`w-12 h-12 md:w-14 md:h-14 flex items-center justify-center shadow-lg transition-all duration-300 cursor-pointer ${isOpen ? 'bg-brand-gray text-white rotate-90' : 'bg-brand-blue text-white'}`}
       >
         <AnimatePresence mode="wait">
           {isOpen ? (

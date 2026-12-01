@@ -400,9 +400,9 @@ export function GuiasTutoriales() {
       <section className="wireframe-section">
         <div className="mb-12 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex gap-4">
-            <button className="px-6 py-2 bg-brand-blue text-white font-bold text-sm rounded-full">Todos</button>
-            <button className="px-6 py-2 bg-brand-light text-brand-gray font-bold text-sm rounded-full hover:bg-gray-200">Videos</button>
-            <button className="px-6 py-2 bg-brand-light text-brand-gray font-bold text-sm rounded-full hover:bg-gray-200">Guías PDF</button>
+            <button className="px-6 py-2 bg-brand-blue text-white font-bold text-sm cursor-pointer">Todos</button>
+            <button className="px-6 py-2 bg-brand-light text-brand-gray font-bold text-sm hover:bg-gray-200 cursor-pointer">Videos</button>
+            <button className="px-6 py-2 bg-brand-light text-brand-gray font-bold text-sm hover:bg-gray-200 cursor-pointer">Guías PDF</button>
           </div>
           <div className="relative w-full md:w-64">
             <input type="text" placeholder="Filtrar guías..." className="wireframe-input py-2 text-sm pl-10" />
@@ -792,7 +792,7 @@ export function RepositorioAudiovisual() {
                     {/* Centered Play Button */}
                     <button
                       onClick={() => setActiveMedia(item)}
-                      className="relative z-10 w-14 h-14 rounded-full bg-white/90 text-brand-blue flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-white transition-transform duration-300 cursor-pointer"
+                      className="relative z-10 w-14 h-14 bg-white/90 text-brand-blue flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-white transition-transform duration-300 cursor-pointer"
                       aria-label="Reproducir recurso"
                     >
                       {item.format === 'Video' && <Play className="w-6 h-6 ml-1 fill-current" />}

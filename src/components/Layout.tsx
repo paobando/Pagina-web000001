@@ -415,9 +415,9 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-3 pt-1">
               <span className="text-xs font-bold uppercase tracking-widest text-white/70">Síguenos:</span>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-7 h-7 rounded-full bg-white/10 hover:bg-white hover:text-[#5454E9] flex items-center justify-center text-xs font-bold transition-colors">ig</a>
-              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-7 h-7 rounded-full bg-white/10 hover:bg-white hover:text-[#5454E9] flex items-center justify-center text-xs font-bold transition-colors">fb</a>
-              <a href="https://x.com" target="_blank" rel="noreferrer" className="w-7 h-7 rounded-full bg-white/10 hover:bg-white hover:text-[#5454E9] flex items-center justify-center text-xs font-bold transition-colors">x</a>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-7 h-7 bg-white/10 hover:bg-white hover:text-[#5454E9] flex items-center justify-center text-xs font-bold transition-colors">ig</a>
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-7 h-7 bg-white/10 hover:bg-white hover:text-[#5454E9] flex items-center justify-center text-xs font-bold transition-colors">fb</a>
+              <a href="https://x.com" target="_blank" rel="noreferrer" className="w-7 h-7 bg-white/10 hover:bg-white hover:text-[#5454E9] flex items-center justify-center text-xs font-bold transition-colors">x</a>
             </div>
           </div>
 

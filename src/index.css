@@ -59,6 +59,13 @@
     outline: 2px solid var(--color-fuego-ink);
     outline-offset: 2px;
   }
+  button,
+  [type="button"],
+  [type="submit"],
+  [type="reset"],
+  [role="button"] {
+    border-radius: 0;
+  }
 }
 
 @layer components {

@@ -304,7 +304,6 @@ export default function Inicio() {
               <span className={`absolute top-0 inset-x-0 h-1 ${PILLARS[featured.pillar].bar}`} aria-hidden="true" />
               <span className="flex items-center justify-between gap-3">
                 <span className="chip bg-fuego text-black font-bold">Abierto a todos</span>
-                <img src={PILLARS[featured.pillar].symbol} alt="" className="w-8 h-8 opacity-80" />
               </span>
               <span className="flex items-end gap-4">
                 <span className="text-6xl md:text-7xl font-bold leading-none tabular-nums">{featuredDate.getDate()}</span>

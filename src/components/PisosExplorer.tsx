@@ -135,7 +135,7 @@ export default function PisosExplorer({ today, eyebrow, thisWeek = {} }: { today
           </div>
         </div>
 
-        <div className="hidden lg:flex flex-col gap-4 mt-auto">
+        <div className="hidden lg:flex flex-col gap-4 pt-2">
           {today !== undefined && (
             <span className="inline-flex items-center gap-2 text-sm text-brand-gray">
               <Clock className="w-4 h-4 text-brand-muted" />

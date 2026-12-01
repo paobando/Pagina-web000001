@@ -89,7 +89,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 <h2 className="text-sm font-black text-gray-500 uppercase tracking-widest">Búsqueda de Secciones</h2>
                 <button 
                   onClick={onClose}
-                  className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+                  className="p-2 hover:bg-gray-100 transition-colors cursor-pointer"
                 >
                   <X className="w-6 h-6 text-gray-500" />
                 </button>

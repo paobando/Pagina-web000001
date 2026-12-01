@@ -537,7 +537,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
                   </div>
                   <button
                     onClick={() => setSelectedBook(null)}
-                    className="w-10 h-10 border border-brand-border hover:border-brand-gray rounded-full flex items-center justify-center transition-all bg-white text-brand-gray"
+                    className="w-10 h-10 border border-brand-border hover:border-brand-gray flex items-center justify-center transition-all bg-white text-brand-gray cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -598,29 +598,29 @@ export default function BookSlider({ eyebrow, title, description, className, com
 
                 {/* Library location and status system - Beautiful Single Panel */}
                 <div className="border border-brand-border rounded-xl overflow-hidden bg-white shadow-xs">
-                  <div className="bg-brand-light border-b border-brand-border p-4 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-brand-blue" />
-                      <span className="text-xs font-black text-brand-gray uppercase tracking-wider">Localización en Biblioteca</span>
+                  <div className="bg-brand-light border-b border-brand-border px-4 py-3 flex items-center justify-between gap-2 flex-nowrap">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <MapPin className="w-4 h-4 text-brand-blue shrink-0" />
+                      <span className="text-[11px] font-black text-brand-gray uppercase tracking-wide whitespace-nowrap truncate">Localización en Biblioteca</span>
                     </div>
-                    <span className="text-xs font-mono font-bold bg-white border border-brand-border px-2.5 py-1 text-brand-gray rounded-sm shadow-2xs">
+                    <span className="text-[11px] font-mono font-bold bg-white border border-brand-border px-2 py-1 text-brand-gray rounded-sm shadow-2xs whitespace-nowrap shrink-0">
                       Código: {selectedBook.callNumber}
                     </span>
                   </div>
                   
-                  <div className="p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                    <div>
-                      <h5 className="text-xs font-black uppercase text-gray-500 tracking-wider mb-1">Ubicación de Colección</h5>
-                      <p className="text-sm font-black text-brand-gray">{selectedBook.location}</p>
+                  <div className="px-4 py-4 flex flex-row justify-between items-center gap-3 flex-nowrap">
+                    <div className="min-w-0">
+                      <h5 className="text-[11px] font-black uppercase text-gray-500 tracking-wide mb-0.5 whitespace-nowrap">Ubicación de Colección</h5>
+                      <p className="text-sm font-black text-brand-gray whitespace-nowrap truncate">{selectedBook.location}</p>
                     </div>
-                    <div className="sm:text-right shrink-0">
-                      <span className={`inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full ${
+                    <div className="text-right shrink-0">
+                      <span className={`inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide px-2.5 py-1 whitespace-nowrap ${
                         selectedBook.available 
                           ? 'bg-green-50 text-green-700 border border-green-200' 
                           : 'bg-amber-50 text-amber-700 border border-amber-200'
                       }`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${selectedBook.available ? 'bg-green-500' : 'bg-amber-500'}`} />
-                        {selectedBook.copies.split(' Copias')[0]} Disponibles
+                        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${selectedBook.available ? 'bg-green-500' : 'bg-amber-500'}`} />
+                        {selectedBook.copies.split(/ copias/i)[0]} disponibles
                       </span>
                     </div>
                   </div>
@@ -629,45 +629,45 @@ export default function BookSlider({ eyebrow, title, description, className, com
                 {/* Detailed Copies / Ejemplares Table */}
                 {selectedBook.copiesList && selectedBook.copiesList.length > 0 && (
                   <div className="pt-4 border-t border-brand-border">
-                    <div className="flex justify-between items-center mb-4">
-                      <h4 className="text-xs font-black uppercase text-gray-500 tracking-widest">Ejemplares Físicos</h4>
-                      <span className="text-xs font-black uppercase tracking-wider text-brand-blue bg-brand-blue/5 border border-brand-blue/20 px-2.5 py-1 rounded-sm">
+                    <div className="flex justify-between items-center gap-2 mb-4">
+                      <h4 className="text-xs font-black uppercase text-gray-500 tracking-widest whitespace-nowrap">Ejemplares Físicos</h4>
+                      <span className="text-xs font-black uppercase tracking-wider text-brand-blue bg-brand-blue/5 border border-brand-blue/20 px-2.5 py-1 rounded-sm whitespace-nowrap">
                         Total: {selectedBook.copiesList.length} {selectedBook.copiesList.length === 1 ? 'ejemplar' : 'ejemplares'}
                       </span>
                     </div>
                     
-                    <div className="border border-brand-border overflow-hidden rounded-lg bg-white shadow-xs">
+                    <div className="border border-brand-border overflow-x-auto rounded-lg bg-white shadow-xs">
                       <table className="w-full text-left border-collapse">
                         <thead>
-                          <tr className="bg-brand-light border-b border-brand-border text-xs font-black uppercase tracking-widest text-gray-500">
-                            <th className="py-2 px-4">Código</th>
-                            <th className="py-2 px-4">Tipo de Ítem</th>
-                            <th className="py-2 px-4 text-right">Estado</th>
+                          <tr className="bg-brand-light border-b border-brand-border text-xs font-black uppercase tracking-wider text-gray-500">
+                            <th className="py-2.5 px-3 whitespace-nowrap">Código</th>
+                            <th className="py-2.5 px-3 whitespace-nowrap">Tipo de Ítem</th>
+                            <th className="py-2.5 px-3 text-right whitespace-nowrap">Estado</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-brand-border text-xs">
                           {selectedBook.copiesList.map((copy, idx) => (
                             <tr key={idx} className="hover:bg-brand-light/30 transition-colors">
-                              <td className="py-3 px-4 font-mono font-bold text-brand-gray">{copy.barcode}</td>
-                              <td className="py-3 px-4 font-medium text-gray-500">
-                                <span className="inline-block px-2 py-0.5 bg-gray-50 border border-gray-200 text-xs rounded-sm uppercase tracking-wide">
+                              <td className="py-3 px-3 font-mono font-bold text-brand-gray whitespace-nowrap">{copy.barcode}</td>
+                              <td className="py-3 px-3 font-medium text-gray-500 whitespace-nowrap">
+                                <span className="inline-block px-2 py-0.5 bg-gray-50 border border-gray-200 text-xs rounded-sm uppercase tracking-wide whitespace-nowrap">
                                   {copy.type}
                                 </span>
                               </td>
-                              <td className="py-3 px-4 text-right">
+                              <td className="py-3 px-3 text-right whitespace-nowrap">
                                 {copy.status === 'Disponible' ? (
-                                  <span className="inline-flex items-center gap-1.5 text-green-600 font-bold justify-end">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                  <span className="inline-flex items-center gap-1.5 text-green-600 font-bold justify-end whitespace-nowrap">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-green-500 shrink-0"></span>
                                     Disponible
                                   </span>
                                 ) : (
-                                  <span className="inline-flex flex-col text-amber-600 font-bold items-end leading-none">
+                                  <span className="inline-flex flex-col text-amber-600 font-bold items-end leading-none whitespace-nowrap">
                                     <span className="inline-flex items-center gap-1.5">
-                                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
                                       En Préstamo
                                     </span>
                                     {copy.returnDate && (
-                                      <span className="text-xs text-gray-500 font-bold uppercase tracking-wider mt-1 block">
+                                      <span className="text-xs text-gray-500 font-bold uppercase tracking-wider mt-1 block whitespace-nowrap">
                                         Devolución: {copy.returnDate}
                                       </span>
                                     )}
@@ -710,20 +710,20 @@ export default function BookSlider({ eyebrow, title, description, className, com
               <div className="p-8 md:p-10 border-t border-brand-border bg-brand-light flex gap-3.5 sticky bottom-0">
                 <button 
                   onClick={() => alert(`El comando de reserva para "${selectedBook.title}" ha sido enviado. Por favor inicia sesión para completar la reserva física.`)}
-                  className="wireframe-button-primary rounded-full hover:scale-[1.02] transform transition-transform active:scale-[0.98] cursor-pointer flex-grow text-xs uppercase tracking-wider py-4"
+                  className="wireframe-button-primary hover:scale-[1.02] transform transition-transform active:scale-[0.98] cursor-pointer flex-grow text-xs uppercase tracking-wider py-4"
                 >
                   Reservar Copia
                 </button>
                 <button 
                   onClick={() => alert(`Enlace directo al catálogo virtual copiado para "${selectedBook.title}".`)}
-                  className="w-12 h-12 border border-brand-border hover:border-brand-blue hover:text-brand-blue rounded-full flex items-center justify-center transition-all bg-white shrink-0 shadow-sm"
+                  className="w-12 h-12 border border-brand-border hover:border-brand-blue hover:text-brand-blue flex items-center justify-center transition-all bg-white shrink-0 shadow-sm cursor-pointer"
                   title="Compartir recurso"
                 >
                   <Share2 className="w-5 h-5" />
                 </button>
                 <button 
                   onClick={() => alert(`Ponte en contacto con referencia al código ${selectedBook.callNumber} para asistencia.`)}
-                  className="w-12 h-12 border border-brand-border hover:border-brand-blue hover:text-brand-blue rounded-full flex items-center justify-center transition-all bg-white shrink-0 shadow-sm"
+                  className="w-12 h-12 border border-brand-border hover:border-brand-blue hover:text-brand-blue flex items-center justify-center transition-all bg-white shrink-0 shadow-sm cursor-pointer"
                   title="Ayuda bibliotecaria"
                 >
                   <HelpCircle className="w-5 h-5" />

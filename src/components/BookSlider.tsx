@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Star, BookOpen, X, MapPin, CheckCircle, HelpCircle, Bookmark, Share2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, BookOpen, X, MapPin, CheckCircle, HelpCircle, Bookmark, Share2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface BookCopy {
@@ -9,6 +9,8 @@ interface BookCopy {
   returnDate?: string;
 }
 
+type Mood = 'desconectar' | 'aprender' | 'corto';
+
 interface Book {
   id: number;
   title: string;
@@ -17,6 +19,9 @@ interface Book {
   categoryLabel: string;
   year: string;
   rating: number;
+  /** Quién lo recomienda (reemplaza las estrellas: una biblioteca recomienda, no califica). Contenido de ejemplo. */
+  recommendedBy: string;
+  moods: Mood[];
   accentColor: string;
   synopsis: string;
   pages: number;
@@ -37,6 +42,8 @@ const BOOKS_DATA: Book[] = [
     categoryLabel: 'Ficción & Ensayo',
     year: '1967',
     rating: 4.9,
+    recommendedBy: 'Laura, piso 2',
+    moods: ['desconectar'],
     accentColor: '#5454E9', // brand-blue
     synopsis: 'La obra maestra del realismo mágico, que relata la historia de siete generaciones de la familia Buendía en el pueblo ficticio de Macondo.',
     pages: 496,
@@ -61,6 +68,8 @@ const BOOKS_DATA: Book[] = [
     categoryLabel: 'Ciencia & Tecno',
     year: '2025',
     rating: 4.8,
+    recommendedBy: 'Andrés, referencia',
+    moods: ['aprender', 'corto'],
     accentColor: '#10B981', // emerald
     synopsis: 'Un examen riguroso de la transformación digital de nuestra cultura, explorando la ética, el procesamiento natural de datos y su impacto humano.',
     pages: 324,
@@ -82,6 +91,8 @@ const BOOKS_DATA: Book[] = [
     categoryLabel: 'Diseño & Arte',
     year: '2024',
     rating: 4.7,
+    recommendedBy: 'Camila, taller de diseño',
+    moods: ['aprender', 'corto'],
     accentColor: '#F59E0B', // amber
     synopsis: 'Estrategias y principios prácticos para diseñadores de productos y arquitectos que buscan minimizar el impacto ecológico y maximizar la economía circular.',
     pages: 280,
@@ -102,6 +113,8 @@ const BOOKS_DATA: Book[] = [
     categoryLabel: 'Ciencia & Tecno',
     year: '2023',
     rating: 4.6,
+    recommendedBy: 'Andrés, referencia',
+    moods: ['aprender'],
     accentColor: '#8B5CF6', // violet
     synopsis: 'El célebre matemático de Oxford explora lo que sucede cuando las máquinas se adentran en territorios considerados únicamente humanos: pintar, componer y escribir.',
     pages: 384,
@@ -124,6 +137,8 @@ const BOOKS_DATA: Book[] = [
     categoryLabel: 'Economía & Negocios',
     year: '2025',
     rating: 4.9,
+    recommendedBy: 'Julián, piso 3',
+    moods: ['aprender'],
     accentColor: '#EC4899', // pink
     synopsis: 'Una propuesta detallada para repensar las cadenas de suministro y el desarrollo industrial en el continente para lograr soberanía productiva y ecológica.',
     pages: 412,
@@ -146,6 +161,8 @@ const BOOKS_DATA: Book[] = [
     categoryLabel: 'Ficción & Ensayo',
     year: '2022',
     rating: 4.8,
+    recommendedBy: 'Laura, piso 2',
+    moods: ['desconectar'],
     accentColor: '#3B82F6', // blue
     synopsis: 'La asombrosa historia de Alexander von Humboldt, el naturalista que propuso una visión global del planeta como ecosistema interconectado mucho antes de que se acuñara la palabra.',
     pages: 576,
@@ -163,9 +180,20 @@ const BOOKS_DATA: Book[] = [
   }
 ];
 
+// Chips de ánimo (versión compacta de Inicio): una forma breve de descubrir sin más secciones.
+const MOODS: { id: Mood | 'todos'; label: string }[] = [
+  { id: 'todos', label: 'Todo' },
+  { id: 'desconectar', label: 'Quiero desconectarme' },
+  { id: 'aprender', label: 'Quiero aprender algo nuevo' },
+  { id: 'corto', label: 'Algo corto para hoy' },
+];
+
+// Portada: el color del libro de fondo y tinta que pase contraste AA sobre él.
+const WHITE_INK = new Set(['#5454E9']);
+
 const CATEGORIES = [
   { id: 'todos', label: 'Todos' },
-  { id: 'mas-consultados', label: 'Más consultados' },
+  { id: 'mas-consultados', label: 'Más prestados' },
   { id: 'literatura', label: 'Ficción & Ensayo' },
   { id: 'tecnologia', label: 'Ciencia & Tecno' },
   { id: 'diseno', label: 'Diseño & Arte' },
@@ -181,15 +209,19 @@ type BookSliderProps = {
   className?: string;
   /** Versión corta: portadas pequeñas, sin descripción ni filtros. */
   compact?: boolean;
+  /** Muestra los chips de ánimo encima del carrusel. */
+  moods?: boolean;
 };
 
-export default function BookSlider({ eyebrow, title, description, className, compact = false }: BookSliderProps = {}) {
+export default function BookSlider({ eyebrow, title, description, className, compact = false, moods = false }: BookSliderProps = {}) {
   const [selectedCategory, setSelectedCategory] = useState('todos');
+  const [selectedMood, setSelectedMood] = useState<Mood | 'todos'>('todos');
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   const filteredBooks = BOOKS_DATA.filter(book => {
+    if (selectedMood !== 'todos' && !book.moods.includes(selectedMood)) return false;
     if (selectedCategory === 'todos') return true;
     if (selectedCategory === 'mas-consultados') return book.rating >= 4.8;
     return book.category === selectedCategory;
@@ -220,7 +252,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
       sliderRef.current.scrollLeft = 0;
       setScrollProgress(0);
     }
-  }, [selectedCategory]);
+  }, [selectedCategory, selectedMood]);
 
   return (
     <section className={`relative overflow-hidden ${className ?? 'py-14 bg-white border-t border-brand-border'}`}>
@@ -233,7 +265,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
         <div className={`flex flex-col md:flex-row md:items-end justify-between ${compact ? 'mb-6 gap-4' : 'mb-8 gap-6'}`}>
           <div>
             {eyebrow ?? <p className="eyebrow text-brand-gray">Colección destacada</p>}
-            <h2 className={`section-title ${compact ? '!text-2xl md:!text-[32px] mb-0' : 'mb-3'}`}>
+            <h2 className={`section-title ${compact && !moods ? '!text-2xl md:!text-[32px] mb-0' : compact ? 'mb-0' : 'mb-3'}`}>
               {title ?? <>Novedades <span className="text-brand-blue">bibliográficas</span></>}
             </h2>
             {!compact && <p className="text-brand-gray/80 text-base leading-[1.3] max-w-2xl">
@@ -259,6 +291,28 @@ export default function BookSlider({ eyebrow, title, description, className, com
             </button>
           </div>
         </div>
+
+        {/* Chips de ánimo */}
+        {moods && (
+          <div className="flex gap-2 mb-8 overflow-x-auto no-scrollbar -mx-4 px-4 md:mx-0 md:px-0" role="group" aria-label="¿Qué quieres leer?">
+            {MOODS.map((m) => {
+              const on = selectedMood === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setSelectedMood(m.id)}
+                  className={`shrink-0 h-10 px-4 text-sm border cursor-pointer transition-colors ${
+                    on ? 'bg-black border-black text-white font-bold' : 'bg-white border-brand-border text-brand-gray hover:border-brand-gray'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Category Filters Grid */}
         <div className={`${compact ? 'hidden' : 'flex'} flex-wrap gap-2 md:gap-3 mb-12 overflow-x-auto pb-2 no-scrollbar`}>
@@ -300,6 +354,30 @@ export default function BookSlider({ eyebrow, title, description, className, com
                     onClick={() => setSelectedBook(book)}
                     className="flex flex-col group/book cursor-pointer text-left h-full"
                   >
+                    {compact ? (
+                      <>
+                        {/* Portada tipográfica: color del libro, título grande, sin repetir datos */}
+                        <div
+                          className="aspect-[2/3] relative flex flex-col justify-between p-4 mb-3 shadow-md transition-transform duration-300 group-hover/book:-translate-y-2 group-hover/book:shadow-lg"
+                          style={{ backgroundColor: book.accentColor, color: WHITE_INK.has(book.accentColor) ? '#fff' : '#000' }}
+                        >
+                          <span className="absolute left-0 inset-y-0 w-2 bg-black/15" aria-hidden="true" />
+                          <span className="text-xs font-bold uppercase tracking-wider opacity-80 pl-1">{book.categoryLabel}</span>
+                          <span className="text-lg md:text-xl font-bold leading-[1.15] line-clamp-4 pl-1">{book.title}</span>
+                          <span className="text-xs font-bold pl-1 truncate">{book.author.split(',')[0]}</span>
+                        </div>
+                        <div className="flex flex-col gap-1 px-0.5">
+                          <span className="text-sm text-brand-gray leading-[1.3]">
+                            <span className="text-brand-gray/70">Recomienda </span><span className="font-bold">{book.recommendedBy}</span>
+                          </span>
+                          <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${book.available ? 'text-tierra-ink' : 'text-fuego-ink'}`}>
+                            <span className={`w-1.5 h-1.5 rounded-full ${book.available ? 'bg-tierra' : 'bg-fuego'}`} aria-hidden="true" />
+                            {book.available ? 'Disponible' : 'Prestado'}
+                          </span>
+                        </div>
+                      </>
+                    ) : (
+                    <>
                     {/* Visual 3D Book Cover Simulator */}
                     <div className={`aspect-[3/4] rounded-2xl relative ${compact ? '' : 'mb-6'} overflow-hidden transition-all duration-500 transform group-hover/book:-translate-y-4 group-hover/book:rotate-[-2deg] group-hover/book:shadow-[0_24px_45px_0_rgba(0,0,0,0.12)] bg-brand-light border border-brand-border flex flex-col justify-between ${compact ? 'p-4 mb-3' : 'p-7'} shadow-md`}>
                       
@@ -321,10 +399,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
                         <span className="text-[9px] font-black uppercase tracking-[0.2em] opacity-40">
                           {book.categoryLabel}
                         </span>
-                        <div className="flex items-center gap-1">
-                          <Star className="w-3 h-3 text-brand-blue fill-brand-blue" />
-                          <span className="text-[10px] font-black text-brand-gray">{book.rating}</span>
-                        </div>
+
                       </div>
 
                       {/* Cover Core Content */}
@@ -374,6 +449,8 @@ export default function BookSlider({ eyebrow, title, description, className, com
                         </span>
                       </div>
                     </div>
+                    </>
+                    )}
                   </div>
                 </motion.div>
               ))}
@@ -452,11 +529,9 @@ export default function BookSlider({ eyebrow, title, description, className, com
                     <p className="text-brand-gray font-bold text-sm">
                       Por <span className="underline decoration-brand-blue/30">{selectedBook.author}</span>
                     </p>
-                    <div className="flex items-center gap-1.5 mt-2 mb-3">
-                      <Star className="w-4 h-4 text-brand-blue fill-brand-blue" />
-                      <span className="text-xs font-black text-brand-gray">{selectedBook.rating}</span>
-                      <span className="text-xs text-gray-400">| de la crítica Icesi</span>
-                    </div>
+                    <p className="text-sm text-brand-gray mt-2 mb-3">
+                      Recomienda <span className="font-bold">{selectedBook.recommendedBy}</span>
+                    </p>
 
                     {/* Integrated Quick Badges: Availability Status and Physical Location */}
                     <div className="flex flex-wrap gap-1.5 mt-1">

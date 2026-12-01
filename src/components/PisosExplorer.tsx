@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  ArrowRight, Clock, Monitor, Music, Puzzle, BookMarked, Library, Users, PenTool,
+  ArrowRight, Clock, CalendarDays, Monitor, Music, Puzzle, BookMarked, Library, Users, PenTool,
   Presentation, Hammer, Archive, Laptop, Image, Volume1, Volume2, VolumeX,
 } from 'lucide-react';
 
@@ -85,10 +85,13 @@ const FLOORS: Floor[] = [
 
 const AMBIENCE_ICON = { 1: VolumeX, 2: Volume1, 3: Volume2 } as const;
 
-export default function PisosExplorer({ today, eyebrow }: { today: string | null; eyebrow?: React.ReactNode }) {
+type ThisWeek = Partial<Record<Floor['n'], { id: number; title: string; when: string }>>;
+
+export default function PisosExplorer({ today, eyebrow, thisWeek = {} }: { today?: string | null; eyebrow?: React.ReactNode; thisWeek?: ThisWeek }) {
   const [active, setActive] = React.useState<Floor['n']>(3);
   const floor = FLOORS.find((f) => f.n === active)!;
   const AmbienceIcon = AMBIENCE_ICON[floor.ambience.level];
+  const happening = thisWeek[floor.n];
 
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
@@ -103,7 +106,7 @@ export default function PisosExplorer({ today, eyebrow }: { today: string | null
         <div className="relative pl-4" role="tablist" aria-label="Pisos de la biblioteca">
           {/* Fuego: atraviesa los tres pisos */}
           <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-fuego" aria-hidden="true" />
-          <div className="flex flex-row lg:flex-col gap-2">
+          <div className="flex flex-col sm:flex-row lg:flex-col gap-2">
             {FLOORS.map((f) => {
               const on = f.n === active;
               return (
@@ -123,7 +126,7 @@ export default function PisosExplorer({ today, eyebrow }: { today: string | null
                   <span className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-none tabular-nums">{f.n}</span>
                   <span className="flex flex-col min-w-0">
                     <span className={`text-[11px] lg:text-xs ${on ? 'text-white/60' : 'text-brand-muted'}`}>{f.element}</span>
-                    <span className="hidden sm:block text-sm lg:text-lg font-bold leading-tight truncate">{f.pillar}</span>
+                    <span className="block text-base sm:text-sm lg:text-lg font-bold leading-tight truncate">{f.pillar}</span>
                   </span>
                   <img src={f.symbol} alt="" className={`hidden lg:block ml-auto w-7 h-7 ${on ? 'brightness-[1.6]' : ''}`} />
                 </button>
@@ -133,10 +136,12 @@ export default function PisosExplorer({ today, eyebrow }: { today: string | null
         </div>
 
         <div className="hidden lg:flex flex-col gap-4 mt-auto">
-          <span className="inline-flex items-center gap-2 text-sm text-brand-gray">
-            <Clock className="w-4 h-4 text-brand-muted" />
-            {today ? <>Abierto hoy, {today}</> : 'Hoy cerrado'}
-          </span>
+          {today !== undefined && (
+            <span className="inline-flex items-center gap-2 text-sm text-brand-gray">
+              <Clock className="w-4 h-4 text-brand-muted" />
+              {today ? <>Abierto hoy, {today}</> : 'Hoy cerrado'}
+            </span>
+          )}
           <Link to="/la-biblioteca" className="wireframe-button-primary self-start !bg-black hover:!bg-agua">Conoce la biblioteca</Link>
         </div>
       </div>
@@ -191,6 +196,18 @@ export default function PisosExplorer({ today, eyebrow }: { today: string | null
               </div>
             </div>
 
+            {/* Esta semana aquí: une el piso con la agenda */}
+            {happening && (
+              <Link to={`/agenda/evento/${happening.id}`} className={`group flex items-center gap-4 px-6 md:px-10 py-4 border-b border-brand-border hover:bg-brand-light transition-colors`}>
+                <CalendarDays className={`w-5 h-5 shrink-0 ${floor.ink}`} />
+                <span className="flex flex-col min-w-0">
+                  <span className="text-xs text-brand-muted">Esta semana aquí · {happening.when}</span>
+                  <span className="text-sm md:text-base font-bold text-brand-gray group-hover:text-brand-blue transition-colors">{happening.title}</span>
+                </span>
+                <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-brand-gray group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            )}
+
             {/* Qué hay en el piso */}
             <div className="px-6 md:px-10 py-6 md:py-8">
               <p className="text-xs text-brand-muted mb-4">Qué encuentras en este piso</p>
@@ -227,10 +244,12 @@ export default function PisosExplorer({ today, eyebrow }: { today: string | null
           <Link to="/la-biblioteca" className="wireframe-button-primary self-start !bg-black hover:!bg-agua">
             Conoce la biblioteca <ArrowRight className="w-4 h-4" />
           </Link>
-          <span className="inline-flex items-center gap-2 text-sm text-brand-gray">
-            <Clock className="w-4 h-4 text-brand-muted" />
-            {today ? <>Abierto hoy, {today}</> : 'Hoy cerrado'}
-          </span>
+          {today !== undefined && (
+            <span className="inline-flex items-center gap-2 text-sm text-brand-gray">
+              <Clock className="w-4 h-4 text-brand-muted" />
+              {today ? <>Abierto hoy, {today}</> : 'Hoy cerrado'}
+            </span>
+          )}
         </div>
       </div>
     </div>

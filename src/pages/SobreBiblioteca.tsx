@@ -113,15 +113,6 @@ export function PreguntasFrecuentes() {
   );
 }
 
-/** Hitos: 1979 es la fundación de Icesi; el resto es contenido de ejemplo para reemplazar. */
-const HISTORY = [
-  { year: '1979', title: 'Nace la Universidad Icesi', text: 'Con ella, una pequeña sala de consulta para los primeros estudiantes.' },
-  { year: '1990s', title: 'El catálogo pasa a ser digital', text: 'Las fichas de papel dan paso a la búsqueda en computador.' },
-  { year: '2000s', title: 'Llegan las bases de datos', text: 'Revistas científicas del mundo, también desde casa.' },
-  { year: '2010s', title: 'Repositorio institucional', text: 'Las tesis y la investigación de Icesi, en acceso abierto.' },
-  { year: '2026', title: 'Territorio de saberes', text: 'Tres pisos, tres pilares: investigación, creatividad y cultura.' },
-];
-
 const PROMISES = [
   { title: 'Te respondemos en 2 días hábiles', text: 'Escríbenos por correo o por el chat. Si la pregunta es difícil, te decimos cuándo tendrás la respuesta.', cta: 'Escríbenos', path: '/contacto' },
   { title: 'Si no lo tenemos, lo conseguimos', text: 'Pedimos el libro o el artículo a otra biblioteca de la red, sin costo para ti.', cta: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario' },
@@ -289,7 +280,7 @@ export function QuienesSomos() {
     <div>
       <PageHeader 
         title="Quiénes somos" 
-        description="Conoce la historia, misión y el equipo humano que hace de la biblioteca el corazón académico de la Icesi."
+        description="Conoce a las personas detrás de la biblioteca y cómo trabajamos."
         breadcrumbs={[{ label: 'La biblioteca', path: '/la-biblioteca' }, { label: 'Quiénes somos' }]}
       />
       
@@ -321,23 +312,9 @@ export function QuienesSomos() {
           </div>
         </div>
 
-        {/* Historia corta + cifras. Hitos de ejemplo salvo 1979 (fundación de Icesi): reemplazar con datos reales. */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-brand-muted mb-2">Nuestra historia</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-gray tracking-tight mb-8">De una sala de consulta a tres pisos</h2>
-            <ol className="relative border-l-2 border-brand-border ml-2 space-y-6">
-              {HISTORY.map((h) => (
-                <li key={h.year} className="pl-6 relative">
-                  <span className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-brand-blue" aria-hidden="true" />
-                  <span className="block text-sm font-bold text-brand-blue tabular-nums">{h.year}</span>
-                  <span className="block font-bold text-brand-gray">{h.title}</span>
-                  <span className="block text-sm text-gray-600">{h.text}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="lg:col-span-5 grid grid-cols-2 gap-px bg-brand-border border border-brand-border self-start">
+        {/* Cifras: salen de datos que ya están en el sitio */}
+        <div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-brand-border border border-brand-border">
             {[
               { n: '3', l: 'pisos, uno por pilar' },
               { n: String(hoursPerWeek), l: 'horas abiertas a la semana' },

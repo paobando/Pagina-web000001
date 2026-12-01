@@ -1,9 +1,9 @@
 import React from 'react';
-import { Search, Book, Database, FileText, ArrowRight, Newspaper, GraduationCap, ChevronDown, Video, DoorOpen, Laptop, ExternalLink, Quote } from 'lucide-react';
+import { Search, Book, Database, FileText, ArrowRight, Newspaper, GraduationCap, ChevronDown, Video, DoorOpen, Laptop, ExternalLink, Quote, Music, CalendarDays } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { SectionReveal } from '../components/UI';
-import BookSlider from '../components/BookSlider';
+import BookSlider, { BookCover, findBook } from '../components/BookSlider';
 import PisosExplorer from '../components/PisosExplorer';
 import { type Pillar, WEEKDAYS, MONTHS, cap, daysFromNow, openStatus, WEEK_EVENTS, WEEK_COUNT } from '../constants/agenda';
 
@@ -20,6 +20,26 @@ import simboloAire from '../assets/territorio/simbolo-aire.svg';
 /* Regla: máximo 3 ítems por bloque curado para no saturar.           */
 /* ------------------------------------------------------------------ */
 
+
+/* Recomendados de la semana: se mezclan con la agenda para que siempre haya algo que hacer,
+   aunque no puedas ir a un evento. Máximo uno por tipo. Contenido de ejemplo con títulos reales. */
+type RecoKind = 'ir' | 'leer' | 'escuchar' | 'articulo';
+const RECO_FILTERS: { id: RecoKind | 'todo'; label: string }[] = [
+  { id: 'todo', label: 'Todo' },
+  { id: 'ir', label: 'Para ir' },
+  { id: 'leer', label: 'Para leer' },
+  { id: 'escuchar', label: 'Para escuchar' },
+  { id: 'articulo', label: 'Para pensar' },
+];
+const RECO_LABEL: Record<RecoKind, string> = { ir: 'Evento', leer: 'Libro', escuchar: 'Vinilo', articulo: 'Artículo' };
+const MUSIC = {
+  title: 'Cielo de tambores', artist: 'Grupo Niche · 1990', by: 'Recomienda Camila, sala de vinilos',
+  note: 'Salsa caleña para estudiar con ritmo. Pídelo en el tocadiscos del piso 3.', path: '/tocadiscos', color: '#B83A10',
+};
+const ARTICLE = {
+  title: 'Estudios Gerenciales: el número más reciente', source: 'Revista de la Universidad Icesi · acceso abierto', by: 'Recomienda el equipo de investigación',
+  note: 'Investigación en gestión y economía hecha aquí, para leer en línea en 10 minutos.', path: '/repositorio-academico',
+};
 
 /** Cada pilar vive en un piso; su color viene del elemento de ese piso. */
 const PILLARS: Record<Pillar, { label: string; bar: string; dot: string; chipDark: string; symbol: string }> = {
@@ -56,6 +76,24 @@ function Eyebrow({ n, children, dark = false, className = '' }: { n?: string; ch
       {n && <span className={`text-xs md:text-sm font-bold tabular-nums mr-2 align-middle ${dark ? 'text-brand-yellow' : 'text-brand-blue'}`}>{n}</span>}
       {children}
     </p>
+  );
+}
+
+/** Una fila de recomendado: miniatura + tipo + título + quién lo recomienda. */
+function RecoRow({ to, kind, title, meta, note, bar, children }: { to: string; kind: RecoKind; title: string; meta: string; note: string; bar: string; children: React.ReactNode }) {
+  const Icon = { ir: CalendarDays, leer: Book, escuchar: Music, articulo: FileText }[kind];
+  return (
+    <Link to={to} className="group relative flex items-center gap-4 border border-brand-gray-400 hover:border-white p-4 transition-colors">
+      <span className={`absolute left-0 inset-y-0 w-1 ${bar}`} aria-hidden="true" />
+      <span className="shrink-0 flex items-center justify-center w-14">{children}</span>
+      <span className="flex flex-col gap-0.5 min-w-0">
+        <span className="flex items-center gap-1.5 text-xs font-bold text-white/70"><Icon className="w-3.5 h-3.5" aria-hidden="true" />{RECO_LABEL[kind]}</span>
+        <span className="text-base font-bold leading-snug group-hover:text-brand-yellow transition-colors">{title}</span>
+        <span className="text-sm text-white/70 truncate">{meta}</span>
+        <span className="text-xs text-white/60 truncate">{note}</span>
+      </span>
+      <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-white/40 group-hover:text-white" aria-hidden="true" />
+    </Link>
   );
 }
 
@@ -98,7 +136,11 @@ export default function Inicio() {
 
   const status = openStatus(new Date());
   const [featured, ...rest] = WEEK_EVENTS;
-  const upcoming = rest.slice(0, 2);
+  const nextEvent = rest[0];
+  const nextDate = daysFromNow(nextEvent.offset);
+  const book = findBook('El infinito en un junco')!;
+  const [recoFilter, setRecoFilter] = React.useState<RecoKind | 'todo'>('todo');
+  const show = (k: RecoKind) => recoFilter === 'todo' || recoFilter === k;
   const featuredDate = daysFromNow(featured.offset);
 
   return (
@@ -243,13 +285,13 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* Esta semana — agenda y tema del mes en un solo bloque: 1 destacado con una voz real + 2 próximos */}
+      {/* Esta semana — un evento destacado + recomendados mezclados (evento, libro, vinilo, artículo) */}
       <SectionReveal className="bg-black text-white py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <Eyebrow dark>Esta semana</Eyebrow>
-              <h2 className="section-title !text-white">Encuentra tu <span className="text-fuego">próximo plan</span></h2>
+              <h2 className="section-title !text-white">Algo para ir, leer <span className="text-fuego">o escuchar</span></h2>
             </div>
             <Link to="/agenda" className="shrink-0 inline-flex items-center gap-1 text-base text-white hover:text-brand-yellow transition-colors">
               Ver las {WEEK_COUNT} actividades de la semana <ArrowRight className="w-[18px] h-[18px]" />
@@ -284,28 +326,57 @@ export default function Inicio() {
               </span>
             </Link>
 
-            {/* Próximos */}
-            <ul className="lg:col-span-5 flex flex-col gap-6">
-              {upcoming.map((e) => {
-                const d = daysFromNow(e.offset);
-                return (
-                  <li key={e.id}>
-                    <Link to={`/agenda/evento/${e.id}`} className="group relative flex gap-5 border border-brand-gray-400 hover:border-white p-6 transition-colors">
-                      <span className={`absolute top-0 inset-x-0 h-1 ${PILLARS[e.pillar].bar}`} aria-hidden="true" />
-                      <span className="flex flex-col items-center shrink-0 w-14">
-                        <span className="text-4xl font-bold leading-none tabular-nums">{d.getDate()}</span>
-                        <span className="text-sm text-white/70 mt-1">{MONTHS[d.getMonth()]}</span>
+            {/* Recomendados mezclados */}
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar recomendados">
+                {RECO_FILTERS.map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    aria-pressed={recoFilter === f.id}
+                    onClick={() => setRecoFilter(f.id)}
+                    className={`h-8 px-3 text-sm font-bold border transition-colors cursor-pointer ${recoFilter === f.id ? 'bg-white text-black border-white' : 'border-brand-gray-400 text-white/80 hover:border-white hover:text-white'}`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+              <ul className="flex flex-col gap-3">
+                {show('ir') && (
+                  <li>
+                    <RecoRow to={`/agenda/evento/${nextEvent.id}`} kind="ir" title={nextEvent.title} meta={`${cap(WEEKDAYS[nextDate.getDay()])} ${nextDate.getDate()} · ${nextEvent.time}`} note={nextEvent.place} bar={PILLARS[nextEvent.pillar].bar}>
+                      <span className="w-14 h-14 flex flex-col items-center justify-center border border-brand-gray-400">
+                        <span className="text-2xl font-bold leading-none tabular-nums">{nextDate.getDate()}</span>
+                        <span className="text-xs text-white/70">{MONTHS[nextDate.getMonth()]}</span>
                       </span>
-                      <span className="flex flex-col gap-2 min-w-0">
-                        <span className="text-sm text-white/70">{cap(WEEKDAYS[d.getDay()])} · {e.time}</span>
-                        <span className="text-lg font-bold leading-[1.3] group-hover:text-brand-yellow transition-colors">{e.title}</span>
-                        <span className="text-sm text-white/70">{e.place}</span>
-                      </span>
-                    </Link>
+                    </RecoRow>
                   </li>
-                );
-              })}
-            </ul>
+                )}
+                {show('leer') && (
+                  <li>
+                    <RecoRow to="/catalogo-publico" kind="leer" title={book.title} meta={book.author} note={book.recommendedBy ? `Recomienda ${book.recommendedBy}` : book.location} bar="bg-aire">
+                      <span className="block w-10 [&>div]:mb-0 [&>div]:shadow-none"><BookCover book={book} /></span>
+                    </RecoRow>
+                  </li>
+                )}
+                {show('escuchar') && (
+                  <li>
+                    <RecoRow to={MUSIC.path} kind="escuchar" title={MUSIC.title} meta={MUSIC.artist} note={MUSIC.by} bar="bg-tierra">
+                      <span className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: `radial-gradient(circle, ${MUSIC.color} 0 30%, #111 31% 100%)` }} aria-hidden="true">
+                        <span className="w-2 h-2 rounded-full bg-black" />
+                      </span>
+                    </RecoRow>
+                  </li>
+                )}
+                {show('articulo') && (
+                  <li>
+                    <RecoRow to={ARTICLE.path} kind="articulo" title={ARTICLE.title} meta={ARTICLE.source} note={ARTICLE.by} bar="bg-agua">
+                      <span className="w-14 h-14 flex items-center justify-center bg-white text-black"><FileText className="w-6 h-6" /></span>
+                    </RecoRow>
+                  </li>
+                )}
+              </ul>
+            </div>
           </div>
         </div>
       </SectionReveal>

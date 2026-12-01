@@ -86,12 +86,12 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
           >
             <div className="p-8">
               <div className="flex justify-between items-center mb-8">
-                <h2 className="text-sm font-black text-gray-400 uppercase tracking-widest">Búsqueda de Secciones</h2>
+                <h2 className="text-sm font-black text-gray-500 uppercase tracking-widest">Búsqueda de Secciones</h2>
                 <button 
                   onClick={onClose}
                   className="p-2 hover:bg-gray-100 rounded-full transition-colors"
                 >
-                  <X className="w-6 h-6 text-gray-400" />
+                  <X className="w-6 h-6 text-gray-500" />
                 </button>
               </div>
 
@@ -116,7 +116,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     exit={{ opacity: 0, height: 0 }}
                     className="mb-8 space-y-2"
                   >
-                    <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Sugerencias rápidas</h3>
+                    <h3 className="text-xs font-black text-gray-500 uppercase tracking-widest mb-4">Sugerencias rápidas</h3>
                     {quickResults.map(item => (
                       <button
                         key={item.id}
@@ -126,7 +126,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         <div>
                           <span className="block text-xs font-black text-brand-blue uppercase tracking-widest mb-1">{item.type}</span>
                           <span className="block text-base font-bold text-brand-gray group-hover:text-brand-blue transition-colors">{item.title}</span>
-                          <span className="block text-[10px] text-gray-400 font-medium line-clamp-1">{item.description}</span>
+                          <span className="block text-xs text-gray-500 font-medium line-clamp-1">{item.description}</span>
                         </div>
                         <Search className="w-4 h-4 text-gray-300 group-hover:text-brand-blue" />
                       </button>
@@ -140,19 +140,19 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   </motion.div>
                 ) : query.trim().length > 1 ? (
                    <div className="mb-8 p-4 bg-brand-light border border-dashed border-gray-200 text-center">
-                     <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">No hay sugerencias rápidas</p>
+                     <p className="text-xs font-black text-gray-500 uppercase tracking-widest">No hay sugerencias rápidas</p>
                    </div>
                 ) : null}
               </AnimatePresence>
 
               <div>
-                <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-6">Prueba buscando</h3>
+                <h3 className="text-xs font-black text-gray-500 uppercase tracking-widest mb-6">Prueba buscando</h3>
                 <div className="flex flex-wrap gap-2">
                   {frequentSearches.map((search) => (
                     <button
                       key={search}
                       onClick={() => handleFrequentSearch(search)}
-                      className="px-5 py-2 border border-gray-100 rounded-sm text-[10px] font-black uppercase tracking-widest text-gray-400 hover:border-brand-blue hover:text-brand-blue hover:bg-brand-light transition-all"
+                      className="px-5 py-2 border border-gray-100 rounded-sm text-xs font-black uppercase tracking-widest text-gray-500 hover:border-brand-blue hover:text-brand-blue hover:bg-brand-light transition-all"
                     >
                       {search}
                     </button>

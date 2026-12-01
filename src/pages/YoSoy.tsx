@@ -1,6 +1,44 @@
 import { User, GraduationCap, Users, ArrowRight, Bookmark, Database, Globe, FileText, Calendar, Music, Smartphone, ShieldCheck, FileSearch, ShoppingCart, Award } from 'lucide-react';
 import { PageHeader, WireframeCard, ServiceSLA } from '../components/UI';
 import { Link } from 'react-router-dom';
+import type React from 'react';
+
+type ProfileLink = { label: string; path: string; icon: React.ReactNode; desc: string };
+
+/** Tres acciones grandes arriba; el resto en una lista compacta que se lee sin hover. */
+function ProfileLinks({ links, featured, className = '', restTitle = 'Todo lo demás' }: { links: ProfileLink[]; featured: string[]; className?: string; restTitle?: string }) {
+  const top = featured.map((p) => links.find((l) => l.path === p)!).filter(Boolean);
+  const rest = links.filter((l) => !featured.includes(l.path));
+  return (
+    <div className={className}>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+        {top.map((link) => (
+          <Link key={link.path} to={link.path} className="group flex flex-col gap-3 p-6 border border-brand-border bg-white hover:border-brand-blue transition-colors">
+            <span className="w-11 h-11 bg-brand-blue text-white flex items-center justify-center">{link.icon}</span>
+            <span className="text-lg font-bold text-brand-gray group-hover:text-brand-blue transition-colors">{link.label}</span>
+            <span className="text-sm text-gray-600 leading-relaxed">{link.desc}</span>
+            <span className="mt-auto pt-2 text-sm font-bold text-brand-blue flex items-center gap-1">Ir <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></span>
+          </Link>
+        ))}
+      </div>
+      <h2 className="text-sm font-bold text-brand-gray mb-3">{restTitle}</h2>
+      <ul className="grid grid-cols-1 md:grid-cols-2 border-t border-brand-border">
+        {rest.map((link) => (
+          <li key={link.path} className="border-b border-brand-border">
+            <Link to={link.path} className="group flex items-center gap-3 py-3 pr-2">
+              <span className="w-8 h-8 shrink-0 bg-brand-light text-brand-blue flex items-center justify-center [&>svg]:w-4 [&>svg]:h-4">{link.icon}</span>
+              <span className="min-w-0">
+                <span className="block text-sm font-bold text-brand-gray group-hover:text-brand-blue transition-colors">{link.label}</span>
+                <span className="block text-xs text-gray-500 truncate">{link.desc}</span>
+              </span>
+              <ArrowRight className="w-4 h-4 ml-auto text-gray-300 group-hover:text-brand-blue shrink-0" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function YoSoy() {
   const profiles = [
@@ -13,7 +51,7 @@ export function YoSoy() {
     <div>
       <PageHeader 
         title="Yo soy" 
-        description="Selecciona tu perfil para acceder rápidamente a los servicios y recursos más relevantes para tus necesidades."
+        description="¿Quién eres? Te mostramos lo que te sirve."
         breadcrumbs={[{ label: 'Yo soy' }]}
       />
       
@@ -41,6 +79,7 @@ export function YoSoy() {
 }
 
 export function EstudianteDashboard() {
+  const FEATURED = ['/reserva-de-salas', '/bases-de-datos', '/prestamo-de-recursos-moviles'];
   const links = [
     { label: 'Análisis de similitud', path: '/check-bit', icon: <ShieldCheck />, desc: 'Verifica la originalidad y similitud académica en tus trabajos.' },
     { label: 'Contenidos digitales (Bases de datos)', path: '/bases-de-datos', icon: <Database />, desc: 'Accede a artículos, journals científicos y libros electrónicos.' },
@@ -58,40 +97,19 @@ export function EstudianteDashboard() {
     <div>
       <PageHeader 
         title="Estudiante" 
-        description="Bienvenido a tu panel de servicios. Aquí encontrarás accesos directos a lo que más necesitas para tu éxito académico."
+        description="Lo que más usan los estudiantes, a un clic."
         breadcrumbs={[{ label: 'Yo soy', path: '/yo-soy' }, { label: 'Estudiante' }]}
       />
       
       <section className="wireframe-section">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {links.map((link) => (
-            <Link 
-              key={link.path} 
-              to={link.path} 
-              className="wireframe-card group relative flex items-center gap-4 p-6 hover:border-brand-blue transition-all"
-            >
-              {/* Tooltip flotante superior que no afecta la estética ni dimensiones originales */}
-              <div className="absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-200 z-30 w-56 sm:w-64 p-2.5 bg-neutral-900 text-white text-xs rounded-lg shadow-xl border border-neutral-700 text-center leading-snug">
-                <span>{link.desc}</span>
-                <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-4 border-transparent border-t-neutral-900" />
-              </div>
-
-              <div className="w-10 h-10 bg-brand-light text-brand-blue flex items-center justify-center rounded-sm group-hover:bg-brand-blue group-hover:text-white transition-colors shrink-0">
-                {link.icon}
-              </div>
-              <span className="font-bold text-sm text-brand-gray group-hover:text-brand-blue transition-colors">
-                {link.label}
-              </span>
-              <ArrowRight className="w-4 h-4 ml-auto text-gray-300 group-hover:text-brand-blue group-hover:translate-x-1 transition-all shrink-0" />
-            </Link>
-          ))}
-        </div>
+        <ProfileLinks links={links} featured={FEATURED} />
       </section>
     </div>
   );
 }
 
 export function ProfesorDashboard() {
+  const FEATURED = ['/vigilancia-estrategica', '/compra-de-material-bibliografico', '/formacion-y-asesoria'];
   const links = [
     { label: 'Vigilancia estratégica', path: '/vigilancia-estrategica', icon: <FileSearch />, desc: 'Estudios cienciométricos, mapeo de literatura y revistas Q1/Q2.' },
     { label: 'Compra de material', path: '/compra-de-material-bibliografico', icon: <ShoppingCart />, desc: 'Solicita nuevos títulos bibliográficos para docencia e investigación.' },
@@ -109,59 +127,24 @@ export function ProfesorDashboard() {
   return (
     <div>
       <PageHeader 
-        title="Profesor e Investigador" 
+        title="Profesor e investigador" 
         description="Servicios especializados para apoyar tus procesos de docencia, formulación de proyectos, compras bibliográficas e investigación científica."
         breadcrumbs={[{ label: 'Yo soy', path: '/yo-soy' }, { label: 'Profesor' }]}
       />
       
       <section className="wireframe-section">
-        {/* Banner destacado de Vigilancia estratégica */}
-        <div className="bg-gradient-to-r from-brand-gray to-neutral-900 text-white p-8 rounded-lg mb-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md border border-neutral-700">
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold text-brand-yellow uppercase tracking-widest block mb-2">Servicio prioritario para docentes e investigadores</span>
-            <h3 className="text-2xl font-black mb-2">Vigilancia estratégica y cienciometría</h3>
-            <p className="text-sm text-gray-300 leading-relaxed">
-              Solicita estudios de mapeo de literatura, identificación de revistas Q1/Q2 para publicar, coautorías y tendencias tecnológicas para tus convocatorias de investigación.
-            </p>
-          </div>
-          <Link to="/vigilancia-estrategica" className="bg-brand-blue text-white hover:bg-blue-600 px-6 py-3 rounded-md text-xs font-bold uppercase tracking-wider shrink-0 transition-colors">
-            Solicitar informe
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {links.map((link) => (
-            <Link 
-              key={link.path} 
-              to={link.path} 
-              className="wireframe-card group relative flex items-center gap-4 p-6 hover:border-brand-blue transition-all"
-            >
-              {/* Tooltip flotante superior que no afecta la estética ni dimensiones originales */}
-              <div className="absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-200 z-30 w-56 sm:w-64 p-2.5 bg-neutral-900 text-white text-xs rounded-lg shadow-xl border border-neutral-700 text-center leading-snug">
-                <span>{link.desc}</span>
-                <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-4 border-transparent border-t-neutral-900" />
-              </div>
-
-              <div className="w-10 h-10 bg-brand-light text-brand-blue flex items-center justify-center rounded-sm group-hover:bg-brand-blue group-hover:text-white transition-colors shrink-0">
-                {link.icon}
-              </div>
-              <span className="font-bold text-sm text-brand-gray group-hover:text-brand-blue transition-colors">
-                {link.label}
-              </span>
-              <ArrowRight className="w-4 h-4 ml-auto text-gray-300 group-hover:text-brand-blue group-hover:translate-x-1 transition-all shrink-0" />
-            </Link>
-          ))}
-        </div>
+        <ProfileLinks links={links} featured={FEATURED} />
       </section>
     </div>
   );
 }
 
 export function GraduadoDashboard() {
+  const FEATURED = ['/bases-de-datos', '/repositorio-academico', '/cultura-y-creatividad'];
   const links = [
-    { label: 'Bases de datos (acceso en campus)', path: '/bases-de-datos', icon: <Database />, desc: 'Acceso presencial a colecciones digitales y revistas científicas.' },
+    { label: 'Bases de datos en campus', path: '/bases-de-datos', icon: <Database />, desc: 'Entra a la biblioteca y consulta revistas y bases científicas desde nuestros equipos.' },
     { label: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario', icon: <Globe />, desc: 'Solicitud de libros en bibliotecas aliadas de la red RUAV.' },
-    { label: 'Cultura y creatividad', path: '/cultura-y-creatividad', icon: <Users />, desc: 'Acceso a los clubes de lectura, exposiciones y talleres.' },
+    { label: 'Cultura y creatividad', path: '/cultura-y-creatividad', icon: <Users />, desc: 'Clubes de lectura, exposiciones y talleres abiertos a egresados.' },
     { label: 'Formación y asesoría', path: '/formacion-y-asesoria', icon: <GraduationCap />, desc: 'Asesorías especializadas de búsqueda y recuperación bibliográfica.' },
     { label: 'Préstamo de material impreso', path: '/prestamo-de-material-impreso', icon: <Bookmark />, desc: 'Préstamo a domicilio de hasta 5 libros con carné de egresado.' },
     { label: 'Repositorio académico', path: '/repositorio-academico', icon: <FileText />, desc: 'Consulta permanente y preservación de tu trabajo de grado.' },
@@ -173,7 +156,7 @@ export function GraduadoDashboard() {
     { title: 'Consulta en sala perpetua', desc: 'Acceso gratuito de por vida a todos los pisos de la biblioteca y consulta ilimitada de colecciones impresas.' },
     { title: 'Préstamo externo a domicilio', desc: 'Retiro de hasta 5 libros de la colección general o literatura por un plazo renovable de 15 días.' },
     { title: 'Contenidos digitales especiales', desc: 'Acceso a un catálogo seleccionado de recursos electrónicos y bases de datos desde el campus.' },
-    { title: 'Espacios y Cultura y creatividad', desc: 'Invitación preferencial a clubes de lectura, auditorios, audiciones analógicas de vinilos y talleres.' },
+    { title: 'Cultura y espacios', desc: 'Invitación preferencial a clubes de lectura, auditorios, audiciones analógicas de vinilos y talleres.' },
   ];
 
   const graduadoSLA = [
@@ -185,43 +168,18 @@ export function GraduadoDashboard() {
   return (
     <div>
       <PageHeader 
-        title="Graduado (Egresado)" 
+        title="Graduado" 
         description="Beneficios y recursos exclusivos diseñados especialmente para mantener tu conexión con el conocimiento y respaldar tu desarrollo profesional."
         breadcrumbs={[{ label: 'Yo soy', path: '/yo-soy' }, { label: 'Graduado' }]}
       />
       
       <section className="wireframe-section">
-        <h3 className="text-xs font-black uppercase tracking-widest text-brand-gray mb-8 flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-blue" />
-          Servicios y Accesos Directos
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16">
-          {links.map((link) => (
-            <Link 
-              key={link.path} 
-              to={link.path} 
-              className="wireframe-card group relative flex items-center gap-4 p-6 hover:border-brand-blue transition-all"
-            >
-              {/* Tooltip flotante superior que no afecta la estética ni dimensiones originales */}
-              <div className="absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-200 z-30 w-56 sm:w-64 p-2.5 bg-neutral-900 text-white text-xs rounded-lg shadow-xl border border-neutral-700 text-center leading-snug">
-                <span>{link.desc}</span>
-                <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-4 border-transparent border-t-neutral-900" />
-              </div>
-
-              <div className="w-10 h-10 bg-brand-light text-brand-blue flex items-center justify-center rounded-sm group-hover:bg-brand-blue group-hover:text-white transition-colors shrink-0">
-                {link.icon}
-              </div>
-              <span className="font-bold text-sm text-brand-gray group-hover:text-brand-blue transition-colors">
-                {link.label}
-              </span>
-              <ArrowRight className="w-4 h-4 ml-auto text-gray-300 group-hover:text-brand-blue group-hover:translate-x-1 transition-all shrink-0" />
-            </Link>
-          ))}
-        </div>
+        <p className="text-sm text-gray-600 mb-6">Sin carné ya puedes usar estos tres. Para llevar libros a casa, activa tu carné de egresado.</p>
+        <ProfileLinks links={links} featured={FEATURED} className="mb-16" restTitle="Con tu carné de egresado" />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-16">
           <div className="lg:col-span-2 space-y-8">
-            <h3 className="text-2xl font-black text-brand-gray tracking-tight">Tus Beneficios como Egresado Icesi</h3>
+            <h3 className="text-2xl font-black text-brand-gray tracking-tight">Tus beneficios como egresado Icesi</h3>
             <p className="text-gray-500 leading-relaxed">
               La Biblioteca Francisco de Paula Santander considera a sus graduados como miembros permanentes de la comunidad del conocimiento. Al egresar, conservas acceso a herramientas especializadas que enriquecerán tu práctica profesional, investigación independiente o crecimiento cultural continuo.
             </p>
@@ -235,7 +193,7 @@ export function GraduadoDashboard() {
                     </div>
                     <div>
                       <h4 className="font-bold text-brand-gray text-sm mb-1">{benefit.title}</h4>
-                      <p className="text-gray-400 text-xs leading-relaxed">{benefit.desc}</p>
+                      <p className="text-gray-500 text-xs leading-relaxed">{benefit.desc}</p>
                     </div>
                   </div>
                 </div>
@@ -249,7 +207,7 @@ export function GraduadoDashboard() {
                 <span className="w-2 h-2 rounded-full bg-brand-yellow" />
                 ¿Cómo activar tus servicios?
               </h4>
-              <p className="text-gray-400 text-xs leading-relaxed">
+              <p className="text-gray-500 text-xs leading-relaxed">
                 Para hacer uso de los servicios presenciales de préstamo a domicilio, debes contar con tu carné digital o físico de egresado expedido por la Oficina de Alianzas y Relaciones con Egresados.
               </p>
               
@@ -279,7 +237,7 @@ export function GraduadoDashboard() {
 
         <div className="max-w-4xl mx-auto">
           <ServiceSLA 
-            title="SLA: Biblioteca para Egresados y Graduados"
+            title="Biblioteca para egresados"
             items={graduadoSLA}
           />
         </div>

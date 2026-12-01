@@ -122,7 +122,7 @@ export function Header() {
             </div>
           </div>
           <div className="flex flex-col leading-tight">
-            <span className="text-[10px] md:text-xs font-medium uppercase tracking-widest text-white/60">Universidad</span>
+            <span className="text-xs md:text-xs font-medium uppercase tracking-widest text-white/60">Universidad</span>
             <span className="text-xl md:text-3xl font-black tracking-tighter text-white">ICESI</span>
           </div>
         </Link>
@@ -185,13 +185,13 @@ export function Header() {
                                     {sub.label}
                                   </span>
                                   {sub.badge && (
-                                    <span className="px-1.5 py-0.5 bg-brand-yellow text-brand-gray text-[9px] font-black rounded uppercase tracking-wider">
+                                    <span className="px-1.5 py-0.5 bg-brand-yellow text-brand-gray text-xs font-black rounded uppercase tracking-wider">
                                       {sub.badge}
                                     </span>
                                   )}
                                 </div>
                                 {sub.desc && (
-                                  <p className="text-[11px] text-gray-400 group-hover/sub:text-gray-500 transition-colors line-clamp-1 mt-0.5">
+                                  <p className="text-xs text-gray-500 group-hover/sub:text-gray-500 transition-colors line-clamp-1 mt-0.5">
                                     {sub.desc}
                                   </p>
                                 )}
@@ -320,7 +320,7 @@ export function Header() {
                               <span className="flex items-center gap-2">
                                 {sub.label}
                                 {sub.badge && (
-                                  <span className="px-1.5 py-0.2 bg-brand-yellow text-slate-900 text-[9px] font-black rounded uppercase">
+                                  <span className="px-1.5 py-0.2 bg-brand-yellow text-slate-900 text-xs font-black rounded uppercase">
                                     {sub.badge}
                                   </span>
                                 )}
@@ -337,7 +337,7 @@ export function Header() {
                               <span className="flex items-center gap-2">
                                 {sub.label}
                                 {sub.badge && (
-                                  <span className="px-1.5 py-0.2 bg-brand-yellow text-slate-900 text-[9px] font-black rounded uppercase">
+                                  <span className="px-1.5 py-0.2 bg-brand-yellow text-slate-900 text-xs font-black rounded uppercase">
                                     {sub.badge}
                                   </span>
                                 )}
@@ -414,7 +414,7 @@ export function Footer() {
               Un territorio de saberes para la investigación, la cultura y la creatividad, abierto a la comunidad Icesi y a quien nos visite.
             </p>
             <div className="flex items-center gap-3 pt-1">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-white/70">Síguenos:</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-white/70">Síguenos:</span>
               <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-7 h-7 rounded-full bg-white/10 hover:bg-white hover:text-[#5454E9] flex items-center justify-center text-xs font-bold transition-colors">ig</a>
               <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-7 h-7 rounded-full bg-white/10 hover:bg-white hover:text-[#5454E9] flex items-center justify-center text-xs font-bold transition-colors">fb</a>
               <a href="https://x.com" target="_blank" rel="noreferrer" className="w-7 h-7 rounded-full bg-white/10 hover:bg-white hover:text-[#5454E9] flex items-center justify-center text-xs font-bold transition-colors">x</a>
@@ -497,11 +497,11 @@ export function Footer() {
               <div className="bg-white/10 p-3 rounded-lg border border-white/20 space-y-2">
                 <div className="flex flex-col">
                   <span className="font-bold text-white">Lunes a viernes:</span>
-                  <span className="text-white/90 font-medium">7:00 am - 9:00 pm <span className="text-brand-yellow font-bold">(jornada continua)</span></span>
+                  <span className="text-white/90 font-medium">7:00 am - 9:00 pm</span>
                 </div>
                 <div className="flex flex-col border-t border-white/10 pt-1.5">
                   <span className="font-bold text-white">Sábados:</span>
-                  <span className="text-white/90 font-medium">8:00 am - 5:00 pm <span className="text-brand-yellow font-bold">(jornada continua)</span></span>
+                  <span className="text-white/90 font-medium">8:00 am - 5:00 pm</span>
                 </div>
                 <div className="flex flex-col border-t border-white/10 pt-1.5">
                   <span className="font-bold text-white">Domingos y festivos:</span>
@@ -514,7 +514,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-white/80 font-bold uppercase tracking-wider">
+        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/80 font-bold uppercase tracking-wider">
           <span>© 2026 Universidad Icesi · Biblioteca</span>
           <div className="flex items-center gap-5">
             <Link to="/quienes-somos" className="hover:text-brand-yellow transition-colors">Quiénes somos</Link>

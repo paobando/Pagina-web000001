@@ -2,11 +2,32 @@ import React, { useState } from 'react';
 import { Calendar as CalendarIcon, Clock, MapPin, ArrowLeft, Share2, Printer, Bell, LayoutGrid, ChevronLeft, ChevronRight, ChevronDown, ExternalLink, Download } from 'lucide-react';
 import { PageHeader } from '../components/UI';
 import { Link, useParams } from 'react-router-dom';
+import RelatedForYou from '../components/RelatedForYou';
+import { daysFromNow, WEEKDAYS, MONTHS_LONG, cap, type Pillar } from '../constants/agenda';
+
+/** Fecha relativa a hoy, para que la agenda nunca se vea vieja. */
+function at(offset: number) {
+  const d = daysFromNow(offset);
+  return { offset, date: d.getDate(), month: MONTHS_LONG[d.getMonth()], year: d.getFullYear(), dayName: cap(WEEKDAYS[d.getDay()]) };
+}
+
+export function relativeDay(offset: number) {
+  if (offset === 0) return 'Hoy';
+  if (offset === 1) return 'Mañana';
+  const d = daysFromNow(offset);
+  // Semana de lunes a domingo: si el día cae antes que hoy en la semana, ya es la próxima.
+  const dow = (x: Date) => (x.getDay() + 6) % 7;
+  return offset < 7 && dow(d) > dow(new Date()) ? 'Esta semana' : 'Próxima semana';
+}
+
+export const PILLAR_LABEL: Record<Pillar, string> = { investigacion: 'Investigación', creatividad: 'Creatividad', cultura: 'Cultura' };
 
 export interface EventType {
   id: number;
   title: string;
   fullTitle: string;
+  offset: number;
+  pillar: Pillar;
   date: number;
   month: string;
   year: number;
@@ -23,14 +44,12 @@ export const ALL_EVENTS: EventType[] = [
   {
     id: 1,
     title: 'Taller: APA 7ma',
-    fullTitle: 'Taller: Citación Normas APA 7ma edición',
-    date: 22,
-    month: 'Mayo',
-    year: 2026,
-    dayName: 'Jueves',
+    fullTitle: 'Taller: cita en APA, 7.ª edición',
+    ...at(1),
+    pillar: 'investigacion',
     time: '10:00 AM - 12:00 PM',
     type: 'Formación',
-    location: 'Sala de Co-creación (Edificio L)',
+    location: 'Piso 3 · Sala de co-creación',
     desc: 'Aprende a realizar citas y referencias bibliográficas según los últimos lineamientos de la American Psychological Association.',
     bullets: [
       'Principios éticos de la investigación y prevención del plagio.',
@@ -43,14 +62,12 @@ export const ALL_EVENTS: EventType[] = [
   {
     id: 2,
     title: 'Club lectura',
-    fullTitle: 'Club de lectura: Voces Latinoamericanas',
-    date: 24,
-    month: 'Mayo',
-    year: 2026,
-    dayName: 'Sábado',
+    fullTitle: 'Club de lectura: Voces latinoamericanas',
+    ...at(2),
+    pillar: 'cultura',
     time: '04:00 PM - 05:30 PM',
     type: 'Cultura',
-    location: 'Hall de la Biblioteca',
+    location: 'Piso 1 · Terraza cultural',
     desc: 'Conversatorio amigable sobre la obra "Distancia de Rescate" de Samanta Schweblin.',
     bullets: [
       'Introducción al realismo mágico contemporáneo y literatura de tensión.',
@@ -63,11 +80,9 @@ export const ALL_EVENTS: EventType[] = [
   {
     id: 3,
     title: 'Webinar: Búsqueda',
-    fullTitle: 'Webinar: Estrategias de búsqueda avanzada',
-    date: 28,
-    month: 'Mayo',
-    year: 2026,
-    dayName: 'Miércoles',
+    fullTitle: 'Webinar: búsqueda avanzada en bases de datos',
+    ...at(6),
+    pillar: 'investigacion',
     time: '02:00 PM - 03:30 PM',
     type: 'Virtual',
     location: 'En línea (Zoom)',
@@ -84,13 +99,11 @@ export const ALL_EVENTS: EventType[] = [
     id: 4,
     title: 'Exposición',
     fullTitle: 'Exposición: Patrimonio del Valle',
-    date: 2,
-    month: 'Junio',
-    year: 2026,
-    dayName: 'Martes',
+    ...at(4),
+    pillar: 'cultura',
     time: '08:00 AM - 08:00 PM',
     type: 'Exposición',
-    location: 'Piso 1 - Biblioteca',
+    location: 'Piso 1 · Hall central',
     desc: 'Muestra fotográfica histórica de alta definición sobre la evolución arquitectónica de nuestra región.',
     bullets: [
       'Exploración detallada de la arquitectura colonial en el centro de Cali.',
@@ -99,6 +112,24 @@ export const ALL_EVENTS: EventType[] = [
       'Acceso libre y abierto para toda la comunidad académica de la Universidad.'
     ],
     detailsExtra: 'La exhibición estará abierta para interacción colectiva durante la jornada diaria general de la biblioteca, ubicada en todo el pasillo del primer piso.'
+  },
+  {
+    id: 5,
+    title: 'Prototipado',
+    fullTitle: 'Taller: prototipa tu idea en papel',
+    ...at(3),
+    pillar: 'creatividad',
+    time: '02:00 PM - 04:00 PM',
+    type: 'Formación',
+    location: 'Piso 2 · Taller de diseño',
+    desc: 'Convierte una idea en algo que se pueda tocar: bocetos, maquetas rápidas y prueba con usuarios en dos horas.',
+    bullets: [
+      'Del problema al boceto en 15 minutos.',
+      'Maquetas en papel y cartón para probar antes de construir.',
+      'Cómo pedir retroalimentación útil a tus compañeros.',
+      'Materiales incluidos; solo trae tu idea.'
+    ],
+    detailsExtra: 'Cupo para 20 personas. No necesitas experiencia previa en diseño.'
   }
 ];
 
@@ -213,7 +244,7 @@ export function AddToCalendarButton({ event }: { event: EventType }) {
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
           <div className="absolute right-0 mt-2 w-56 bg-white border border-brand-border md:rounded-sm shadow-lg z-50 overflow-hidden divide-y divide-brand-border animate-in fade-in slide-in-from-top-2 duration-100">
             <div className="px-4 py-2 bg-brand-light/50">
-              <span className="text-[9px] font-black uppercase tracking-widest text-gray-400">Opciones de calendario</span>
+              <span className="text-xs font-black uppercase tracking-widest text-gray-500">Opciones de calendario</span>
             </div>
             <div className="py-1">
               <a 
@@ -279,7 +310,7 @@ export function AddToCalendarButton({ event }: { event: EventType }) {
 export default function Agenda() {
   const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list');
   
-  const events = ALL_EVENTS;
+  const events = [...ALL_EVENTS].sort((a, b) => a.offset - b.offset);
 
   return (
     <div>
@@ -294,17 +325,17 @@ export default function Agenda() {
         <div className="flex items-center gap-1 mb-8 border-b border-brand-border pb-px">
           <button 
             onClick={() => setViewMode('list')}
-            className={`flex items-center gap-2 px-4 py-2 text-[10px] font-black uppercase tracking-widest transition-all ${viewMode === 'list' ? 'text-brand-gray border-b-2 border-brand-blue bg-brand-light' : 'text-gray-400 hover:text-brand-gray hover:bg-brand-light'}`}
+            className={`flex items-center gap-2 px-4 py-2 text-xs font-black uppercase tracking-widest transition-all ${viewMode === 'list' ? 'text-brand-gray border-b-2 border-brand-blue bg-brand-light' : 'text-gray-400 hover:text-brand-gray hover:bg-brand-light'}`}
           >
             <LayoutGrid className="w-4 h-4" />
-            Viste Lista
+            Vista lista
           </button>
           <button 
             onClick={() => setViewMode('calendar')}
-            className={`flex items-center gap-2 px-4 py-2 text-[10px] font-black uppercase tracking-widest transition-all ${viewMode === 'calendar' ? 'text-brand-gray border-b-2 border-brand-blue bg-brand-light' : 'text-gray-400 hover:text-brand-gray hover:bg-brand-light'}`}
+            className={`flex items-center gap-2 px-4 py-2 text-xs font-black uppercase tracking-widest transition-all ${viewMode === 'calendar' ? 'text-brand-gray border-b-2 border-brand-blue bg-brand-light' : 'text-gray-400 hover:text-brand-gray hover:bg-brand-light'}`}
           >
             <CalendarIcon className="w-4 h-4" />
-            Vista Calendario
+            Vista calendario
           </button>
         </div>
 
@@ -312,9 +343,9 @@ export default function Agenda() {
           {/* Filters Sidebar - Hide on Calendar scroll if needed, but keeping for now */}
           <div className="lg:col-span-1 space-y-8">
              <div className="p-8 border border-brand-border bg-brand-light">
-               <h3 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-6 font-sans">Filtrar eventos</h3>
+               <h3 className="text-xs font-black uppercase tracking-widest text-gray-500 mb-6 font-sans">Filtrar eventos</h3>
                <div className="space-y-3">
-                 {['Todos', 'Formación', 'Cultura', 'Virtual', 'Exposición'].map(f => (
+                 {['Todos', 'Investigación', 'Creatividad', 'Cultura', 'Virtual'].map(f => (
                    <label key={f} className="flex items-center gap-3 cursor-pointer group">
                      <div className="w-4 h-4 border border-brand-border group-hover:border-brand-blue transition-colors"></div>
                      <span className="text-xs font-bold text-brand-gray group-hover:text-brand-blue">{f}</span>
@@ -326,8 +357,8 @@ export default function Agenda() {
              <div className="p-8 border border-brand-border text-center">
                <Bell className="w-8 h-8 text-brand-blue mx-auto mb-4" />
                <h4 className="text-sm font-bold mb-2">Notificaciones</h4>
-               <p className="text-[10px] text-gray-400 mb-6">Recibe alertas sobre nuevos eventos y cambios en la programación en tu correo.</p>
-               <button className="wireframe-button-secondary py-2 text-[10px] w-full">Suscribirme a la agenda</button>
+               <p className="text-xs text-gray-500 mb-6">Recibe alertas sobre nuevos eventos y cambios en la programación en tu correo.</p>
+               <button className="wireframe-button-secondary py-2 text-xs w-full">Suscribirme a la agenda</button>
              </div>
           </div>
 
@@ -338,20 +369,21 @@ export default function Agenda() {
                   <div key={event.id} className="group border border-brand-border hover:border-brand-blue transition-all bg-white flex flex-col md:flex-row overflow-hidden">
                     <div className="w-full md:w-32 bg-brand-gray text-white flex flex-col items-center justify-center p-6 shrink-0 group-hover:bg-brand-blue transition-colors">
                       <span className="text-4xl font-black leading-none mb-1">{event.date}</span>
-                      <span className="text-[10px] font-bold uppercase tracking-widest opacity-60">{event.month}</span>
+                      <span className="text-xs font-bold uppercase tracking-widest opacity-60">{event.month}</span>
                     </div>
                     <div className="p-8 flex-grow">
                       <div className="flex items-center gap-3 mb-4">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10">{event.type}</span>
-                        <div className="flex items-center gap-1.5 text-gray-400">
+                        <span className="text-xs font-bold text-brand-gray">{relativeDay(event.offset)} · {event.dayName}</span>
+                        <span className="text-xs font-bold text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10">{PILLAR_LABEL[event.pillar]}</span>
+                        <div className="flex items-center gap-1.5 text-gray-500">
                           <Clock className="w-3 h-3" />
-                          <span className="text-[10px] font-bold uppercase tracking-widest">{event.time}</span>
+                          <span className="text-xs font-bold uppercase tracking-widest">{event.time}</span>
                         </div>
                       </div>
                       <h3 className="text-2xl font-black text-brand-gray mb-4 tracking-tight group-hover:text-brand-blue transition-colors leading-tight">{event.fullTitle}</h3>
                       <p className="text-sm text-gray-500 mb-6 leading-relaxed line-clamp-2">{event.desc}</p>
                       <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-brand-border">
-                         <span className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest"><MapPin className="w-3 h-3 text-brand-yellow" /> {event.location}</span>
+                         <span className="flex items-center gap-2 text-xs font-bold text-gray-500 uppercase tracking-widest"><MapPin className="w-3 h-3 text-brand-yellow" /> {event.location}</span>
                          <Link to={`/agenda/evento/${event.id}`} className="text-xs font-black uppercase tracking-widest flex items-center gap-2 text-brand-gray border-b-2 border-brand-yellow pb-1">Ver detalles</Link>
                       </div>
                     </div>
@@ -371,30 +403,20 @@ export default function Agenda() {
   );
 }
 
-function CalendarView({ events }: { events: any[] }) {
-  // Simple Calendar for May 2026
-  // May 1st 2026 is Fri (5)
-  const daysInMonth = 31;
-  const startDay = 5; // Fri
-  const prevMonthDays = 30; // April
-  
-  const calendarDays = [];
-  
-  // Prev month padding
-  for (let i = startDay - 1; i >= 0; i--) {
-    calendarDays.push({ day: prevMonthDays - i, currentMonth: false });
-  }
-  
-  // Current month
-  for (let i = 1; i <= daysInMonth; i++) {
-    calendarDays.push({ day: i, currentMonth: true });
-  }
-  
-  // Next month padding to fill 6 weeks (42 cells)
+function CalendarView({ events }: { events: EventType[] }) {
+  // Mes actual, calculado a partir de hoy
+  const today = new Date();
+  const y = today.getFullYear(), m = today.getMonth();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const startDay = new Date(y, m, 1).getDay();
+  const prevMonthDays = new Date(y, m, 0).getDate();
+  const monthName = MONTHS_LONG[m];
+
+  const calendarDays: { day: number; month: number; currentMonth: boolean }[] = [];
+  for (let i = startDay - 1; i >= 0; i--) calendarDays.push({ day: prevMonthDays - i, month: (m + 11) % 12, currentMonth: false });
+  for (let i = 1; i <= daysInMonth; i++) calendarDays.push({ day: i, month: m, currentMonth: true });
   const remainingCells = 42 - calendarDays.length;
-  for (let i = 1; i <= remainingCells; i++) {
-    calendarDays.push({ day: i, currentMonth: false });
-  }
+  for (let i = 1; i <= remainingCells; i++) calendarDays.push({ day: i, month: (m + 1) % 12, currentMonth: false });
 
   const weekdays = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
@@ -403,19 +425,19 @@ function CalendarView({ events }: { events: any[] }) {
       {/* Calendar Header */}
       <div className="p-4 border-b border-brand-border flex items-center justify-between bg-brand-light">
         <div className="flex items-center gap-4">
-          <h3 className="text-lg font-black text-brand-gray tracking-tight">Mayo 2026</h3>
+          <h3 className="text-lg font-black text-brand-gray tracking-tight">{monthName} {y}</h3>
           <div className="flex border border-brand-border bg-white">
             <button className="p-1 hover:bg-brand-light transition-colors border-r border-brand-border"><ChevronLeft className="w-4 h-4" /></button>
             <button className="p-1 hover:bg-brand-light transition-colors"><ChevronRight className="w-4 h-4" /></button>
           </div>
-          <button className="text-[10px] font-black uppercase tracking-widest border border-brand-border px-3 py-1 bg-white hover:bg-brand-light transition-colors">Hoy</button>
+          <button className="text-xs font-black uppercase tracking-widest border border-brand-border px-3 py-1 bg-white hover:bg-brand-light transition-colors">Hoy</button>
         </div>
       </div>
 
       {/* Weekdays */}
       <div className="grid grid-cols-7 border-b border-brand-border">
         {weekdays.map(day => (
-          <div key={day} className="py-2 text-[10px] font-black uppercase tracking-widest text-gray-400 text-center bg-brand-light/50 border-r border-brand-border last:border-r-0">
+          <div key={day} className="py-2 text-xs font-black uppercase tracking-widest text-gray-500 text-center bg-brand-light/50 border-r border-brand-border last:border-r-0">
             {day}
           </div>
         ))}
@@ -424,8 +446,8 @@ function CalendarView({ events }: { events: any[] }) {
       {/* Grid */}
       <div className="flex-grow grid grid-cols-7 grid-rows-6">
         {calendarDays.map((date, i) => {
-          const dayEvents = events.filter(e => e.date === date.day && e.month === 'Mayo' && date.currentMonth);
-          const isToday = date.day === 13 && date.currentMonth; // Mock today as May 13
+          const dayEvents = events.filter(e => e.date === date.day && e.month === MONTHS_LONG[date.month]);
+          const isToday = date.day === today.getDate() && date.currentMonth;
 
           return (
             <div 
@@ -436,11 +458,8 @@ function CalendarView({ events }: { events: any[] }) {
                 <span className={`text-xs font-bold leading-none ${!date.currentMonth ? 'text-gray-300' : 'text-brand-gray'} ${isToday ? 'bg-brand-blue text-white w-6 h-6 flex items-center justify-center rounded-full -mt-1 -ml-1' : ''}`}>
                   {date.day}
                 </span>
-                {date.day === 1 && !date.currentMonth && i > 20 && (
-                   <span className="text-[8px] font-black uppercase text-gray-300">Jun</span>
-                )}
-                {date.day === 1 && date.currentMonth && (
-                   <span className="text-[8px] font-black uppercase text-brand-gray">May</span>
+                {date.day === 1 && (
+                   <span className={`text-xs font-bold ${date.currentMonth ? 'text-brand-gray' : 'text-gray-400'}`}>{MONTHS_LONG[date.month].slice(0, 3)}</span>
                 )}
               </div>
               
@@ -449,7 +468,7 @@ function CalendarView({ events }: { events: any[] }) {
                   <Link 
                     key={event.id}
                     to={`/agenda/evento/${event.id}`}
-                    className="block p-1 text-[9px] font-bold bg-brand-blue/10 border-l-2 border-brand-blue text-brand-blue truncate hover:bg-brand-blue hover:text-white transition-colors"
+                    className="block p-1 text-xs font-bold bg-brand-blue/10 border-l-2 border-brand-blue text-brand-blue truncate hover:bg-brand-blue hover:text-white transition-colors"
                     title={event.fullTitle}
                   >
                     {event.title}
@@ -472,12 +491,12 @@ export function EventoDetalle() {
     <div>
       <div className="bg-brand-light py-12 border-b border-brand-border">
          <div className="max-w-7xl mx-auto px-4 md:px-8">
-            <Link to="/agenda" className="text-[10px] font-black uppercase tracking-widest text-brand-blue flex items-center gap-2 mb-8 hover:-translate-x-1 transition-transform">
+            <Link to="/agenda" className="text-xs font-black uppercase tracking-widest text-brand-blue flex items-center gap-2 mb-8 hover:-translate-x-1 transition-transform">
                <ArrowLeft className="w-4 h-4" /> Volver a la agenda
             </Link>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
                <div className="lg:col-span-8">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10 mb-6 inline-block">{event.type}</span>
+                  <span className="text-xs font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10 mb-6 inline-block">{event.type}</span>
                   <h1 className="text-4xl md:text-6xl font-black text-brand-gray tracking-tighter leading-tight mb-0">{event.fullTitle}</h1>
                </div>
                <div className="lg:col-span-4 flex flex-wrap items-center lg:justify-end gap-3 pb-2">
@@ -492,14 +511,14 @@ export function EventoDetalle() {
       <section className="wireframe-section">
          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
             <div className="lg:col-span-8">
-               <div className="aspect-video bg-brand-light border border-brand-border mb-12 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden group">
-                  <div className="absolute inset-0 bg-brand-gray/5 group-hover:scale-105 transition-transform duration-700" />
-                  <CalendarIcon className="w-16 h-16 text-brand-blue/20 mb-4 relative z-10" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-blue mb-2 relative z-10">{event.type}</span>
-                  <h2 className="text-2xl font-black text-brand-gray tracking-tight relative z-10 max-w-lg mb-1">{event.fullTitle}</h2>
-                  <span className="text-xs font-semibold text-gray-400 relative z-10">{event.dayName}, {event.date} de {event.month} de {event.year}</span>
+               <div className="flex items-center gap-4 border-l-4 border-[var(--el,var(--color-brand-blue))] bg-brand-light px-6 py-5 mb-10">
+                  <CalendarIcon className="w-8 h-8 text-brand-blue shrink-0" />
+                  <span className="flex flex-col">
+                     <span className="text-sm font-bold text-brand-gray">{event.dayName}, {event.date} de {event.month.toLowerCase()}</span>
+                     <span className="text-sm text-brand-muted">{event.type}</span>
+                  </span>
                </div>
-               
+
                <div className="prose prose-brand max-w-none">
                   <h3 className="text-2xl font-black mb-6">Descripción del evento</h3>
                   <p className="text-gray-500 leading-relaxed mb-6">
@@ -527,13 +546,13 @@ export function EventoDetalle() {
 
             <div className="lg:col-span-4 space-y-8">
                <div className="bg-brand-gray text-white p-10 rounded-sm">
-                  <h3 className="text-xl font-bold mb-8 underline decoration-brand-yellow decoration-4 underline-offset-8">Cuándo y Dónde</h3>
+                  <h3 className="text-xl font-bold mb-8 underline decoration-brand-yellow decoration-4 underline-offset-8">Cuándo y dónde</h3>
                   <div className="space-y-8">
                      <div className="flex gap-4">
                         <CalendarIcon className="text-brand-yellow w-6 h-6 shrink-0" />
                         <div>
                            <h4 className="font-bold text-sm mb-1 uppercase tracking-widest text-brand-yellow">Fecha</h4>
-                           <p className="text-sm font-medium">{event.dayName}, {event.date} de {event.month} de {event.year}</p>
+                           <p className="text-sm font-medium">{event.dayName}, {event.date} de {event.month.toLowerCase()} de {event.year}</p>
                         </div>
                      </div>
                      <div className="flex gap-4">
@@ -551,19 +570,21 @@ export function EventoDetalle() {
                         </div>
                      </div>
                   </div>
-                  <button className="wireframe-button-primary w-full mt-12 py-4 bg-brand-yellow text-brand-gray hover:bg-white hover:text-brand-gray transition-colors border-none text-[10px] font-black uppercase tracking-[0.2em] relative z-20">
-                     Registrarme al taller
+                  <button className="wireframe-button-primary w-full mt-12 py-4 bg-brand-yellow text-brand-gray hover:bg-white hover:text-brand-gray transition-colors border-none text-xs font-black uppercase tracking-[0.2em] relative z-20">
+                     {event.type === 'Exposición' ? 'Avisarme' : 'Inscribirme'}
                   </button>
                </div>
 
                <div className="p-8 border border-brand-border bg-brand-light">
-                  <h4 className="font-bold text-sm mb-4 uppercase tracking-widest text-gray-400">Dirigido a:</h4>
+                  <h4 className="font-bold text-sm mb-4 uppercase tracking-widest text-gray-500">Dirigido a:</h4>
                   <div className="flex flex-wrap gap-2">
                      {['Estudiantes', 'Profesores', 'Graduados'].map(p => (
-                        <span key={p} className="px-3 py-1 bg-white border border-brand-border text-[10px] font-bold text-brand-gray uppercase tracking-widest">{p}</span>
+                        <span key={p} className="px-3 py-1 bg-white border border-brand-border text-xs font-bold text-brand-gray uppercase tracking-widest">{p}</span>
                      ))}
                   </div>
                </div>
+
+               <RelatedForYou pillar={event.pillar} excludeEventId={event.id} />
             </div>
          </div>
       </section>

@@ -32,6 +32,16 @@ export const ELEMENTOS: Record<Elemento, InfoElemento> = {
   fuego: { label: 'Fuego', pillar: 'Encuentros', symbol: simboloFuego, animal: persona, edge: 'bg-fuego', color: 'var(--color-fuego)', ink: 'var(--color-fuego-ink)', verb: 'Encender', path: '/agenda' },
 };
 
+/**
+ * Tabla única de pisos: pilar → elemento → piso. La usan Pisos (Inicio), la agenda, los hubs,
+ * Quiénes somos y las etiquetas de cabecera. Si cambia un piso, se cambia aquí y en ningún otro lado.
+ */
+export type Pilar = 'investigacion' | 'creatividad' | 'cultura';
+export const PILAR_A_ELEMENTO: Record<Pilar, Exclude<Elemento, 'fuego'>> = { investigacion: 'aire', creatividad: 'agua', cultura: 'tierra' };
+export const pisoDePilar = (p: Pilar) => ELEMENTOS[PILAR_A_ELEMENTO[p]].piso as 1 | 2 | 3;
+/** "Investigación · Piso 3" */
+export const etiquetaDePilar = (p: Pilar) => `${ELEMENTOS[PILAR_A_ELEMENTO[p]].pillar} · Piso ${pisoDePilar(p)}`;
+
 /** Variables CSS que heredan los componentes de una página interna (tarjetas, enlaces destacados). */
 export function varsDeElemento(el: Elemento): Record<string, string> {
   return { '--el': ELEMENTOS[el].color, '--el-ink': ELEMENTOS[el].ink };
@@ -43,10 +53,11 @@ const RUTAS: [string, Elemento][] = [
   ['/reserva-de-salas', 'agua'],
   ['/prestamo-de-recursos-moviles', 'agua'],
   ['/servicios', 'agua'],
-  // Cultura · Tierra
+  // Cultura · Tierra (piso 1: circulación, hall, auditorio)
   ['/cultura-y-creatividad', 'tierra'],
   ['/extension-cultural', 'tierra'],
-  ['/tocadiscos', 'tierra'],
+  ['/prestamo-de-material-impreso', 'tierra'],
+  // Tocadiscos vive en el piso 3 (sala de vinilos), así que cae en Aire por defecto
   // Encuentros · Fuego (transversal)
   ['/agenda', 'fuego'],
   ['/la-biblioteca', 'fuego'],

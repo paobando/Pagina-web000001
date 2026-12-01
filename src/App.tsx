@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import { Header, Footer } from './components/Layout';
 import Inicio from './pages/Inicio';
 import { RecursosInformacion, BuscarTodo, BasesDeDatos } from './pages/RecursosInformacion';
-import { CatalogoPublico, RepositorioInstitucional, RepositorioAcademico, RepositorioAudiovisual, Datover, GuiasTutoriales } from './pages/RecursosEspecializados';
+import { CatalogoPublico, RepositorioAcademico, RepositorioAudiovisual, Datover, GuiasTutoriales } from './pages/RecursosEspecializados';
 import { ServiciosPrestamos, ReservaSalas, PrestamoMaterial, PrestamoRecursosMoviles, ExtensionCultural, CulturaCreatividad, Tocadiscos } from './pages/ServiciosPrestamos';
 import { ApoyoAcademico, FormacionInvestigacion, FormacionAsesoria, CheckBit, VigilanciaEstrategica, CompraMaterial } from './pages/ApoyoAcademico';
 import { YoSoy, EstudianteDashboard, ProfesorDashboard, GraduadoDashboard } from './pages/YoSoy';
@@ -56,7 +56,7 @@ function AnimatedRoutes() {
           
           <Route path="/catalogo-publico" element={<CatalogoPublico />} />
           <Route path="/repositorio-academico" element={<RepositorioAcademico />} />
-          <Route path="/repositorio-institucional" element={<RepositorioInstitucional />} />
+          <Route path="/repositorio-institucional" element={<Navigate to="/repositorio-academico" replace />} />
           <Route path="/repositorio-audiovisual" element={<RepositorioAudiovisual />} />
           <Route path="/datover" element={<Datover />} />
           <Route path="/guias-y-tutoriales" element={<GuiasTutoriales />} />

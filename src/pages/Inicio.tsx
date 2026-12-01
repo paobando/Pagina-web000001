@@ -1,10 +1,11 @@
 import React from 'react';
-import { Search, Book, Database, FileText, Calendar, ArrowRight, Newspaper, GraduationCap, ChevronDown, Video, Sparkles, DoorOpen, Clock, Laptop, ExternalLink } from 'lucide-react';
+import { Search, Book, Database, FileText, ArrowRight, Newspaper, GraduationCap, ChevronDown, Video, DoorOpen, Laptop, ExternalLink, Quote } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { SectionReveal } from '../components/UI';
 import BookSlider from '../components/BookSlider';
 import PisosExplorer from '../components/PisosExplorer';
+import { type Pillar, WEEKDAYS, MONTHS, cap, daysFromNow, openStatus, WEEK_EVENTS, WEEK_COUNT } from '../constants/agenda';
 
 // Identidad "Biblioteca · Territorio de saberes" (trazos extraídos del documento de marca)
 import ilustracionTerritorio from '../assets/territorio/territorio.svg';
@@ -19,10 +20,6 @@ import simboloAire from '../assets/territorio/simbolo-aire.svg';
 /* Regla: máximo 3 ítems por bloque curado para no saturar.           */
 /* ------------------------------------------------------------------ */
 
-// Horario de atención (mismo que el pie de página). 0 = domingo.
-const HOURS: Record<number, string | null> = { 0: null, 1: '7:00 a.m. – 9:00 p.m.', 2: '7:00 a.m. – 9:00 p.m.', 3: '7:00 a.m. – 9:00 p.m.', 4: '7:00 a.m. – 9:00 p.m.', 5: '7:00 a.m. – 9:00 p.m.', 6: '8:00 a.m. – 5:00 p.m.' };
-
-type Pillar = 'investigacion' | 'creatividad' | 'cultura';
 
 /** Cada pilar vive en un piso; su color viene del elemento de ese piso. */
 const PILLARS: Record<Pillar, { label: string; bar: string; dot: string; chipDark: string; symbol: string }> = {
@@ -30,8 +27,6 @@ const PILLARS: Record<Pillar, { label: string; bar: string; dot: string; chipDar
   creatividad: { label: 'Creatividad', bar: 'bg-agua', dot: 'bg-agua', chipDark: 'bg-agua/30 text-[#B4B8F0]', symbol: simboloAgua },
   cultura: { label: 'Cultura', bar: 'bg-tierra', dot: 'bg-tierra', chipDark: 'bg-tierra/15 text-tierra', symbol: simboloTierra },
 };
-
-type CardItem = { title: string; description: string; path: string; icon: React.ReactNode; externalUrl?: string; pillar?: Pillar };
 
 // 02 · Lee, consulta y toma prestado: cuadritos cortos al estilo LAPL (ícono + 1–2 palabras).
 const BORROW_TILES: { label: string; path: string; externalUrl?: string; icon: React.ReactNode }[] = [
@@ -42,25 +37,12 @@ const BORROW_TILES: { label: string; path: string; externalUrl?: string; icon: R
   { label: 'Portátiles', path: '/prestamo-de-recursos-moviles', icon: <Laptop className="w-6 h-6" strokeWidth={1.5} /> },
 ];
 
-const FIRE = { element: 'Fuego', verb: 'Encender', phrase: 'Es la chispa que despierta la curiosidad, la pasión por aprender y el deseo de transformar nuestro entorno.', path: '/agenda' };
-
-// "Tema del mes": 1 pieza protagonista + 2 secundarias unidas por un mismo relato.
-const THEME_OF_MONTH = {
-  featured: {
-    kicker: 'Abierto a todos',
-    title: 'Agenda cultural y académica',
-    description: 'Clubes de lectura, cineforos, exposiciones y talleres. Revisa las fechas y acompáñanos, seas o no parte de Icesi.',
-    path: '/agenda',
-    cta: 'Ver la agenda',
-  },
-  items: [
-    { kicker: 'Escucha', title: 'Tocadiscos y audioteca', description: 'Vinilos y un espacio de audición analógica en el piso 3.', path: '/tocadiscos', icon: <Sparkles className="w-5 h-5" /> },
-    { kicker: 'Mira', title: 'Repositorio audiovisual', description: 'Conferencias, lecciones y podcasts de la comunidad Icesi.', path: '/repositorio-audiovisual', externalUrl: 'https://audiovisuales.icesi.edu.co', icon: <Video className="w-5 h-5" /> },
-  ] as { kicker: string; title: string; description: string; path: string; externalUrl?: string; icon: React.ReactNode }[],
+const FEATURED_STORY = {
+  description: 'Una tarde al mes leemos y conversamos sobre autores de la región. No necesitas haber terminado el libro ni ser parte de Icesi.',
+  quote: 'Llegué buscando un libro para una clase y me quedé por las conversaciones del jueves.',
+  who: 'Valentina, estudiante de Diseño',
 };
 
-// Colores de chip por tipo de evento (color al 10% de fondo, como en el prototipo).
-const EVENT_PILLAR: Record<string, Pillar> = { Formación: 'investigacion', Cultura: 'cultura', Virtual: 'investigacion' };
 const NEWS_PILLAR: Record<string, Pillar | undefined> = { Recursos: 'investigacion', Cultura: 'cultura' };
 
 /* ------------------------------------------------------------------ */
@@ -109,19 +91,15 @@ export default function Inicio() {
 
   // Los ids coinciden con los de NoticiaDetalle para que cada tarjeta abra su propia noticia.
   const news = [
-    { id: 0, title: 'Nuevas bases de datos especializadas en medicina', date: '02 mayo, 2026', category: 'Recursos', excerpt: 'Cinco nuevas plataformas digitales para fortalecer la investigación y la docencia de la Facultad de Ciencias de la Salud.' },
-    { id: 1, title: 'Exposición fotográfica: Caminos del Valle', date: '28 abril, 2026', category: 'Cultura', excerpt: 'La geografía y arquitectura del Valle del Cauca a través del lente de nuestros estudiantes de artes y diseño.' },
-    { id: 2, title: 'Horarios especiales por temporada de exámenes', date: '25 abril, 2026', category: 'Servicios', excerpt: 'Para apoyar el estudio intensivo del cierre de semestre, la biblioteca amplía su horario nocturno.' },
+    { id: 0, title: 'Nuevas bases de datos especializadas en medicina', daysAgo: 2, category: 'Recursos', excerpt: 'Cinco plataformas nuevas para la Facultad de Ciencias de la Salud.' },
+    { id: 1, title: 'Exposición fotográfica: Caminos del Valle', daysAgo: 5, category: 'Cultura', excerpt: 'El Valle del Cauca visto por estudiantes de artes y diseño.' },
+    { id: 2, title: 'Horarios especiales por temporada de exámenes', daysAgo: 9, category: 'Servicios', excerpt: 'Ampliamos el horario nocturno para el cierre de semestre.' },
   ];
 
-  // Agenda por pilar: el próximo evento de cada piso (ids = los de Agenda.tsx).
-  const pillarEvents: { pillar: Pillar; id: number; title: string; date: string; month: string; time: string }[] = [
-    { pillar: 'investigacion', id: 1, title: 'Taller: Citación Normas APA 7ma edición', date: '22', month: 'mayo', time: '10:00 a.m.' },
-    { pillar: 'creatividad', id: 4, title: 'Exposición: Patrimonio del Valle', date: '2', month: 'junio', time: '8:00 a.m.' },
-    { pillar: 'cultura', id: 2, title: 'Club de lectura: Voces Latinoamericanas', date: '24', month: 'mayo', time: '4:00 p.m.' },
-  ];
-
-  const today = HOURS[new Date().getDay()];
+  const status = openStatus(new Date());
+  const [featured, ...rest] = WEEK_EVENTS;
+  const upcoming = rest.slice(0, 2);
+  const featuredDate = daysFromNow(featured.offset);
 
   return (
     <div className="flex flex-col">
@@ -216,6 +194,10 @@ export default function Inicio() {
               </button>
             </form>
           </motion.div>
+          <p className="mt-4 inline-flex items-center gap-2 text-sm text-brand-gray" aria-live="polite">
+            <span className={`w-2 h-2 rounded-full ${status.open ? 'bg-tierra' : 'bg-brand-muted'}`} aria-hidden="true" />
+            {status.text}
+          </p>
           </div>
           <div className="hidden lg:block lg:col-span-5" aria-hidden="true">
             <img src={ilustracionTerritorio} alt="" className="w-full max-w-[440px] ml-auto opacity-35" />
@@ -228,7 +210,7 @@ export default function Inicio() {
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8">
             <div>
-              <Eyebrow n="02">Lo esencial</Eyebrow>
+              <Eyebrow>Lo esencial</Eyebrow>
               <h2 className="section-title">
                 Lee, consulta y <span className="text-brand-purple">toma prestado</span>
               </h2>
@@ -261,148 +243,126 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* 03 · Tema del mes — spotlight curado: 1 protagonista + 2 pasos */}
-      <SectionReveal className="bg-white py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="max-w-3xl mb-10 md:mb-12">
-            <Eyebrow n="03">Tema del mes</Eyebrow>
-            <h2 className="section-title">
-              Leer, crear, <span className="text-brand-blue">conversar</span>
-            </h2>
-            <p className="text-base leading-[1.3] text-brand-gray/80 mt-4 max-w-2xl">
-              La biblioteca también es escenario: clubes, vinilos, conferencias y talleres para la comunidad Icesi y para quien nos visite.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <Link
-              to={THEME_OF_MONTH.featured.path}
-              className="lg:col-span-7 group flex flex-col justify-end min-h-[300px] p-8 md:p-12 bg-brand-blue text-white"
-            >
-              <span className="chip self-start bg-fuego text-black font-bold mb-4">{THEME_OF_MONTH.featured.kicker}</span>
-              <h3 className="text-[28px] md:text-[32px] font-bold leading-[1.3] mb-3 max-w-md">{THEME_OF_MONTH.featured.title}</h3>
-              <p className="text-base leading-[1.3] text-white/80 max-w-md mb-8">{THEME_OF_MONTH.featured.description}</p>
-              <span className="self-start inline-flex items-center gap-1 h-10 px-4 bg-white text-black text-sm font-bold group-hover:bg-brand-yellow transition-colors">
-                {THEME_OF_MONTH.featured.cta} <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
-
-            <div className="lg:col-span-5 grid grid-cols-1 gap-6">
-              {THEME_OF_MONTH.items.map((item) => {
-                const inner = (
-                  <>
-                    <span className="w-[52px] h-[52px] bg-brand-border/20 text-brand-gray flex items-center justify-center shrink-0 group-hover:bg-brand-blue group-hover:text-white transition-colors">
-                      {item.icon}
-                    </span>
-                    <span className="flex flex-col gap-1">
-                      <span className="text-sm text-brand-muted">{item.kicker}</span>
-                      <span className="text-lg font-bold leading-[1.3] text-black group-hover:text-brand-blue transition-colors">{item.title}</span>
-                      <span className="text-base leading-[1.3] text-black/60">{item.description}</span>
-                    </span>
-                  </>
-                );
-                return item.externalUrl ? (
-                  <a key={item.path} href={item.externalUrl} target="_blank" rel="noopener noreferrer" className="group flex gap-5 p-6 md:p-8 bg-white shadow-card hover:shadow-lg transition-shadow">
-                    {inner}
-                  </a>
-                ) : (
-                  <Link key={item.path} to={item.path} className="group flex gap-5 p-6 md:p-8 bg-white shadow-card hover:shadow-lg transition-shadow">
-                    {inner}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </SectionReveal>
-
-      {/* 04 · Visítanos por pisos — cada piso se abre aquí mismo, sin mandar a un servicio */}
-      <SectionReveal className="bg-white py-16 md:py-24 border-t border-brand-border">
-        <PisosExplorer today={today} eyebrow={<Eyebrow n="04">Territorio de saberes</Eyebrow>} />
-      </SectionReveal>
-
-      {/* 05 · Agenda por pilar — puertas por piso, como los "eventos por público" de LAPL */}
+      {/* Esta semana — agenda y tema del mes en un solo bloque: 1 destacado con una voz real + 2 próximos */}
       <SectionReveal className="bg-black text-white py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <Eyebrow n="05" dark>Agenda</Eyebrow>
+              <Eyebrow dark>Esta semana</Eyebrow>
               <h2 className="section-title !text-white">Encuentra tu <span className="text-fuego">próximo plan</span></h2>
             </div>
             <Link to="/agenda" className="shrink-0 inline-flex items-center gap-1 text-base text-white hover:text-brand-yellow transition-colors">
-              Ver calendario completo <ArrowRight className="w-[18px] h-[18px]" />
+              Ver las {WEEK_COUNT} actividades de la semana <ArrowRight className="w-[18px] h-[18px]" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-            {pillarEvents.map((e) => (
-              <Link key={e.id} to={`/agenda/evento/${e.id}`} className="group relative flex flex-col gap-6 border border-brand-gray-400 hover:border-white p-6 transition-colors">
-                <span className={`absolute top-0 inset-x-0 h-1 ${PILLARS[e.pillar].bar}`} aria-hidden="true" />
-                <span className="flex items-center justify-between gap-3">
-                  <span className={`chip ${PILLARS[e.pillar].chipDark}`}>{PILLARS[e.pillar].label}</span>
-                  <img src={PILLARS[e.pillar].symbol} alt="" className={`w-7 h-7 ${e.pillar === 'creatividad' ? 'brightness-[2.4]' : 'opacity-80'}`} />
-                </span>
-                <span className="flex items-end gap-3">
-                  <span className="text-5xl font-bold leading-none tabular-nums">{e.date}</span>
-                  <span className="text-sm leading-tight text-white/70 pb-1">{e.month}<br />{e.time}</span>
-                </span>
-                <span className="text-lg font-bold leading-[1.3] group-hover:text-brand-yellow transition-colors flex-grow">{e.title}</span>
-                <span className="inline-flex items-center gap-1 text-sm text-brand-gray-200 group-hover:text-white transition-colors">
-                  Más de {PILLARS[e.pillar].label.toLowerCase()} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
-            ))}
-            <Link to="/agenda" className="group flex flex-col justify-between gap-6 bg-fuego text-black p-6 hover:bg-brand-yellow transition-colors">
-              <img src={simboloFuego} alt="" className="w-8 h-8 brightness-0" />
-              <span className="flex flex-col gap-2">
-                <span className="text-2xl font-bold leading-[1.2]">Toda la agenda</span>
-                <span className="text-sm leading-[1.35]">{FIRE.phrase}</span>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Destacado */}
+            <Link to={`/agenda/evento/${featured.id}`} className="group lg:col-span-7 relative flex flex-col gap-6 border border-brand-gray-400 hover:border-white p-6 md:p-10 transition-colors">
+              <span className={`absolute top-0 inset-x-0 h-1 ${PILLARS[featured.pillar].bar}`} aria-hidden="true" />
+              <span className="flex items-center justify-between gap-3">
+                <span className="chip bg-fuego text-black font-bold">Abierto a todos</span>
+                <img src={PILLARS[featured.pillar].symbol} alt="" className="w-8 h-8 opacity-80" />
               </span>
-              <span className="inline-flex items-center gap-1 text-sm font-bold">
-                Ver calendario <Calendar className="w-4 h-4" />
+              <span className="flex items-end gap-4">
+                <span className="text-6xl md:text-7xl font-bold leading-none tabular-nums">{featuredDate.getDate()}</span>
+                <span className="text-base leading-tight text-white/80 pb-1.5">{cap(WEEKDAYS[featuredDate.getDay()])}<br />{featured.time}</span>
+              </span>
+              <span className="flex flex-col gap-3">
+                <span className="text-2xl md:text-[32px] font-bold leading-[1.2] group-hover:text-brand-yellow transition-colors">{featured.title}</span>
+                <span className="text-base leading-[1.4] text-white/80 max-w-xl">{FEATURED_STORY.description}</span>
+              </span>
+              <span className="flex gap-3 border-l-2 border-fuego pl-4 max-w-xl">
+                <Quote className="w-5 h-5 shrink-0 text-fuego mt-0.5" aria-hidden="true" />
+                <span className="flex flex-col gap-1">
+                  <span className="text-lg font-extralight leading-[1.35]">{FEATURED_STORY.quote}</span>
+                  <span className="text-sm text-white/70">{FEATURED_STORY.who}</span>
+                </span>
+              </span>
+              <span className="self-start mt-auto inline-flex items-center gap-1 h-10 px-4 bg-white text-black text-sm font-bold group-hover:bg-brand-yellow transition-colors">
+                Quiero ir <ArrowRight className="w-4 h-4" />
               </span>
             </Link>
+
+            {/* Próximos */}
+            <ul className="lg:col-span-5 flex flex-col gap-6">
+              {upcoming.map((e) => {
+                const d = daysFromNow(e.offset);
+                return (
+                  <li key={e.id}>
+                    <Link to={`/agenda/evento/${e.id}`} className="group relative flex gap-5 border border-brand-gray-400 hover:border-white p-6 transition-colors">
+                      <span className={`absolute top-0 inset-x-0 h-1 ${PILLARS[e.pillar].bar}`} aria-hidden="true" />
+                      <span className="flex flex-col items-center shrink-0 w-14">
+                        <span className="text-4xl font-bold leading-none tabular-nums">{d.getDate()}</span>
+                        <span className="text-sm text-white/70 mt-1">{MONTHS[d.getMonth()]}</span>
+                      </span>
+                      <span className="flex flex-col gap-2 min-w-0">
+                        <span className="text-sm text-white/70">{cap(WEEKDAYS[d.getDay()])} · {e.time}</span>
+                        <span className="text-lg font-bold leading-[1.3] group-hover:text-brand-yellow transition-colors">{e.title}</span>
+                        <span className="text-sm text-white/70">{e.place}</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </SectionReveal>
 
-      {/* 06 · Historias — noticias y novedades, separadas de la agenda */}
+      {/* Para leer — sube: es lo que más invita a quedarse. Chips de ánimo + recomendaciones con nombre */}
+      <BookSlider
+        compact
+        moods
+        className="py-16 md:py-20 bg-white"
+        eyebrow={<Eyebrow>Para leer</Eyebrow>}
+        title={<>Lo nuevo en los <span className="text-brand-blue">estantes</span></>}
+      />
+
+      {/* Visítanos por pisos — cada piso se abre aquí mismo y dice qué pasa esta semana */}
+      <SectionReveal className="bg-brand-light py-16 md:py-24 border-y border-brand-border">
+        <PisosExplorer
+          eyebrow={<Eyebrow>Territorio de saberes</Eyebrow>}
+          thisWeek={Object.fromEntries([...WEEK_EVENTS].sort((a, b) => b.offset - a.offset).map((e) => {
+            const d = daysFromNow(e.offset);
+            return [e.floor, { id: e.id, title: e.title, when: `${cap(WEEKDAYS[d.getDay()])} ${d.getDate()} · ${e.time}` }];
+          }))}
+        />
+      </SectionReveal>
+
+      {/* Noticias — lista compacta, sin recuadros de imagen vacíos */}
       <SectionReveal className="bg-white py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="flex items-end justify-between gap-4 pb-8 mb-8 border-b border-brand-border">
+          <div className="flex items-end justify-between gap-4 mb-8">
             <div>
-              <Eyebrow n="06">Historias</Eyebrow>
-              <h2 className="section-title">Noticias y actualidad</h2>
+              <Eyebrow>Historias</Eyebrow>
+              <h2 className="section-title">Noticias</h2>
             </div>
             <Link to="/noticias-y-novedades" className="shrink-0 inline-flex items-center gap-1 text-base text-black hover:text-brand-blue transition-colors">
               Ver todas <ArrowRight className="w-[18px] h-[18px]" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
-            {news.map((item) => (
-              <Link key={item.id} to={`/noticia/${item.id}`} className="group flex flex-col gap-4">
-                <div className="relative aspect-[16/10] bg-brand-gray flex items-center justify-center overflow-hidden">
-                  <span className="text-white/20 font-bold text-lg">Imagen</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex items-center gap-2 text-base font-bold text-brand-blue">{NEWS_PILLAR[item.category] && <span className={`w-2.5 h-2.5 ${PILLARS[NEWS_PILLAR[item.category]!].dot}`} title={PILLARS[NEWS_PILLAR[item.category]!].label} />}{item.category}</span>
-                  <span className="text-sm text-brand-muted">•</span>
-                  <span className="text-sm text-brand-muted">{item.date}</span>
-                </div>
-                <h3 className="text-xl md:text-2xl font-bold leading-[1.3] text-brand-gray group-hover:text-brand-blue transition-colors">{item.title}</h3>
-                <p className="text-base leading-[1.35] text-brand-gray/80">{item.excerpt}</p>
-              </Link>
-            ))}
-          </div>
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-0 md:gap-6">
+            {news.map((item) => {
+              const d = daysFromNow(-item.daysAgo);
+              const pillar = NEWS_PILLAR[item.category];
+              return (
+                <li key={item.id}>
+                  <Link to={`/noticia/${item.id}`} className="group h-full flex flex-col gap-2 py-5 md:pt-5 border-t border-brand-border">
+                    <span className="flex items-center gap-2 text-sm">
+                      <span className={`w-2.5 h-2.5 ${pillar ? PILLARS[pillar].dot : 'bg-brand-blue'}`} aria-hidden="true" />
+                      <span className="font-bold text-brand-gray">{item.category}</span>
+                      <span className="text-brand-muted">· {d.getDate()} {MONTHS[d.getMonth()]}</span>
+                    </span>
+                    <h3 className="text-lg md:text-xl font-bold leading-[1.3] text-brand-gray group-hover:text-brand-blue transition-colors">{item.title}</h3>
+                    <p className="text-base leading-[1.35] text-brand-gray/80">{item.excerpt}</p>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </SectionReveal>
-
-      {/* Novedades — carrusel compacto, secundario */}
-      <BookSlider
-        compact
-        className="pt-10 pb-12 bg-white border-t border-brand-border"
-        eyebrow={<p className="eyebrow text-brand-gray">Para leer</p>}
-        title={<>Novedades <span className="text-brand-blue">bibliográficas</span></>}
-      />
     </div>
   );
 }

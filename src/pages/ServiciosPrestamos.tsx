@@ -347,7 +347,7 @@ export function PrestamoRecursosMoviles() {
       <PageHeader 
         title="Préstamo de recursos móviles" 
         description="Equipos tecnológicos de alta calidad disponibles exclusivamente para apoyar tus actividades de estudio e investigación académica dentro de las instalaciones."
-        breadcrumbs={[{ label: 'Servicios y préstamos', path: '/servicios-y-prestamos' }, { label: 'Recursos móviles' }]}
+        breadcrumbs={[{ label: 'Servicios', path: '/servicios' }, { label: 'Préstamo de recursos móviles' }]}
       />
       
       <section className="wireframe-section">
@@ -1397,7 +1397,7 @@ export function PrestamoMaterial() {
       <PageHeader 
         title="Préstamo de material impreso" 
         description="Reglas, tiempos y procesos para el préstamo y devolución de libros de nuestras colecciones físicas."
-        breadcrumbs={[{ label: 'Servicios y préstamos', path: '/servicios-y-prestamos' }, { label: 'Material impreso' }]}
+        breadcrumbs={[{ label: 'Servicios', path: '/servicios' }, { label: 'Préstamo de material impreso' }]}
       />
       
       <section className="wireframe-section">

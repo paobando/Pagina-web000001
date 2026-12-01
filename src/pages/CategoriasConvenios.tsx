@@ -387,7 +387,7 @@ export function ConveniosInterbibliotecarios() {
       <PageHeader 
         title="Convenios interbibliotecarios" 
         description="Accede a las colecciones de otras instituciones a través de nuestros acuerdos de cooperación."
-        breadcrumbs={[{ label: 'Servicios y préstamos', path: '/servicios-y-prestamos' }, { label: 'Convenios interbibliotecarios' }]}
+        breadcrumbs={[{ label: 'Servicios', path: '/servicios' }, { label: 'Préstamo interbibliotecario' }]}
       />
       
       <section className="wireframe-section">

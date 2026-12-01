@@ -286,7 +286,7 @@ export default function Agenda() {
       <PageHeader 
         title="Agenda de eventos" 
         description="Mantente al día con nuestros talleres, conversatorios, exposiciones y actividades culturales."
-        breadcrumbs={[{ label: 'Sobre la biblioteca', path: '/sobre-la-biblioteca' }, { label: 'Agenda' }]}
+        breadcrumbs={[{ label: 'La biblioteca', path: '/la-biblioteca' }, { label: 'Agenda de eventos' }]}
       />
       
       <section className="wireframe-section">

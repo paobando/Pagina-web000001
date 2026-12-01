@@ -55,7 +55,7 @@ const mainNav: NavItem[] = [
     children: [
       { label: 'Formación y asesoría', path: '/formacion-y-asesoria', desc: 'Talleres en normas APA, gestores bibliográficos y búsquedas expertas' },
       { label: 'Guías y tutoriales', path: '/guias-y-tutoriales', desc: 'Instructivos paso a paso para el uso de bases de datos y software' },
-      { label: 'Análisis de similitud', path: '/check-bit', desc: 'Validación de integridad académica y prevención de coincidencias (Check BIT)' },
+      { label: 'Análisis de similitud', path: '/check-bit', desc: 'Validación de integridad académica y prevención de coincidencias textuales' },
       { label: 'Vigilancia estratégica', path: '/vigilancia-estrategica', desc: 'Estudios de tendencias científicas, patentes e inteligencia investigativa' },
     ]
   },

@@ -42,7 +42,7 @@ export function YoSoy() {
 
 export function EstudianteDashboard() {
   const links = [
-    { label: 'Check BIT', path: '/check-bit', icon: <ShieldCheck />, desc: 'Verifica la originalidad y similitud académica en tus trabajos.' },
+    { label: 'Análisis de similitud', path: '/check-bit', icon: <ShieldCheck />, desc: 'Verifica la originalidad y similitud académica en tus trabajos.' },
     { label: 'Contenidos digitales (Bases de datos)', path: '/bases-de-datos', icon: <Database />, desc: 'Accede a artículos, journals científicos y libros electrónicos.' },
     { label: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario', icon: <Globe />, desc: 'Solicita a otra biblioteca el libro o artículo que no tenemos.' },
     { label: 'Cultura y creatividad', path: '/cultura-y-creatividad', icon: <Users />, desc: 'Participa en los 5 clubes, cine foro, vinilos y agenda cultural.' },
@@ -96,7 +96,7 @@ export function ProfesorDashboard() {
     { label: 'Vigilancia estratégica', path: '/vigilancia-estrategica', icon: <FileSearch />, desc: 'Estudios cienciométricos, mapeo de literatura y revistas Q1/Q2.' },
     { label: 'Compra de material', path: '/compra-de-material-bibliografico', icon: <ShoppingCart />, desc: 'Solicita nuevos títulos bibliográficos para docencia e investigación.' },
     { label: 'Repositorio de datos de investigación', path: '/datover', icon: <Globe />, desc: 'Depósito, citación con DOI y preservación segura de datasets abiertos.' },
-    { label: 'Análisis de similitud (Check BIT)', path: '/check-bit', icon: <ShieldCheck />, desc: 'Revisión y validación de originalidad en trabajos académicos.' },
+    { label: 'Análisis de similitud', path: '/check-bit', icon: <ShieldCheck />, desc: 'Revisión y validación de originalidad en trabajos académicos.' },
     { label: 'Bases de datos especializadas', path: '/bases-de-datos', icon: <Database />, desc: 'Plataformas indexadas de alto factor de impacto científico.' },
     { label: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario', icon: <Globe />, desc: 'Convenios RUAV y nacionales para conseguir libros externos.' },
     { label: 'Repositorio académico', path: '/repositorio-academico', icon: <FileText />, desc: 'Visibilidad e indexación de artículos y tesis que diriges.' },

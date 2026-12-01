@@ -9,7 +9,7 @@ export function CatalogoPublico() {
       <PageHeader 
         title="Catálogo público (Descubridor EDS)" 
         description="Descubre en un solo lugar la colección física y digital de la universidad a través de EBSCO Discovery Service (EDS)."
-        breadcrumbs={[{ label: 'Recursos de información', path: '/recursos-de-informacion' }, { label: 'Catálogo público' }]}
+        breadcrumbs={[{ label: 'Recursos de información', path: '/recursos-de-informacion' }, { label: 'Catálogo público (EDS)' }]}
       />
       
       <section className="wireframe-section">
@@ -394,7 +394,7 @@ export function GuiasTutoriales() {
       <PageHeader 
         title="Guías y tutoriales" 
         description="Material de apoyo diseñado para ayudarte a sacar el máximo provecho de todos nuestros recursos y servicios."
-        breadcrumbs={[{ label: 'Recursos de información', path: '/recursos-de-informacion' }, { label: 'Guías y tutoriales' }]}
+        breadcrumbs={[{ label: 'Formación e investigación', path: '/formacion-e-investigacion' }, { label: 'Guías y tutoriales' }]}
       />
       
       <section className="wireframe-section">

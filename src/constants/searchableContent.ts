@@ -29,7 +29,7 @@ export const SITE_CONTENT: SearchableItem[] = [
   // Formación e investigación
   { id: 'formacion', title: 'Formación y asesoría', type: 'Formación e investigación', source: 'Capacitación', path: '/formacion-y-asesoria', description: 'Aprende a buscar información y citar con talleres y asesorías personalizadas.' },
   { id: 'guias', title: 'Guías y tutoriales', type: 'Formación e investigación', source: 'Aprendizaje', path: '/guias-y-tutoriales', description: 'Instructivos paso a paso y videos para aprovechar todos los recursos y servicios.' },
-  { id: 'checkbit', title: 'Análisis de similitud (Check BIT)', type: 'Formación e investigación', source: 'Integridad', path: '/check-bit', description: 'Verifica la originalidad de tus textos académicos antes de entregarlos.' },
+  { id: 'checkbit', title: 'Análisis de similitud', type: 'Formación e investigación', source: 'Integridad', path: '/check-bit', description: 'Verifica la originalidad de tus textos académicos antes de entregarlos.' },
   { id: 'vigilancia', title: 'Vigilancia estratégica', type: 'Formación e investigación', source: 'Investigación', path: '/vigilancia-estrategica', description: 'Identifica tendencias científicas, métricas y tecnologías emergentes para tus proyectos.' },
 
   // La biblioteca

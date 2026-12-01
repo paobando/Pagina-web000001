@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { SectionReveal } from '../components/UI';
 import BookSlider from '../components/BookSlider';
+import PisosExplorer from '../components/PisosExplorer';
 
 // Identidad "Biblioteca · Territorio de saberes" (trazos extraídos del documento de marca)
 import ilustracionTerritorio from '../assets/territorio/territorio.svg';
@@ -11,9 +12,6 @@ import simboloTierra from '../assets/territorio/simbolo-tierra.svg';
 import simboloFuego from '../assets/territorio/simbolo-fuego.svg';
 import simboloAgua from '../assets/territorio/simbolo-agua.svg';
 import simboloAire from '../assets/territorio/simbolo-aire.svg';
-import arbol from '../assets/territorio/arbol.svg';
-import ballena from '../assets/territorio/ballena.svg';
-import colibri from '../assets/territorio/colibri.svg';
 
 /* ------------------------------------------------------------------ */
 /* Contenido curado de Inicio                                          */
@@ -45,12 +43,6 @@ const BORROW_TILES: { label: string; path: string; icon: React.ReactNode }[] = [
   { label: 'Portátiles', path: '/prestamo-de-recursos-moviles', icon: <Laptop className="w-6 h-6" strokeWidth={1.5} /> },
 ];
 
-// Los tres pisos del documento "Territorio de saberes": cada piso es un elemento y se asocia a un pilar.
-const FLOORS = [
-  { n: 3, element: 'Aire', verb: 'Explorar', pillar: 'investigacion' as Pillar, room: 'Sala Colibrí', phrase: 'Las ideas no tienen límites; vuelan, despiertan preguntas y nos llevan a explorar nuevos mundos.', edge: 'bg-aire', symbol: simboloAire, animal: colibri, path: '/catalogo-publico' },
-  { n: 2, element: 'Agua', verb: 'Fluir', pillar: 'creatividad' as Pillar, room: 'Sala ballena jorobada', phrase: 'Las ideas fluyen, se encuentran y se transforman cuando compartimos lo que sabemos.', edge: 'bg-agua', symbol: simboloAgua, animal: ballena, path: '/reserva-de-salas' },
-  { n: 1, element: 'Tierra', verb: 'Cultivar', pillar: 'cultura' as Pillar, room: 'Raíces', phrase: 'El conocimiento echa raíces, se cultiva y crece con cada aprendizaje.', edge: 'bg-tierra', symbol: simboloTierra, animal: arbol, path: '/cultura-y-creatividad' },
-];
 const FIRE = { element: 'Fuego', verb: 'Encender', phrase: 'Es la chispa que despierta la curiosidad, la pasión por aprender y el deseo de transformar nuestro entorno.', path: '/agenda' };
 
 // "Tema del mes": 1 pieza protagonista + 2 secundarias unidas por un mismo relato.
@@ -305,62 +297,9 @@ export default function Inicio() {
         </div>
       </SectionReveal>
 
-      {/* 04 · Visítanos por pisos — nuestro «Encuentra tu sucursal»: un edificio, tres pisos, tres elementos */}
+      {/* 04 · Visítanos por pisos — cada piso se abre aquí mismo, sin mandar a un servicio */}
       <SectionReveal className="bg-white py-16 md:py-24 border-t border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <Eyebrow n="04">Territorio de saberes</Eyebrow>
-            <h2 className="section-title -mt-6 lg:!text-[44px]">Explora la biblioteca <span className="text-agua">por pisos</span></h2>
-            <p className="text-base md:text-lg leading-[1.3] text-brand-gray/80">
-              Ven y conoce la Biblioteca Icesi, donde el aire, el agua, la tierra y el fuego se convierten en metáforas del conocimiento y de las diferentes formas de redescubrir el Valle del Cauca.
-            </p>
-            <ul className="border-t border-brand-border">
-              {[
-                { label: '¿Cómo encuentro un libro en la estantería abierta?', path: '/preguntas-frecuentes' },
-                { label: 'Préstamos: libros, portátiles y salas', path: '/prestamo-de-material-impreso' },
-                { label: 'Reserva un espacio para tu proyecto', path: '/reserva-de-salas' },
-              ].map((l) => (
-                <li key={l.path}>
-                  <Link to={l.path} className="group flex items-center justify-between gap-4 py-3.5 border-b border-brand-border text-sm font-bold text-brand-gray hover:text-agua transition-colors">
-                    {l.label} <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-              <Link to="/la-biblioteca" className="wireframe-button-primary self-start !bg-black hover:!bg-agua">Conoce la biblioteca</Link>
-              <span className="inline-flex items-center gap-2 text-sm text-brand-gray">
-                <Clock className="w-4 h-4 text-brand-muted" />
-                {today ? <>Abierto hoy, {today}</> : 'Hoy cerrado'}
-              </span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 relative pl-5 md:pl-7">
-            {/* Fuego: línea fina que atraviesa los tres pisos */}
-            <span className="absolute left-0 top-0 bottom-12 w-[3px] bg-fuego" aria-hidden="true" />
-            <ol className="flex flex-col gap-3">
-              {FLOORS.map((f) => (
-                <li key={f.n}>
-                  <Link to={f.path} className="group relative flex items-center gap-4 md:gap-6 bg-white border border-brand-border hover:shadow-card transition-shadow pl-5 md:pl-7 pr-4 md:pr-6 py-5 overflow-hidden">
-                    <span className={`absolute left-0 inset-y-0 w-1 ${f.edge}`} aria-hidden="true" />
-                    <img src={f.symbol} alt="" className="w-9 h-9 md:w-11 md:h-11 shrink-0" />
-                    <span className="relative z-10 flex flex-col gap-1 min-w-0 sm:pr-24 md:pr-32">
-                      <span className="text-[11px] md:text-xs text-brand-muted">Piso {f.n} · {f.element} · {f.room}</span>
-                      <span className="text-xl md:text-2xl font-bold leading-[1.2] text-brand-gray group-hover:text-agua transition-colors">{PILLARS[f.pillar].label}</span>
-                      <span className="hidden md:block text-sm leading-[1.3] text-brand-gray/70">{f.phrase}</span>
-                    </span>
-                    <img src={f.animal} alt="" className="hidden sm:block absolute right-4 md:right-6 bottom-2 h-[78%] w-auto max-w-[120px] object-contain object-bottom opacity-25 group-hover:opacity-60 transition-opacity" />
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-4 flex items-start gap-2 text-xs leading-[1.4] text-brand-gray/80">
-              <img src={simboloFuego} alt="" className="w-4 h-4 mt-px shrink-0" />
-              <span><span className="font-bold text-fuego-ink">Fuego · transversal.</span> {FIRE.phrase}</span>
-            </p>
-          </div>
-        </div>
+        <PisosExplorer today={today} eyebrow={<Eyebrow n="04">Territorio de saberes</Eyebrow>} />
       </SectionReveal>
 
       {/* 05 · Agenda por pilar — puertas por piso, como los "eventos por público" de LAPL */}

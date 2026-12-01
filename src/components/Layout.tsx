@@ -33,7 +33,7 @@ const mainNav: NavItem[] = [
       { label: 'Bases de datos', path: '/bases-de-datos', desc: 'Contenidos digitales y revistas científicas indexadas por área' },
       { label: 'Repositorio académico', path: '/repositorio-academico', desc: 'Tesis, producción científica y memoria intelectual de Icesi' },
       { label: 'Repositorio audiovisual', path: '/repositorio-audiovisual', externalUrl: 'https://audiovisuales.icesi.edu.co', desc: 'Conferencias magistrales, lecciones académicas y podcasts' },
-      { label: 'Repositorio de datos institucionales', path: '/datover', desc: 'Conjuntos de datos abiertos para investigación y preservación' },
+      { label: 'Repositorio de datos de investigación', path: '/datover', desc: 'Conjuntos de datos abiertos para ciencia abierta, citación y preservación' },
     ]
   },
   { 

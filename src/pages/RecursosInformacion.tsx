@@ -9,7 +9,7 @@ export function RecursosInformacion() {
     { title: 'Bases de datos', description: 'Accede a plataformas científicas, revistas indexadas y contenidos digitales especializados.', path: '/bases-de-datos', icon: <Database />, externalUrl: 'https://basesdedatos.icesi.edu.co' },
     { title: 'Repositorio académico', description: 'Tesis de grado, producción investigativa y publicaciones científicas de la comunidad Icesi.', path: '/repositorio-academico', icon: <FileText />, externalUrl: 'https://repository.icesi.edu.co' },
     { title: 'Repositorio audiovisual', description: 'Conferencias magistrales, lecciones académicas, podcasts institucionales y memoria audiovisual.', path: '/repositorio-audiovisual', icon: <Video />, externalUrl: 'https://audiovisuales.icesi.edu.co' },
-    { title: 'Repositorio de datos institucionales', description: 'Gestión, preservación y consulta de datasets institucionales en acceso abierto.', path: '/datover', icon: <Globe />, externalUrl: 'https://datover.icesi.edu.co' },
+    { title: 'Repositorio de datos de investigación', description: 'Gestión, preservación, citación con DOI y consulta de datasets científicos en acceso abierto.', path: '/datover', icon: <Globe />, externalUrl: 'https://datover.icesi.edu.co' },
   ];
 
   return (

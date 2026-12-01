@@ -95,7 +95,7 @@ export function ProfesorDashboard() {
   const links = [
     { label: 'Vigilancia estratégica', path: '/vigilancia-estrategica', icon: <FileSearch />, desc: 'Estudios cienciométricos, mapeo de literatura y revistas Q1/Q2.' },
     { label: 'Compra de material', path: '/compra-de-material-bibliografico', icon: <ShoppingCart />, desc: 'Solicita nuevos títulos bibliográficos para docencia e investigación.' },
-    { label: 'Repositorio de datos institucionales', path: '/datover', icon: <Globe />, desc: 'Depósito, citación y preservación segura de datasets abiertos.' },
+    { label: 'Repositorio de datos de investigación', path: '/datover', icon: <Globe />, desc: 'Depósito, citación con DOI y preservación segura de datasets abiertos.' },
     { label: 'Análisis de similitud (Check BIT)', path: '/check-bit', icon: <ShieldCheck />, desc: 'Revisión y validación de originalidad en trabajos académicos.' },
     { label: 'Bases de datos especializadas', path: '/bases-de-datos', icon: <Database />, desc: 'Plataformas indexadas de alto factor de impacto científico.' },
     { label: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario', icon: <Globe />, desc: 'Convenios RUAV y nacionales para conseguir libros externos.' },

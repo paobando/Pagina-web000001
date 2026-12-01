@@ -222,57 +222,149 @@ export const RepositorioAcademico = RepositorioInstitucional;
 
 export function Datover() {
   const datoverSLA = [
-    { compromiso: 'Curaduría y aprobación de datasets para publicación', tiempo: '72 horas hábiles', canal: 'Plataforma institucional / Correo' },
-    { compromiso: 'Asesoría personalizada en planes de gestión de datos (DMP)', tiempo: '48 horas hábiles', canal: 'Formularios de contacto / Teams' },
+    { compromiso: 'Curaduría y aprobación de datasets para publicación', tiempo: '72 horas hábiles', canal: 'Plataforma Datover / Correo' },
+    { compromiso: 'Asesoría personalizada en planes de gestión de datos (DMP)', tiempo: '48 horas hábiles', canal: 'Formación y asesoría / Teams' },
     { compromiso: 'Atención a soporte de carga y fallas de plataforma', tiempo: '24 horas hábiles', canal: 'datover@icesi.edu.co' },
+  ];
+
+  const dataTypes = [
+    {
+      title: 'Bases de datos y tablas',
+      desc: 'Hojas de cálculo, archivos CSV, encuestas anonimizadas y registros cuantitativos.',
+      icon: <FileText className="w-5 h-5" />,
+    },
+    {
+      title: 'Código y scripts',
+      desc: 'Rutinas en R, Python, cuadernos computacionales y flujos reproducibles de análisis.',
+      icon: <FileCheck className="w-5 h-5" />,
+    },
+    {
+      title: 'Material cualitativo y multimedia',
+      desc: 'Transcripciones, audios, fotografías, mapas y documentación de trabajo de campo.',
+      icon: <ImageIcon className="w-5 h-5" />,
+    },
+    {
+      title: 'Metadatos y diccionarios',
+      desc: 'Archivos README, libros de códigos e instrumentos que permiten entender y reutilizar los datos.',
+      icon: <Book className="w-5 h-5" />,
+    },
+  ];
+
+  const fairPrinciples = [
+    { letter: 'F', title: 'Localizable (Findable)', desc: 'Cada conjunto de datos recibe metadatos estructurados y un identificador persistente para ser citado.' },
+    { letter: 'A', title: 'Accesible (Accessible)', desc: 'Disponible en abierto o bajo condiciones claras de acceso y embargo definidas por el investigador.' },
+    { letter: 'I', title: 'Interoperable (Interoperable)', desc: 'Uso de formatos estándar y abiertos que facilitan la lectura e integración entre herramientas.' },
+    { letter: 'R', title: 'Reutilizable (Reusable)', desc: 'Licencias claras (como Creative Commons) y documentación completa para validar y ampliar hallazgos.' },
+  ];
+
+  const steps = [
+    { step: '1', title: 'Prepara y anonimiza', desc: 'Organiza tus archivos en formatos abiertos, añade un archivo README y verifica que no contengan datos sensibles sin consentimiento.' },
+    { step: '2', title: 'Describe y deposita', desc: 'Completa los metadatos del proyecto (autores, financiación, palabras clave y licencia) en la plataforma.' },
+    { step: '3', title: 'Curaduría y publicación', desc: 'El equipo de la biblioteca revisa la calidad descriptiva del dataset antes de su publicación oficial.' },
   ];
 
   return (
     <div>
       <PageHeader 
-        title="Repositorio de datos institucionales" 
-        description="Repositorio de datos institucionales de la Universidad Icesi para la preservación y el acceso abierto a datasets de investigación."
-        breadcrumbs={[{ label: 'Recursos de información', path: '/recursos-de-informacion' }, { label: 'Repositorio de datos institucionales' }]}
+        title="Repositorio de datos de investigación" 
+        description="Plataforma de la Universidad Icesi para gestionar, preservar y publicar conjuntos de datos científicos en acceso abierto."
+        breadcrumbs={[{ label: 'Recursos de información', path: '/recursos-de-informacion' }, { label: 'Repositorio de datos de investigación' }]}
       />
       
       <section className="wireframe-section">
-        <div className="max-w-4xl mx-auto text-center mb-20">
-          <Globe className="w-16 h-16 text-brand-blue mx-auto mb-8" />
-          <h2 className="text-3xl font-black text-brand-gray mb-6 tracking-tight">Gestión de datos de investigación</h2>
-          <p className="text-lg text-gray-500 leading-relaxed">
-            El Repositorio de datos institucionales permite a los investigadores de Icesi almacenar, compartir y publicar sus conjuntos de datos (datasets) cumpliendo con estándares internacionales de ciencia abierta.
-          </p>
+        {/* Bloque principal de acceso */}
+        <div className="bg-brand-gray text-white p-8 md:p-12 mb-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 border-l-4 border-[var(--el,var(--color-brand-blue))]">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-yellow mb-3">
+              Ciencia abierta · Datover Icesi
+            </p>
+            <h2 className="text-2xl md:text-4xl font-bold leading-tight mb-4">
+              Preserva, comparte y da visibilidad a tus datos de investigación
+            </h2>
+            <p className="text-white/75 text-sm md:text-base leading-relaxed">
+              Almacena y publica los datasets que respaldan tus artículos, tesis y proyectos, cumpliendo con los requisitos de revistas científicas y agencias financiadoras.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0 self-start lg:self-center">
+            <a 
+              href="https://datover.icesi.edu.co"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="wireframe-button-primary !bg-brand-yellow !text-black hover:!bg-white px-6 h-12"
+            >
+              Ir al Repositorio de datos <ExternalLink className="w-4 h-4" />
+            </a>
+            <Link 
+              to="/formacion-y-asesoria" 
+              className="wireframe-button-secondary !bg-transparent !text-white !border-white/40 hover:!bg-white hover:!text-black px-6 h-12"
+            >
+              Asesoría DMP
+            </Link>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-          <div className="text-center p-8 border border-brand-border">
-            <h4 className="text-xl font-bold mb-4">Visibilidad</h4>
-            <p className="text-sm text-gray-500">Aumenta el impacto y las citas de tu investigación al compartir tus datos.</p>
+        {/* Qué puedes depositar + principios FAIR */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16">
+          <div className="lg:col-span-7">
+            <h3 className="text-xl md:text-2xl font-bold text-brand-gray mb-2">
+              ¿Qué datos puedes publicar o consultar?
+            </h3>
+            <p className="text-sm text-brand-gray/75 mb-6">
+              Aceptamos los datos primarios y derivados que sustentan resultados de investigación en todas las áreas del conocimiento.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {dataTypes.map((item) => (
+                <div key={item.title} className="bg-white border border-brand-border p-6 shadow-card flex flex-col gap-3">
+                  <span className="w-10 h-10 bg-brand-light border border-brand-border text-brand-gray flex items-center justify-center">
+                    {item.icon}
+                  </span>
+                  <h4 className="text-lg font-bold text-brand-gray">{item.title}</h4>
+                  <p className="text-sm text-brand-gray/75 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="text-center p-8 border border-brand-border">
-            <h4 className="text-xl font-bold mb-4">Preservación</h4>
-            <p className="text-sm text-gray-500">Asegura la integridad de tus datos a largo plazo en una plataforma institucional.</p>
-          </div>
-          <div className="text-center p-8 border border-brand-border">
-            <h4 className="text-xl font-bold mb-4">Cumplimiento</h4>
-            <p className="text-sm text-gray-500">Cumple con los requisitos de las agencias financiadoras y revistas científicas.</p>
-          </div>
+
+          <aside className="lg:col-span-5 bg-brand-light border border-brand-border p-6 md:p-8">
+            <h3 className="text-lg font-bold text-brand-gray mb-2">Estándares FAIR</h3>
+            <p className="text-xs text-brand-gray/75 mb-6 leading-relaxed">
+              La publicación en el repositorio sigue principios internacionales para garantizar la transparencia y reutilización científica:
+            </p>
+            <ul className="space-y-4">
+              {fairPrinciples.map((p) => (
+                <li key={p.letter} className="flex gap-3.5 bg-white border border-brand-border p-4">
+                  <span className="w-8 h-8 bg-brand-gray text-brand-yellow font-bold text-sm flex items-center justify-center shrink-0">
+                    {p.letter}
+                  </span>
+                  <div>
+                    <h4 className="text-sm font-bold text-brand-gray mb-0.5">{p.title}</h4>
+                    <p className="text-xs text-brand-gray/75 leading-relaxed">{p.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
 
-        <div className="bg-brand-light p-12 flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
-          <div>
-            <h3 className="text-2xl font-bold mb-2">¿Listo para publicar tus datos?</h3>
-            <p className="text-gray-500">Accede a la plataforma o solicita asesoría para la gestión de tus datasets.</p>
-          </div>
-          <div className="flex gap-4">
-            <button className="wireframe-button-primary">Acceder al Repositorio</button>
-            <Link to="/formacion-y-asesoria" className="wireframe-button-secondary">Solicitar asesoría</Link>
+        {/* Ruta de depósito */}
+        <div className="border-t border-brand-border pt-12 mb-12">
+          <h3 className="text-xl md:text-2xl font-bold text-brand-gray mb-6">
+            ¿Cómo depositar un conjunto de datos?
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {steps.map((s) => (
+              <div key={s.step} className="bg-white border border-brand-border p-6 flex flex-col gap-3">
+                <span className="text-xs font-bold uppercase tracking-widest text-brand-blue">Paso {s.step}</span>
+                <h4 className="text-lg font-bold text-brand-gray">{s.title}</h4>
+                <p className="text-sm text-brand-gray/75 leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
 
         <div className="max-w-4xl mx-auto">
           <ServiceSLA 
-            title="SLA: Gestión y Soporte del Repositorio de datos institucionales"
+            title="ANS: Gestión y Soporte del Repositorio de datos de investigación"
             items={datoverSLA}
           />
         </div>

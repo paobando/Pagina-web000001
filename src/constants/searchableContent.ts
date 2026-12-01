@@ -15,7 +15,7 @@ export const SITE_CONTENT: SearchableItem[] = [
   { id: 'bases-datos', title: 'Bases de datos especializadas', type: 'Recurso', source: 'Biblioteca Digital', path: '/bases-de-datos', description: 'Acceso a plataformas digitales especializadas como Scopus, ClinicalKey, JSTOR y ProQuest.' },
   { id: 'repositorio', title: 'Repositorio académico', type: 'Recurso', source: 'Icesi Digital', path: '/repositorio-academico', description: 'Tesis de grado, producción científica e investigación institucional de Icesi en acceso abierto.' },
   { id: 'audiovisual', title: 'Repositorio audiovisual', type: 'Recurso', source: 'Mediateca Icesi', path: '/repositorio-audiovisual', description: 'Conferencias magistrales, lecciones académicas, podcasts institucionales y memoria audiovisual.' },
-  { id: 'datover', title: 'Repositorio de datos institucionales', type: 'Recurso', source: 'Ciencia Abierta', path: '/datover', description: 'Repositorio institucional para gestionar, preservar y publicar conjuntos de datos de investigación.' },
+  { id: 'datover', title: 'Repositorio de datos de investigación', type: 'Recurso', source: 'Ciencia Abierta', path: '/datover', description: 'Plataforma para gestionar, preservar, citar y publicar conjuntos de datos de investigación en acceso abierto.' },
   
   // Servicios
   { id: 'salas', title: 'Reserva de salas de estudio', type: 'Servicio', source: 'Servicios', path: '/reserva-de-salas', description: 'Reserva salas colaborativas para estudio grupal y reuniones académicas (mínimo 2, máximo 10 personas).' },

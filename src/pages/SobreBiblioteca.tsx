@@ -1,7 +1,12 @@
-import { Info, Newspaper, HelpCircle, Mail, Phone, Globe, ArrowRight, ChevronDown, Send, Calendar } from 'lucide-react';
+import { Info, Newspaper, HelpCircle, Mail, Phone, Globe, ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Send, Calendar, BookOpen, Cpu, Compass, GraduationCap, MapPin } from 'lucide-react';
 import { PageHeader, WireframeCard } from '../components/UI';
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import teamDirectorImg from '../assets/images/team_library_director_1796139252815.jpg';
+import teamResearchImg from '../assets/images/team_library_research_1796139252900.jpg';
+import teamCultureImg from '../assets/images/team_library_culture_1796139254347.jpg';
+import teamTechImg from '../assets/images/team_library_tech_1796139253678.jpg';
+import teamServicesImg from '../assets/images/team_library_services_1796139254683.jpg';
 
 export function SobreBiblioteca() {
   const links = [
@@ -106,6 +111,158 @@ export function PreguntasFrecuentes() {
 }
 
 export function QuienesSomos() {
+  const teamSliderRef = useRef<HTMLDivElement>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  const pillars = [
+    {
+      number: '01',
+      title: 'Conocimiento',
+      elementLabel: 'Investigación · Piso 3',
+      barClass: 'bg-aire',
+      textClass: 'text-aire-ink',
+      description:
+        'Impulsamos el rigor académico mediante colecciones especializadas, datos de investigación abiertos y herramientas de descubrimiento científico.',
+      focus: 'Acceso abierto, curaduría científica y vigilancia tecnológica',
+    },
+    {
+      number: '02',
+      title: 'Creatividad',
+      elementLabel: 'Co-creación · Piso 2',
+      barClass: 'bg-agua',
+      textClass: 'text-agua',
+      description:
+        'Diseñamos ambientes flexibles, laboratorios de experimentación y préstamo de tecnología para prototipar ideas y aprender haciendo.',
+      focus: 'Espacios colaborativos, recursos móviles y producción multimedia',
+    },
+    {
+      number: '03',
+      title: 'Cultura',
+      elementLabel: 'Comunidad · Piso 1',
+      barClass: 'bg-tierra',
+      textClass: 'text-tierra-ink',
+      description:
+        'Promovemos la lectura plural, las artes, la memoria regional y los clubes de diálogo como punto de encuentro vivo del campus.',
+      focus: 'Clubes permanentes, exposiciones patrimoniales y agenda cultural',
+    },
+  ];
+
+  const axes = [
+    {
+      number: '01',
+      title: 'Tecnologías',
+      icon: <Cpu className="w-5 h-5" />,
+      description:
+        'Integramos descubridores académicos, repositorios digitales, analítica de información y préstamo de hardware para potenciar la vida universitaria.',
+    },
+    {
+      number: '02',
+      title: 'Lecturas',
+      icon: <BookOpen className="w-5 h-5" />,
+      description:
+        'Acompañamos la lectura crítica, literaria y multimodal en formatos impresos, digitales y sonoros para fortalecer la formación integral.',
+    },
+    {
+      number: '03',
+      title: 'Investigación',
+      icon: <Compass className="w-5 h-5" />,
+      description:
+        'Respaldamos el ciclo completo de producción científica: búsqueda sistemática, gestión bibliográfica, visibilidad de autores y datos FAIR.',
+    },
+    {
+      number: '04',
+      title: 'Pedagogías',
+      icon: <GraduationCap className="w-5 h-5" />,
+      description:
+        'Co-diseñamos experiencias formativas, talleres y asesorías con docentes y estudiantes para desarrollar competencias informacionales.',
+    },
+  ];
+
+  const teamMembers = [
+    {
+      id: 'clara-salazar',
+      name: 'Clara Inés Salazar',
+      initials: 'CS',
+      role: 'Directora de Biblioteca',
+      area: 'Dirección Estratégica',
+      pillar: 'Conocimiento · Creatividad · Cultura',
+      axis: 'Investigación y Pedagogías',
+      email: 'csalazar@icesi.edu.co',
+      ext: 'Ext. 4101',
+      office: 'Edificio L · Piso 1',
+      photo: teamDirectorImg,
+      accentBar: 'bg-fuego',
+      bio: 'Lidera la visión estratégica de la biblioteca como territorio de saberes, articulando docencia, investigación y proyección cultural.',
+    },
+    {
+      id: 'andres-villalobos',
+      name: 'Andrés Felipe Villalobos',
+      initials: 'AV',
+      role: 'Coordinador de Investigación y Datos',
+      area: 'Apoyo a la Investigación',
+      pillar: 'Conocimiento',
+      axis: 'Investigación y Tecnologías',
+      email: 'avillalobos@icesi.edu.co',
+      ext: 'Ext. 4114',
+      office: 'Edificio L · Piso 3',
+      photo: teamResearchImg,
+      accentBar: 'bg-aire',
+      bio: 'Acompaña a grupos de investigación en vigilancia estratégica, métricas científicas, repositorio institucional y gestión de datos FAIR.',
+    },
+    {
+      id: 'mariana-castaneda',
+      name: 'Mariana Castañeda',
+      initials: 'MC',
+      role: 'Coordinadora de Cultura y Lecturas',
+      area: 'Extensión Cultural',
+      pillar: 'Cultura',
+      axis: 'Lecturas y Pedagogías',
+      email: 'mcastaneda@icesi.edu.co',
+      ext: 'Ext. 4128',
+      office: 'Edificio L · Piso 1',
+      photo: teamCultureImg,
+      accentBar: 'bg-tierra',
+      bio: 'Diseña la programación de exposiciones, cineforos y clubes permanentes de lectura, textiles y creación comunitaria.',
+    },
+    {
+      id: 'sebastian-mosquera',
+      name: 'Sebastián Mosquera',
+      initials: 'SM',
+      role: 'Líder de Tecnologías y Pedagogías Digitales',
+      area: 'Innovación y Aprendizaje',
+      pillar: 'Creatividad',
+      axis: 'Tecnologías y Pedagogías',
+      email: 'smosquera@icesi.edu.co',
+      ext: 'Ext. 4132',
+      office: 'Edificio L · Piso 2',
+      photo: teamTechImg,
+      accentBar: 'bg-agua',
+      bio: 'Coordina talleres de alfabetización informacional, herramientas de descubrimiento, laboratorios creativos y recursos móviles.',
+    },
+    {
+      id: 'laura-montoya',
+      name: 'Laura Cristina Montoya',
+      initials: 'LM',
+      role: 'Coordinadora de Servicios y Colecciones',
+      area: 'Atención y Circulación',
+      pillar: 'Conocimiento y Cultura',
+      axis: 'Lecturas e Investigación',
+      email: 'lmontoya@icesi.edu.co',
+      ext: 'Ext. 4108',
+      office: 'Edificio L · Piso 1',
+      photo: teamServicesImg,
+      accentBar: 'bg-brand-blue',
+      bio: 'Gestiona el acceso a colecciones físicas y digitales, convenios interbibliotecarios y la experiencia diaria de préstamo y salas.',
+    },
+  ];
+
+  const slideTeam = (direction: 'left' | 'right') => {
+    if (!teamSliderRef.current) return;
+    const { clientWidth } = teamSliderRef.current;
+    const scrollAmount = direction === 'left' ? -Math.min(clientWidth * 0.8, 360) : Math.min(clientWidth * 0.8, 360);
+    teamSliderRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  };
+
   return (
     <div>
       <PageHeader 
@@ -114,42 +271,224 @@ export function QuienesSomos() {
         breadcrumbs={[{ label: 'La biblioteca', path: '/la-biblioteca' }, { label: 'Quiénes somos' }]}
       />
       
-      <section className="wireframe-section">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-20 items-center">
-          <div>
-            <h2 className="text-4xl font-black text-brand-gray tracking-tighter mb-8 leading-tight">Nuestra identidad institucional.</h2>
-            <div className="space-y-8">
-              <div className="border-l-4 border-brand-blue pl-6">
-                <h3 className="text-lg font-bold text-brand-gray uppercase tracking-widest mb-3">Misión</h3>
-                <p className="text-gray-500 leading-relaxed uppercase text-[10px] font-bold tracking-widest opacity-60">Impulsar el éxito académico.</p>
-                <p className="text-sm text-gray-500 mt-2">Contribuimos a la excelencia académica y la investigación mediante servicios bibliotecarios innovadores y la gestión eficiente de recursos de conocimiento.</p>
-              </div>
-              <div className="border-l-4 border-brand-yellow pl-6">
-                <h3 className="text-lg font-bold text-brand-gray uppercase tracking-widest mb-3">Visión</h3>
-                <p className="text-gray-500 leading-relaxed uppercase text-[10px] font-bold tracking-widest opacity-60">Ser referentes regionales.</p>
-                <p className="text-sm text-gray-500 mt-2">Ser el principal aliado estratégico de la comunidad universitaria en la búsqueda, creación y difusión de la información científica y cultural.</p>
-              </div>
-            </div>
+      <section className="wireframe-section space-y-20">
+        {/* Apertura institucional compacta */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center border-b border-brand-border pb-16">
+          <div className="lg:col-span-7 space-y-4">
+            <p className="eyebrow text-brand-muted">Identidad institucional</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-brand-gray tracking-tight leading-tight text-balance">
+              Un territorio vivo para aprender, crear y encontrarnos
+            </h2>
+            <p className="text-base text-brand-gray/80 leading-relaxed max-w-2xl">
+              La Biblioteca de la Universidad Icesi articula colecciones científicas, tecnología, espacios colaborativos y agenda cultural para acompañar cada etapa de la vida académica e investigativa de nuestra comunidad.
+            </p>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-             <div className="aspect-square bg-brand-light border border-brand-border flex items-center justify-center text-[10px] text-gray-300 font-black uppercase">Espacios</div>
-             <div className="aspect-square bg-brand-gray text-white flex items-center justify-center text-[10px] font-black uppercase">Tecnología</div>
-             <div className="aspect-square bg-brand-yellow text-brand-gray flex items-center justify-center text-[10px] font-black uppercase">Cultura</div>
-             <div className="aspect-square bg-brand-blue text-white flex items-center justify-center text-[10px] font-black uppercase">Comunidad</div>
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div className="bg-brand-light border border-brand-border p-5 min-h-[110px] flex flex-col justify-between">
+              <span className="text-xs font-bold text-brand-muted tabular-nums">01</span>
+              <span className="text-base font-bold text-brand-gray">Espacios</span>
+            </div>
+            <div className="bg-brand-gray text-white p-5 min-h-[110px] flex flex-col justify-between">
+              <span className="text-xs font-bold text-white/60 tabular-nums">02</span>
+              <span className="text-base font-bold">Tecnología</span>
+            </div>
+            <div className="bg-brand-yellow text-brand-gray p-5 min-h-[110px] flex flex-col justify-between">
+              <span className="text-xs font-bold text-brand-gray/70 tabular-nums">03</span>
+              <span className="text-base font-bold">Cultura</span>
+            </div>
+            <div className="bg-brand-blue text-white p-5 min-h-[110px] flex flex-col justify-between">
+              <span className="text-xs font-bold text-white/75 tabular-nums">04</span>
+              <span className="text-base font-bold">Comunidad</span>
+            </div>
           </div>
         </div>
 
-        <div className="bg-brand-light p-12 border border-brand-border mb-20 text-center">
-          <h3 className="text-2xl font-black mb-12 uppercase tracking-widest">Nuestros Valores</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        {/* 3 Pilares y 4 Ejes transversales */}
+        <div className="space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-brand-border pb-6">
+            <div>
+              <p className="eyebrow text-brand-muted mb-2">Modelo de biblioteca</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-brand-gray tracking-tight text-balance">
+                Tres pilares y cuatro ejes de acción
+              </h2>
+            </div>
+            <p className="text-sm text-brand-gray/75 max-w-md leading-relaxed">
+              Nuestro quehacer se sostiene en tres pilares fundamentales que cobran vida a través de cuatro ejes transversales de trabajo.
+            </p>
+          </div>
+
+          {/* 3 Pilares */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {pillars.map((pillar) => (
+              <div
+                key={pillar.number}
+                className="relative bg-white border border-brand-border p-8 flex flex-col justify-between gap-6"
+              >
+                <span className={`absolute top-0 inset-x-0 h-1 ${pillar.barClass}`} aria-hidden="true" />
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className={`font-bold ${pillar.textClass}`}>{pillar.elementLabel}</span>
+                    <span className="font-mono font-bold text-brand-muted tabular-nums">{pillar.number}</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-brand-gray">{pillar.title}</h3>
+                  <p className="text-sm text-brand-gray/80 leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </div>
+                <p className="text-xs font-medium text-brand-muted pt-4 border-t border-brand-border">
+                  {pillar.focus}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* 4 Ejes que hacen parte de los pilares */}
+          <div className="bg-brand-light border border-brand-border p-8 md:p-10">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
+              <h3 className="text-xl font-bold text-brand-gray">Ejes articuladores</h3>
+              <span className="text-xs text-brand-muted">
+                Tecnologías · Lecturas · Investigación · Pedagogías
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {axes.map((axis) => (
+                <div key={axis.number} className="space-y-3 border-t border-brand-border pt-5">
+                  <div className="flex items-center justify-between text-brand-blue">
+                    {axis.icon}
+                    <span className="font-mono text-xs font-bold text-brand-muted tabular-nums">{axis.number}</span>
+                  </div>
+                  <h4 className="text-lg font-bold text-brand-gray">{axis.title}</h4>
+                  <p className="text-sm text-brand-gray/75 leading-relaxed">
+                    {axis.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Slider del equipo de biblioteca */}
+        <div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+              <p className="eyebrow text-brand-muted mb-2">Equipo humano</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-brand-gray tracking-tight text-balance">
+                Conoce al equipo de la Biblioteca
+              </h2>
+              <p className="text-sm text-brand-gray/75 mt-2 max-w-2xl leading-relaxed">
+                Profesionales dedicados a conectar tus proyectos académicos con las colecciones, las tecnologías y la vida cultural del campus.
+              </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => slideTeam('left')}
+                className="w-11 h-11 border border-brand-border hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors bg-white cursor-pointer"
+                aria-label="Integrante anterior"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => slideTeam('right')}
+                className="w-11 h-11 border border-brand-border hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-colors bg-white cursor-pointer"
+                aria-label="Siguiente integrante"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={teamSliderRef}
+            className="flex flex-nowrap items-stretch gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {teamMembers.map((member) => (
+              <article
+                key={member.id}
+                className="relative w-[86%] sm:w-[320px] lg:w-[340px] shrink-0 snap-start bg-white border border-brand-border flex flex-col"
+              >
+                <span className={`absolute top-0 inset-x-0 h-1 z-10 ${member.accentBar}`} aria-hidden="true" />
+
+                {/* Foto editorial */}
+                <div className="aspect-[4/5] w-full bg-brand-light overflow-hidden border-b border-brand-border relative">
+                  {!failedImages[member.id] ? (
+                    <img
+                      src={member.photo}
+                      alt={`${member.name}, ${member.role}`}
+                      referrerPolicy="no-referrer"
+                      onError={() => setFailedImages((prev) => ({ ...prev, [member.id]: true }))}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-brand-gray text-white p-6 text-center">
+                      <span className="text-3xl font-bold tracking-tight mb-1">{member.initials}</span>
+                      <span className="text-xs text-white/70">{member.area}</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Datos del integrante */}
+                <div className="p-6 flex flex-col justify-between flex-1 gap-5">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 text-xs text-brand-muted">
+                      <span>{member.area}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{member.pillar}</span>
+                    </div>
+                    <h3 className="text-xl font-bold text-brand-gray leading-snug">{member.name}</h3>
+                    <p className="text-xs font-bold text-brand-blue">{member.role}</p>
+                    <p className="text-sm text-brand-gray/80 leading-relaxed pt-1">
+                      {member.bio}
+                    </p>
+                  </div>
+
+                  <dl className="border-t border-brand-border pt-4 space-y-2 text-xs">
+                    <div className="flex items-center justify-between gap-3">
+                      <dt className="text-brand-muted">Eje</dt>
+                      <dd className="font-semibold text-brand-gray text-right">{member.axis}</dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <dt className="text-brand-muted">Ubicación</dt>
+                      <dd className="font-medium text-brand-gray inline-flex items-center gap-1 text-right">
+                        <MapPin className="w-3.5 h-3.5 text-brand-muted shrink-0" />
+                        <span>{member.office} · {member.ext}</span>
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 pt-1">
+                      <dt className="text-brand-muted">Contacto</dt>
+                      <dd className="text-right truncate">
+                        <a
+                          href={`mailto:${member.email}`}
+                          className="font-semibold text-brand-blue hover:underline inline-flex items-center gap-1"
+                        >
+                          <Mail className="w-3.5 h-3.5 shrink-0" />
+                          <span>{member.email}</span>
+                        </a>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* Nuestros Valores */}
+        <div className="bg-white border border-brand-border p-8 md:p-12">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <p className="eyebrow text-brand-muted mb-1">Principios de servicio</p>
+            <h3 className="text-2xl md:text-3xl font-bold text-brand-gray">Nuestros valores</h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {[
-              { title: 'Excelencia', desc: 'Buscamos la máxima calidad en cada servicio.' },
-              { title: 'Integridad', desc: 'Promovemos la honestidad intelectual y la ética.' },
-              { title: 'Innovación', desc: 'Evolucionamos con las nuevas tecnologías.' },
+              { title: 'Excelencia', desc: 'Buscamos la máxima calidad, oportunidad y rigor en cada servicio y colección.' },
+              { title: 'Integridad', desc: 'Promovemos la honestidad intelectual, el respeto por las fuentes y la ética académica.' },
+              { title: 'Innovación', desc: 'Evolucionamos continuamente con las nuevas tecnologías y metodologías de aprendizaje.' },
             ].map((v, i) => (
-              <div key={i}>
-                <h4 className="text-lg font-bold mb-2 text-brand-blue">{v.title}</h4>
-                <p className="text-sm text-gray-400">{v.desc}</p>
+              <div key={i} className="text-center space-y-2">
+                <h4 className="text-lg font-bold text-brand-blue">{v.title}</h4>
+                <p className="text-sm text-brand-gray/75 leading-relaxed">{v.desc}</p>
               </div>
             ))}
           </div>

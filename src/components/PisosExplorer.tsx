@@ -9,7 +9,6 @@ import {
 import simboloAire from '../assets/territorio/simbolo-aire.svg';
 import simboloAgua from '../assets/territorio/simbolo-agua.svg';
 import simboloTierra from '../assets/territorio/simbolo-tierra.svg';
-import simboloFuego from '../assets/territorio/simbolo-fuego.svg';
 import colibri from '../assets/territorio/colibri.svg';
 import ballena from '../assets/territorio/ballena.svg';
 import arbol from '../assets/territorio/arbol.svg';
@@ -132,10 +131,6 @@ export default function PisosExplorer({ today, eyebrow }: { today: string | null
             })}
           </div>
         </div>
-        <p className="flex items-start gap-2 text-xs leading-[1.4] text-brand-gray/80 -mt-2">
-          <img src={simboloFuego} alt="" className="w-4 h-4 mt-px shrink-0" />
-          <span><span className="font-bold text-fuego-ink">Fuego · transversal.</span> La chispa que nos reúne en los tres pisos.</span>
-        </p>
 
         <div className="hidden lg:flex flex-col gap-4 mt-auto">
           <span className="inline-flex items-center gap-2 text-sm text-brand-gray">

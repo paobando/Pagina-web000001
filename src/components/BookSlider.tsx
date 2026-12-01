@@ -22,6 +22,8 @@ interface Book {
   /** Quién lo recomienda (reemplaza las estrellas: una biblioteca recomienda, no califica). Contenido de ejemplo. */
   recommendedBy: string;
   moods: Mood[];
+  /** Portada real; si falla, se usa la tipográfica con accentColor. */
+  coverUrl?: string;
   accentColor: string;
   synopsis: string;
   pages: number;
@@ -32,6 +34,9 @@ interface Book {
   copies: string;
   copiesList?: BookCopy[];
 }
+
+// Portadas reales desde Open Library (por id de portada). Si no cargan, se ve la portada tipográfica.
+const cover = (id: number) => `https://covers.openlibrary.org/b/id/${id}-M.jpg`;
 
 const BOOKS_DATA: Book[] = [
   {
@@ -44,140 +49,139 @@ const BOOKS_DATA: Book[] = [
     rating: 4.9,
     recommendedBy: 'Laura, piso 2',
     moods: ['desconectar'],
-    accentColor: '#5454E9', // brand-blue
-    synopsis: 'La obra maestra del realismo mágico, que relata la historia de siete generaciones de la familia Buendía en el pueblo ficticio de Macondo.',
+    accentColor: '#5454E9',
+    coverUrl: cover(12627383),
+    synopsis: 'La historia de siete generaciones de la familia Buendía en Macondo, la obra que llevó el realismo mágico al mundo.',
     pages: 496,
-    isbn: '978-0307351944',
+    isbn: '978-0307474728',
     location: 'Piso 2 - Colección General',
     callNumber: 'COL-863.6 G216c',
     available: true,
-    copies: '4 de 5 Copias disponibles',
+    copies: '1 de 2 copias disponibles',
     copiesList: [
       { barcode: 'BAR-1001', type: 'Colección General', status: 'Disponible' },
-      { barcode: 'BAR-1002', type: 'Colección General', status: 'En Préstamo', returnDate: '03-Aug-2026' },
-      { barcode: 'BAR-1003', type: 'Colección General', status: 'Disponible' },
-      { barcode: 'BAR-1004', type: 'Colección General', status: 'Disponible' },
-      { barcode: 'BAR-1005', type: 'Colección General', status: 'Disponible' }
+      { barcode: 'BAR-1002', type: 'Colección General', status: 'En Préstamo', returnDate: '15-Dic-2026' }
     ]
   },
   {
     id: 2,
-    title: 'Inteligencia Artificial y Sociedad',
-    author: 'Elena Rostova',
-    category: 'tecnologia',
-    categoryLabel: 'Ciencia & Tecno',
-    year: '2025',
-    rating: 4.8,
+    title: 'El infinito en un junco',
+    author: 'Irene Vallejo',
+    category: 'literatura',
+    categoryLabel: 'Ficción & Ensayo',
+    year: '2019',
+    rating: 4.9,
     recommendedBy: 'Andrés, referencia',
-    moods: ['aprender', 'corto'],
-    accentColor: '#10B981', // emerald
-    synopsis: 'Un examen riguroso de la transformación digital de nuestra cultura, explorando la ética, el procesamiento natural de datos y su impacto humano.',
-    pages: 324,
-    isbn: '978-8419234856',
-    location: 'Piso 3 - Sala de Ciencias Exactas',
-    callNumber: 'TEC-006.3 R839i',
+    moods: ['desconectar', 'aprender'],
+    accentColor: '#B83A10',
+    coverUrl: cover(9689877),
+    synopsis: 'Un viaje por la invención de los libros en el mundo antiguo: de los papiros de Alejandría a las bibliotecas de Roma.',
+    pages: 464,
+    isbn: '978-8417860790',
+    location: 'Piso 2 - Colección General',
+    callNumber: 'COL-002.09 V182i',
     available: true,
-    copies: '2 de 2 Copias disponibles',
+    copies: '1 de 2 copias disponibles',
     copiesList: [
-      { barcode: 'BAR-2001', type: 'Reserva', status: 'Disponible' },
-      { barcode: 'BAR-2002', type: 'Colección General', status: 'Disponible' }
+      { barcode: 'BAR-2001', type: 'Colección General', status: 'Disponible' },
+      { barcode: 'BAR-2002', type: 'Colección General', status: 'En Préstamo', returnDate: '15-Dic-2026' }
     ]
   },
   {
     id: 3,
-    title: 'Diseño para un Mundo Sostenible',
-    author: 'Carlos Alberto Sierra',
+    title: 'Roba como un artista',
+    author: 'Austin Kleon',
     category: 'diseno',
     categoryLabel: 'Diseño & Arte',
-    year: '2024',
+    year: '2012',
     rating: 4.7,
     recommendedBy: 'Camila, taller de diseño',
     moods: ['aprender', 'corto'],
-    accentColor: '#F59E0B', // amber
-    synopsis: 'Estrategias y principios prácticos para diseñadores de productos y arquitectos que buscan minimizar el impacto ecológico y maximizar la economía circular.',
-    pages: 280,
-    isbn: '978-3836584612',
-    location: 'Piso 2 - Estantería Especializada',
-    callNumber: 'DIS-745.2 S572d',
+    accentColor: '#F59E0B',
+    coverUrl: cover(14202036),
+    synopsis: 'Diez ideas breves para encontrar tu voz creativa a partir de lo que ya admiras. Se lee en una tarde.',
+    pages: 176,
+    isbn: '978-8490064726',
+    location: 'Piso 2 - Sala de lectura creativa',
+    callNumber: 'COL-153.35 K64r',
     available: false,
-    copies: 'Prestando (Retorno esperado el 28 de Mayo)',
+    copies: '0 de 1 copias disponibles',
     copiesList: [
-      { barcode: 'BAR-3001', type: 'Colección General', status: 'En Préstamo', returnDate: '28-May-2026' }
+      { barcode: 'BAR-3001', type: 'Colección General', status: 'En Préstamo', returnDate: '12-Dic-2026' }
     ]
   },
   {
     id: 4,
-    title: 'El Algoritmo de la Creatividad',
-    author: 'Marcus Du Sautoy',
+    title: 'De animales a dioses',
+    author: 'Yuval Noah Harari',
     category: 'tecnologia',
     categoryLabel: 'Ciencia & Tecno',
-    year: '2023',
-    rating: 4.6,
-    recommendedBy: 'Andrés, referencia',
+    year: '2014',
+    rating: 4.8,
+    recommendedBy: 'Julián, piso 3',
     moods: ['aprender'],
-    accentColor: '#8B5CF6', // violet
-    synopsis: 'El célebre matemático de Oxford explora lo que sucede cuando las máquinas se adentran en territorios considerados únicamente humanos: pintar, componer y escribir.',
-    pages: 384,
-    isbn: '978-8417863111',
-    location: 'Piso 3 - Reserva Científica',
-    callNumber: 'TEC-510.9 D812a',
+    accentColor: '#10B981',
+    coverUrl: cover(13154716),
+    synopsis: 'Cómo una especie sin nada especial llegó a dominar el planeta: una historia breve de la humanidad.',
+    pages: 496,
+    isbn: '978-8499926223',
+    location: 'Piso 3 - Ciencias exactas',
+    callNumber: 'COL-909 H323d',
     available: true,
-    copies: '3 de 3 Copias disponibles',
+    copies: '1 de 2 copias disponibles',
     copiesList: [
       { barcode: 'BAR-4001', type: 'Colección General', status: 'Disponible' },
-      { barcode: 'BAR-4002', type: 'Colección General', status: 'Disponible' },
-      { barcode: 'BAR-4003', type: 'Colección General', status: 'Disponible' }
+      { barcode: 'BAR-4002', type: 'Colección General', status: 'En Préstamo', returnDate: '15-Dic-2026' }
     ]
   },
   {
     id: 5,
-    title: 'Economía Circular en América Latina',
-    author: 'Mariana Mazzucato, Ana Gómez',
+    title: 'Economía rosquilla',
+    author: 'Kate Raworth',
     category: 'economia',
     categoryLabel: 'Economía & Negocios',
-    year: '2025',
-    rating: 4.9,
-    recommendedBy: 'Julián, piso 3',
+    year: '2018',
+    rating: 4.8,
+    recommendedBy: 'Andrés, referencia',
     moods: ['aprender'],
-    accentColor: '#EC4899', // pink
-    synopsis: 'Una propuesta detallada para repensar las cadenas de suministro y el desarrollo industrial en el continente para lograr soberanía productiva y ecológica.',
-    pages: 412,
-    isbn: '978-6073199852',
-    location: 'Piso 2 - Ciencias Económicas',
-    callNumber: 'ECO-338.92 M467e',
+    accentColor: '#EC4899',
+    coverUrl: cover(14246238),
+    synopsis: 'Siete maneras de pensar la economía del siglo XXI para que funcione dentro de los límites del planeta.',
+    pages: 384,
+    isbn: '978-8449334542',
+    location: 'Piso 2 - Colección General',
+    callNumber: 'COL-330.1 R263e',
     available: true,
-    copies: '1 de 3 Copias disponibles',
+    copies: '1 de 2 copias disponibles',
     copiesList: [
-      { barcode: 'BAR-5001', type: 'Colección General', status: 'En Préstamo', returnDate: '14-Jul-2026' },
-      { barcode: 'BAR-5002', type: 'Colección General', status: 'Disponible' },
-      { barcode: 'BAR-5003', type: 'Reserva', status: 'En Préstamo', returnDate: '03-Aug-2026' }
+      { barcode: 'BAR-5001', type: 'Colección General', status: 'Disponible' },
+      { barcode: 'BAR-5002', type: 'Colección General', status: 'En Préstamo', returnDate: '15-Dic-2026' }
     ]
   },
   {
     id: 6,
-    title: 'La invención de la naturaleza',
-    author: 'Andrea Wulf',
+    title: 'La vorágine',
+    author: 'José Eustasio Rivera',
     category: 'literatura',
     categoryLabel: 'Ficción & Ensayo',
-    year: '2022',
-    rating: 4.8,
+    year: '1924',
+    rating: 4.7,
     recommendedBy: 'Laura, piso 2',
-    moods: ['desconectar'],
-    accentColor: '#3B82F6', // blue
-    synopsis: 'La asombrosa historia de Alexander von Humboldt, el naturalista que propuso una visión global del planeta como ecosistema interconectado mucho antes de que se acuñara la palabra.',
-    pages: 576,
-    isbn: '978-8416290840',
+    moods: ['desconectar', 'corto'],
+    accentColor: '#1F7A45',
+    coverUrl: cover(2270418),
+    synopsis: 'Arturo Cova huye con Alicia hacia los Llanos y termina atrapado en la selva y las caucherías. Un clásico colombiano.',
+    pages: 287,
+    isbn: '978-9583005468',
     location: 'Piso 2 - Colección General',
-    callNumber: 'COL-508.09 W961i',
+    callNumber: 'COL-Co863.4 R621v',
     available: true,
-    copies: '3 de 4 Copias disponibles',
+    copies: '1 de 2 copias disponibles',
     copiesList: [
       { barcode: 'BAR-6001', type: 'Colección General', status: 'Disponible' },
-      { barcode: 'BAR-6002', type: 'Colección General', status: 'Disponible' },
-      { barcode: 'BAR-6003', type: 'Colección General', status: 'En Préstamo', returnDate: '18-Jul-2026' },
-      { barcode: 'BAR-6004', type: 'Colección General', status: 'Disponible' }
+      { barcode: 'BAR-6002', type: 'Colección General', status: 'En Préstamo', returnDate: '15-Dic-2026' }
     ]
-  }
+  },
 ];
 
 // Chips de ánimo (versión compacta de Inicio): una forma breve de descubrir sin más secciones.
@@ -189,7 +193,7 @@ const MOODS: { id: Mood | 'todos'; label: string }[] = [
 ];
 
 // Portada: el color del libro de fondo y tinta que pase contraste AA sobre él.
-const WHITE_INK = new Set(['#5454E9']);
+const WHITE_INK = new Set(['#5454E9', '#B83A10', '#1F7A45']);
 
 const CATEGORIES = [
   { id: 'todos', label: 'Todos' },
@@ -212,6 +216,36 @@ type BookSliderProps = {
   /** Muestra los chips de ánimo encima del carrusel. */
   moods?: boolean;
 };
+
+/** Portada real (Open Library); mientras carga o si falla, la tipográfica con el color del libro. */
+function BookCover({ book }: { book: Book }) {
+  const [failed, setFailed] = useState(false);
+  const ink = WHITE_INK.has(book.accentColor) ? '#fff' : '#000';
+  return (
+    <div
+      className="aspect-[2/3] relative overflow-hidden mb-3 shadow-md transition-transform duration-300 group-hover/book:-translate-y-2 group-hover/book:shadow-lg"
+      style={{ backgroundColor: book.accentColor, color: ink }}
+    >
+      {/* Tipográfica: queda debajo de la imagen y aparece si la imagen no carga */}
+      <div className="absolute inset-0 flex flex-col justify-between p-4">
+        <span className="absolute left-0 inset-y-0 w-2 bg-black/15" aria-hidden="true" />
+        <span className="text-xs font-bold uppercase tracking-wider opacity-80 pl-1">{book.categoryLabel}</span>
+        <span className="text-lg md:text-xl font-bold leading-[1.15] line-clamp-4 pl-1">{book.title}</span>
+        <span className="text-xs font-bold pl-1 truncate">{book.author.split(',')[0]}</span>
+      </div>
+      {book.coverUrl && !failed && (
+        <img
+          src={book.coverUrl}
+          alt={`Portada de ${book.title}`}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          onLoad={(e) => { if (e.currentTarget.naturalWidth < 10) setFailed(true); }}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      )}
+    </div>
+  );
+}
 
 export default function BookSlider({ eyebrow, title, description, className, compact = false, moods = false }: BookSliderProps = {}) {
   const [selectedCategory, setSelectedCategory] = useState('todos');
@@ -356,16 +390,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
                   >
                     {compact ? (
                       <>
-                        {/* Portada tipográfica: color del libro, título grande, sin repetir datos */}
-                        <div
-                          className="aspect-[2/3] relative flex flex-col justify-between p-4 mb-3 shadow-md transition-transform duration-300 group-hover/book:-translate-y-2 group-hover/book:shadow-lg"
-                          style={{ backgroundColor: book.accentColor, color: WHITE_INK.has(book.accentColor) ? '#fff' : '#000' }}
-                        >
-                          <span className="absolute left-0 inset-y-0 w-2 bg-black/15" aria-hidden="true" />
-                          <span className="text-xs font-bold uppercase tracking-wider opacity-80 pl-1">{book.categoryLabel}</span>
-                          <span className="text-lg md:text-xl font-bold leading-[1.15] line-clamp-4 pl-1">{book.title}</span>
-                          <span className="text-xs font-bold pl-1 truncate">{book.author.split(',')[0]}</span>
-                        </div>
+                        <BookCover book={book} />
                         <div className="flex flex-col gap-1 px-0.5">
                           <span className="text-sm text-brand-gray leading-[1.3]">
                             <span className="text-brand-gray/70">Recomienda </span><span className="font-bold">{book.recommendedBy}</span>

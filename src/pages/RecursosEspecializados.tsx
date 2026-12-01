@@ -15,7 +15,7 @@ export function CatalogoPublico() {
       <section className="wireframe-section">
         <div className="max-w-4xl mx-auto">
           {/* EDS Discovery Hero */}
-          <div className="bg-gradient-to-r from-brand-blue to-blue-900 p-8 md:p-12 text-white rounded-lg shadow-lg mb-16">
+          <div className="bg-brand-blue p-8 md:p-12 text-white rounded-lg shadow-lg mb-16">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/15 backdrop-blur-md text-brand-yellow text-xs font-bold uppercase tracking-widest rounded-full mb-4">
               <Book className="w-3.5 h-3.5" /> Descubridor Integral EBSCO (EDS)
             </div>
@@ -478,7 +478,7 @@ export function RepositorioAudiovisual() {
       date: 'Agosto 2026',
       resolution: '4K UHD / Subtitulado',
       views: 1420,
-      color: 'from-blue-600 to-indigo-900',
+      color: 'from-brand-blue to-indigo-900',
       synopsis: 'Disertación sobre el impacto transformador de los modelos fundacionales en la pedagogía universitaria, la integridad investigativa y los dilemas éticos que enfrentan las nuevas generaciones de profesionales.',
     },
     {
@@ -576,7 +576,7 @@ export function RepositorioAudiovisual() {
       date: 'Agosto 2026',
       resolution: '1080p HD',
       views: 1120,
-      color: 'from-blue-700 to-slate-900',
+      color: 'from-brand-blue to-slate-900',
       synopsis: 'Análisis cuantitativo de las presiones inflacionarias globales, tipo de cambio e incentivos de inversión productiva en economías emergentes.',
     },
   ], []);
@@ -616,7 +616,7 @@ export function RepositorioAudiovisual() {
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           
           {/* Hero Banner with Search & Direct Link */}
-          <div className="bg-gradient-to-r from-brand-blue via-[#3A3AB8] to-[#1A1A5E] rounded-2xl p-8 md:p-12 text-white shadow-xl mb-12 relative overflow-hidden">
+          <div className="bg-brand-blue rounded-2xl p-8 md:p-12 text-white shadow-xl mb-12 relative overflow-hidden">
             <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 pointer-events-none hidden lg:flex items-center justify-center">
               <Video className="w-80 h-80" />
             </div>
@@ -853,7 +853,7 @@ export function RepositorioAudiovisual() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-white p-6 rounded-xl border border-brand-border shadow-xs">
-                <div className="w-10 h-10 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center font-bold mb-4">
+                <div className="w-10 h-10 rounded-lg bg-brand-blue/10 text-brand-blue flex items-center justify-center font-bold mb-4">
                   <Film className="w-5 h-5" />
                 </div>
                 <h4 className="font-bold text-base text-brand-gray mb-2">Depósito de grabaciones</h4>
@@ -977,7 +977,7 @@ export function RepositorioAudiovisual() {
                   href="https://audiovisuales.icesi.edu.co"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 bg-brand-blue text-white rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-blue-600 transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2 bg-brand-blue text-white rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-brand-blue/90 transition-colors flex items-center gap-1.5"
                 >
                   <span>Portal Oficial</span>
                   <ExternalLink className="w-3.5 h-3.5" />

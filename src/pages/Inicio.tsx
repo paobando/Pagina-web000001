@@ -48,6 +48,13 @@ const PILLARS: Record<Pillar, { label: string; bar: string; dot: string; chipDar
   cultura: { label: 'Cultura', bar: 'bg-tierra', dot: 'bg-tierra', chipDark: 'bg-tierra/15 text-tierra', symbol: simboloTierra },
 };
 
+/** Variantes luminosas de cada piso sobre el fondo azul institucional (#5454E9). */
+const FLOOR_BAR_ON_BLUE: Record<Pillar, string> = {
+  investigacion: 'bg-brand-yellow',
+  creatividad: 'bg-[#B4B8F0]',
+  cultura: 'bg-tierra',
+};
+
 // 02 · Lee, consulta y toma prestado: cuadritos cortos al estilo LAPL (ícono + 1–2 palabras).
 const BORROW_TILES: { label: string; path: string; externalUrl?: string; icon: React.ReactNode }[] = [
   { label: 'Catálogo', path: '/catalogo-publico', externalUrl: 'https://biblioteca2.icesi.edu.co/cgi-olib/', icon: <Book className="w-6 h-6" strokeWidth={1.5} /> },
@@ -55,6 +62,7 @@ const BORROW_TILES: { label: string; path: string; externalUrl?: string; icon: R
   { label: 'Repositorio', path: '/repositorio-academico', icon: <FileText className="w-6 h-6" strokeWidth={1.5} /> },
   { label: 'Salas', path: '/reserva-de-salas', icon: <DoorOpen className="w-6 h-6" strokeWidth={1.5} /> },
   { label: 'Portátiles', path: '/prestamo-de-recursos-moviles', icon: <Laptop className="w-6 h-6" strokeWidth={1.5} /> },
+  { label: 'Formación', path: '/formacion-y-asesoria', icon: <GraduationCap className="w-6 h-6" strokeWidth={1.5} /> },
 ];
 
 const FEATURED_STORY = {
@@ -83,16 +91,16 @@ function Eyebrow({ n, children, dark = false, className = '' }: { n?: string; ch
 function RecoRow({ to, kind, title, meta, note, bar, children }: { to: string; kind: RecoKind; title: string; meta: string; note: string; bar: string; children: React.ReactNode }) {
   const Icon = { ir: CalendarDays, leer: Book, escuchar: Music, articulo: FileText }[kind];
   return (
-    <Link to={to} className="group relative flex items-center gap-4 border border-brand-gray-400 hover:border-white p-4 transition-colors">
+    <Link to={to} className="group relative flex items-center gap-4 border border-white/25 hover:border-black hover:bg-black p-4 transition-colors">
       <span className={`absolute left-0 inset-y-0 w-1 ${bar}`} aria-hidden="true" />
       <span className="shrink-0 flex items-center justify-center w-14">{children}</span>
       <span className="flex flex-col gap-0.5 min-w-0">
-        <span className="flex items-center gap-1.5 text-xs font-bold text-white/70"><Icon className="w-3.5 h-3.5" aria-hidden="true" />{RECO_LABEL[kind]}</span>
+        <span className="flex items-center gap-1.5 text-xs font-bold text-white/85"><Icon className="w-3.5 h-3.5" aria-hidden="true" />{RECO_LABEL[kind]}</span>
         <span className="text-base font-bold leading-snug group-hover:text-brand-yellow transition-colors">{title}</span>
-        <span className="text-sm text-white/70 truncate">{meta}</span>
-        <span className="text-xs text-white/60 truncate">{note}</span>
+        <span className="text-sm text-white/90 truncate">{meta}</span>
+        <span className="text-xs text-white/80 truncate">{note}</span>
       </span>
-      <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-white/40 group-hover:text-white" aria-hidden="true" />
+      <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-white/60 group-hover:text-white" aria-hidden="true" />
     </Link>
   );
 }
@@ -162,7 +170,7 @@ export default function Inicio() {
               ¿Qué quieres encontrar hoy?
             </h1>
             <p className="text-lg md:text-xl font-extralight leading-[1.4] text-brand-gray max-w-xl mb-8">
-              <span className="underline decoration-aire decoration-2 underline-offset-[6px]">Investigación</span>,{' '}
+              <span className="underline decoration-brand-yellow decoration-2 underline-offset-[6px]">Investigación</span>,{' '}
               <span className="underline decoration-tierra decoration-2 underline-offset-[6px]">cultura</span> y{' '}
               <span className="underline decoration-agua decoration-2 underline-offset-[6px]">creatividad</span>, abiertas a todos.
             </p>
@@ -254,14 +262,14 @@ export default function Inicio() {
             <div>
               <Eyebrow>Lo esencial</Eyebrow>
               <h2 className="section-title">
-                Lee, consulta y <span className="text-brand-purple">toma prestado</span>
+                Consulta, reserva y <span className="text-brand-purple">fórmate</span>
               </h2>
             </div>
             <Link to="/servicios-y-prestamos" className="shrink-0 inline-flex items-center gap-1 text-base text-black hover:text-brand-blue transition-colors">
               Todos los servicios <ArrowRight className="w-[18px] h-[18px]" />
             </Link>
           </div>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
             {BORROW_TILES.map((t) => (
               <li key={t.path}>
                 {t.externalUrl ? (
@@ -286,12 +294,12 @@ export default function Inicio() {
       </section>
 
       {/* Esta semana — un evento destacado + recomendados mezclados (evento, libro, vinilo, artículo) */}
-      <SectionReveal className="bg-black text-white py-16 md:py-20">
+      <SectionReveal className="bg-brand-blue text-white py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <Eyebrow dark>Esta semana</Eyebrow>
-              <h2 className="section-title !text-white">Algo para ir, leer <span className="text-fuego">o escuchar</span></h2>
+              <h2 className="section-title !text-white">Algo para ir, leer <span className="text-brand-yellow">o escuchar</span></h2>
             </div>
             <Link to="/agenda" className="shrink-0 inline-flex items-center gap-1 text-base text-white hover:text-brand-yellow transition-colors">
               Ver las {WEEK_COUNT} actividades de la semana <ArrowRight className="w-[18px] h-[18px]" />
@@ -300,24 +308,24 @@ export default function Inicio() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Destacado */}
-            <Link to={`/agenda/evento/${featured.id}`} className="group lg:col-span-7 relative flex flex-col gap-6 border border-brand-gray-400 hover:border-white p-6 md:p-10 transition-colors">
-              <span className={`absolute top-0 inset-x-0 h-1 ${PILLARS[featured.pillar].bar}`} aria-hidden="true" />
+            <Link to={`/agenda/evento/${featured.id}`} className="group lg:col-span-7 relative flex flex-col gap-6 border border-white/25 hover:border-black hover:bg-black p-6 md:p-10 transition-colors">
+              <span className={`absolute top-0 inset-x-0 h-1 ${FLOOR_BAR_ON_BLUE[featured.pillar]}`} aria-hidden="true" />
               <span className="flex items-center justify-between gap-3">
-                <span className="chip bg-fuego text-black font-bold">Abierto a todos</span>
+                <span className="chip bg-brand-yellow text-black font-bold">Abierto a todos</span>
               </span>
               <span className="flex items-end gap-4">
                 <span className="text-6xl md:text-7xl font-bold leading-none tabular-nums">{featuredDate.getDate()}</span>
-                <span className="text-base leading-tight text-white/80 pb-1.5">{cap(WEEKDAYS[featuredDate.getDay()])}<br />{featured.time}</span>
+                <span className="text-base leading-tight text-white/90 pb-1.5">{cap(WEEKDAYS[featuredDate.getDay()])}<br />{featured.time}</span>
               </span>
               <span className="flex flex-col gap-3">
                 <span className="text-2xl md:text-[32px] font-bold leading-[1.2] group-hover:text-brand-yellow transition-colors">{featured.title}</span>
-                <span className="text-base leading-[1.4] text-white/80 max-w-xl">{FEATURED_STORY.description}</span>
+                <span className="text-base leading-[1.4] text-white/90 max-w-xl">{FEATURED_STORY.description}</span>
               </span>
-              <span className="flex gap-3 border-l-2 border-fuego pl-4 max-w-xl">
-                <Quote className="w-5 h-5 shrink-0 text-fuego mt-0.5" aria-hidden="true" />
+              <span className="flex gap-3 border-l-2 border-tierra pl-4 max-w-xl">
+                <Quote className="w-5 h-5 shrink-0 text-tierra mt-0.5" aria-hidden="true" />
                 <span className="flex flex-col gap-1">
                   <span className="text-lg font-extralight leading-[1.35]">{FEATURED_STORY.quote}</span>
-                  <span className="text-sm text-white/70">{FEATURED_STORY.who}</span>
+                  <span className="text-sm text-white/85">{FEATURED_STORY.who}</span>
                 </span>
               </span>
               <span className="self-start mt-auto inline-flex items-center gap-1 h-10 px-4 bg-white text-black text-sm font-bold group-hover:bg-brand-yellow transition-colors">
@@ -334,7 +342,7 @@ export default function Inicio() {
                     type="button"
                     aria-pressed={recoFilter === f.id}
                     onClick={() => setRecoFilter(f.id)}
-                    className={`h-8 px-3 text-sm font-bold border transition-colors cursor-pointer ${recoFilter === f.id ? 'bg-white text-black border-white' : 'border-brand-gray-400 text-white/80 hover:border-white hover:text-white'}`}
+                    className={`h-8 px-3 text-sm font-bold border transition-colors cursor-pointer ${recoFilter === f.id ? 'bg-white text-black border-white' : 'border-white/30 text-white/90 hover:border-white hover:text-white'}`}
                   >
                     {f.label}
                   </button>
@@ -343,17 +351,17 @@ export default function Inicio() {
               <ul className="flex flex-col gap-3">
                 {show('ir') && (
                   <li>
-                    <RecoRow to={`/agenda/evento/${nextEvent.id}`} kind="ir" title={nextEvent.title} meta={`${cap(WEEKDAYS[nextDate.getDay()])} ${nextDate.getDate()} · ${nextEvent.time}`} note={nextEvent.place} bar={PILLARS[nextEvent.pillar].bar}>
-                      <span className="w-14 h-14 flex flex-col items-center justify-center border border-brand-gray-400">
+                    <RecoRow to={`/agenda/evento/${nextEvent.id}`} kind="ir" title={nextEvent.title} meta={`${cap(WEEKDAYS[nextDate.getDay()])} ${nextDate.getDate()} · ${nextEvent.time}`} note={nextEvent.place} bar={FLOOR_BAR_ON_BLUE[nextEvent.pillar]}>
+                      <span className="w-14 h-14 flex flex-col items-center justify-center border border-white/25">
                         <span className="text-2xl font-bold leading-none tabular-nums">{nextDate.getDate()}</span>
-                        <span className="text-xs text-white/70">{MONTHS[nextDate.getMonth()]}</span>
+                        <span className="text-xs text-white/85">{MONTHS[nextDate.getMonth()]}</span>
                       </span>
                     </RecoRow>
                   </li>
                 )}
                 {show('leer') && (
                   <li>
-                    <RecoRow to="/catalogo-publico" kind="leer" title={book.title} meta={book.author} note={book.recommendedBy ? `Recomienda ${book.recommendedBy}` : book.location} bar="bg-aire">
+                    <RecoRow to="/catalogo-publico" kind="leer" title={book.title} meta={book.author} note={book.recommendedBy ? `Recomienda ${book.recommendedBy}` : book.location} bar="bg-brand-yellow">
                       <span className="block w-10 [&>div]:mb-0 [&>div]:shadow-none"><BookCover book={book} /></span>
                     </RecoRow>
                   </li>
@@ -369,7 +377,7 @@ export default function Inicio() {
                 )}
                 {show('articulo') && (
                   <li>
-                    <RecoRow to={ARTICLE.path} kind="articulo" title={ARTICLE.title} meta={ARTICLE.source} note={ARTICLE.by} bar="bg-agua">
+                    <RecoRow to={ARTICLE.path} kind="articulo" title={ARTICLE.title} meta={ARTICLE.source} note={ARTICLE.by} bar="bg-[#B4B8F0]">
                       <span className="w-14 h-14 flex items-center justify-center bg-white text-black"><FileText className="w-6 h-6" /></span>
                     </RecoRow>
                   </li>
@@ -391,13 +399,7 @@ export default function Inicio() {
 
       {/* Visítanos por pisos — cada piso se abre aquí mismo y dice qué pasa esta semana */}
       <SectionReveal className="bg-brand-light py-16 md:py-24 border-y border-brand-border">
-        <PisosExplorer
-          eyebrow={<Eyebrow>Territorio de saberes</Eyebrow>}
-          thisWeek={Object.fromEntries([...WEEK_EVENTS].sort((a, b) => b.offset - a.offset).map((e) => {
-            const d = daysFromNow(e.offset);
-            return [e.floor, { id: e.id, title: e.title, when: `${cap(WEEKDAYS[d.getDay()])} ${d.getDate()} · ${e.time}` }];
-          }))}
-        />
+        <PisosExplorer eyebrow={<Eyebrow>Territorio de saberes</Eyebrow>} />
       </SectionReveal>
 
       {/* Noticias — lista compacta, sin recuadros de imagen vacíos */}

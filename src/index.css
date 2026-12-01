@@ -21,9 +21,9 @@
      Piso 1 · Tierra → Cultura · Piso 2 · Agua → Creatividad · Piso 3 · Aire → Investigación.
      El fuego es transversal: solo marca lo "vivo" (destacados, próximo evento, foco). */
   --color-tierra: #44BD72;
-  --color-agua: #4854AE;
+  --color-agua: #5454E9;
   --color-aire: #BED324;
-  --color-fuego: #F25934;
+  --color-fuego: #FF6735;
   /* Versiones para texto accesible (contraste ≥ 4.5:1) */
   --color-tierra-ink: #1F7A45;  /* sobre blanco */
   --color-aire-ink: #5C6600;    /* sobre blanco */

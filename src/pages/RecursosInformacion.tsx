@@ -122,7 +122,7 @@ export function BuscarTodo() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
-            <button type="submit" className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-brand-blue text-white flex items-center justify-center rounded-sm hover:bg-blue-600 transition-colors">
+            <button type="submit" className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-brand-blue text-white flex items-center justify-center rounded-sm hover:bg-brand-blue/90 transition-colors">
               <Search className="w-6 h-6" />
             </button>
           </form>

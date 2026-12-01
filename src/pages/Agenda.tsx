@@ -268,7 +268,7 @@ export function AddToCalendarButton({ event }: { event: EventType }) {
                 className="flex items-center justify-between px-4 py-2.5 text-xs text-brand-gray hover:bg-brand-blue/5 hover:text-brand-blue font-semibold transition-colors"
               >
                 <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-blue-500" />
+                  <span className="w-2 h-2 rounded-full bg-brand-blue" />
                   Outlook Web
                 </span>
                 <ExternalLink className="w-3 h-3 text-gray-300" />

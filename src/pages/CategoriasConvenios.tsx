@@ -197,7 +197,7 @@ const ALL_ALIADOS: Aliado[] = [
       'Carné institucional digital o físico vigente.',
       'Validación de estado activo en el sistema interbibliotecario.'
     ],
-    colorTheme: { bg: 'bg-blue-50', text: 'text-blue-750', border: 'border-blue-200', primary: '#1D4ED8' }
+    colorTheme: { bg: 'bg-brand-blue/10', text: 'text-brand-blue', border: 'border-brand-blue/25', primary: '#5454E9' }
   },
   {
     id: 'cenicana',
@@ -225,7 +225,7 @@ const ALL_ALIADOS: Aliado[] = [
       'Carné digital activo de la Universidad Icesi.',
       'Someterse al reglamento interno de préstamos de Uninorte.'
     ],
-    colorTheme: { bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200', primary: '#EA580C' }
+    colorTheme: { bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200', primary: '#FF6735' }
   },
   {
     id: 'banrep',

@@ -157,7 +157,7 @@ export default function AIChatBot() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 disabled={!input.trim() || isLoading}
-                className="bg-brand-blue text-white w-12 h-12 flex items-center justify-center rounded-2xl shadow-lg shadow-brand-blue/30 hover:bg-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed group"
+                className="bg-brand-blue text-white w-12 h-12 flex items-center justify-center rounded-2xl shadow-lg shadow-brand-blue/30 hover:bg-brand-blue/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed group"
               >
                 <Send className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </motion.button>

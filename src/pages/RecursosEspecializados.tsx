@@ -99,77 +99,119 @@ export function CatalogoPublico() {
 }
 
 export function RepositorioInstitucional() {
+  const collections = [
+    {
+      title: 'Tesis y trabajos de grado',
+      desc: 'Investigaciones de estudiantes de pregrado, especialización, maestría y doctorado.',
+      icon: <FileText className="w-5 h-5" />,
+    },
+    {
+      title: 'Artículos científicos',
+      desc: 'Publicaciones, ponencias y producción académica de docentes e investigadores Icesi.',
+      icon: <Globe className="w-5 h-5" />,
+    },
+    {
+      title: 'Libros y capítulos',
+      desc: 'Obras digitales publicadas bajo el sello de la Editorial Universidad Icesi.',
+      icon: <Book className="w-5 h-5" />,
+    },
+    {
+      title: 'Documentos institucionales',
+      desc: 'Informes de gestión, boletines y memorias académicas de la universidad.',
+      icon: <Info className="w-5 h-5" />,
+    },
+  ];
+
+  const readerTips = [
+    {
+      title: 'Consulta y descarga libre',
+      desc: 'Acceso abierto las 24 horas y descarga gratuita en PDF sin necesidad de registro.',
+      icon: <Download className="w-5 h-5 text-brand-blue shrink-0" />,
+    },
+    {
+      title: 'Citación y uso ético',
+      desc: 'Cada documento incluye su ficha bibliográfica y licencia Creative Commons para citar correctamente.',
+      icon: <FileCheck className="w-5 h-5 text-brand-blue shrink-0" />,
+    },
+  ];
+
   return (
     <div>
       <PageHeader 
         title="Repositorio académico" 
-        description="Accede a la producción académica, científica, técnica e institucional de la Universidad Icesi en formato digital y acceso abierto."
+        description="Accede en abierto a la producción académica, científica e institucional de la Universidad Icesi."
         breadcrumbs={[{ label: 'Recursos de información', path: '/recursos-de-informacion' }, { label: 'Repositorio académico' }]}
       />
       
       <section className="wireframe-section">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          <div className="lg:col-span-2 space-y-12">
-            <div>
-              <h2 className="text-2xl font-black text-brand-gray mb-6 tracking-tight">¿Qué es el Repositorio académico?</h2>
-              <p className="text-gray-500 leading-relaxed mb-6">
-                Es la plataforma digital institucional que preserva, custodia y difunde en acceso abierto la producción intelectual, científica y técnica de estudiantes, docentes y centros de investigación de la Universidad Icesi.
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-6 border border-brand-border bg-white rounded-lg">
-                  <h4 className="font-bold mb-2">Tesis y trabajos de grado</h4>
-                  <p className="text-xs text-gray-500">Producción de estudiantes de pregrado, maestrías y doctorados.</p>
+        {/* Bloque principal de acceso */}
+        <div className="bg-brand-gray text-white p-8 md:p-12 mb-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8 border-l-4 border-[var(--el,var(--color-brand-blue))]">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-yellow mb-3">
+              Acceso abierto · Universidad Icesi
+            </p>
+            <h2 className="text-2xl md:text-4xl font-bold leading-tight mb-4">
+              Memoria académica y científica al alcance de todos
+            </h2>
+            <p className="text-white/75 text-sm md:text-base leading-relaxed">
+              Explora tesis, artículos, libros y documentos institucionales preservados digitalmente para consulta abierta desde cualquier lugar.
+            </p>
+          </div>
+          <a 
+            href="https://repository.icesi.edu.co"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="wireframe-button-primary !bg-brand-yellow !text-black hover:!bg-white shrink-0 self-start lg:self-center px-6 h-12"
+          >
+            Ir al Repositorio académico <ExternalLink className="w-4 h-4" />
+          </a>
+        </div>
+
+        {/* Qué encuentras + cómo consultar */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-8">
+            <h3 className="text-xl md:text-2xl font-bold text-brand-gray mb-6">
+              ¿Qué puedes consultar?
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {collections.map((item) => (
+                <div key={item.title} className="bg-white border border-brand-border p-6 shadow-card flex flex-col gap-3">
+                  <span className="w-10 h-10 bg-brand-light border border-brand-border text-brand-gray flex items-center justify-center">
+                    {item.icon}
+                  </span>
+                  <h4 className="text-lg font-bold text-brand-gray">{item.title}</h4>
+                  <p className="text-sm text-brand-gray/75 leading-relaxed">{item.desc}</p>
                 </div>
-                <div className="p-6 border border-brand-border bg-white rounded-lg">
-                  <h4 className="font-bold mb-2">Artículos científicos</h4>
-                  <p className="text-xs text-gray-500">Publicaciones y preprints de docentes e investigadores Icesi.</p>
-                </div>
-                <div className="p-6 border border-brand-border bg-white rounded-lg">
-                  <h4 className="font-bold mb-2">Libros y capítulos</h4>
-                  <p className="text-xs text-gray-500">Obras publicadas bajo el sello de la Editorial Universidad Icesi.</p>
-                </div>
-                <div className="p-6 border border-brand-border bg-white rounded-lg">
-                  <h4 className="font-bold mb-2">Documentos institucionales</h4>
-                  <p className="text-xs text-gray-500">Informes de gestión, boletines y memorias académicas de la institución.</p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="bg-brand-light p-12 text-center rounded-lg border border-brand-border">
-              <h3 className="text-2xl font-bold mb-4">Accede a la plataforma</h3>
-              <p className="text-gray-500 mb-8 max-w-lg mx-auto">Explora las colecciones, consulta métricas de descarga y cita documentos de forma legal y abierta.</p>
-              <a 
-                href="https://repository.icesi.edu.co"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-black text-white hover:bg-neutral-800 px-8 py-3.5 rounded-lg text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
-              >
-                Ir al Repositorio académico <ExternalLink className="w-4 h-4" />
-              </a>
+              ))}
             </div>
           </div>
-          
-          <div className="space-y-8">
-            <div className="border border-brand-border p-8 rounded-lg bg-white">
-              <h3 className="text-xl font-bold mb-6">Información útil</h3>
-              <ul className="space-y-4">
-                <li className="flex gap-3">
-                  <FileCheck className="w-5 h-5 text-brand-blue shrink-0" />
-                  <span className="text-sm text-gray-500">Licencias Creative Commons para uso y citación ética.</span>
-                </li>
-                <li className="flex gap-3">
-                  <Download className="w-5 h-5 text-brand-blue shrink-0" />
-                  <span className="text-sm text-gray-500">Descarga libre en PDF de alta fidelidad.</span>
-                </li>
+
+          <aside className="lg:col-span-4 space-y-6">
+            <div className="bg-brand-light border border-brand-border p-6 md:p-8">
+              <h3 className="text-lg font-bold text-brand-gray mb-5">Para tener en cuenta</h3>
+              <ul className="space-y-5">
+                {readerTips.map((tip) => (
+                  <li key={tip.title} className="flex gap-3.5">
+                    {tip.icon}
+                    <div>
+                      <h4 className="text-sm font-bold text-brand-gray mb-1">{tip.title}</h4>
+                      <p className="text-xs text-brand-gray/75 leading-relaxed">{tip.desc}</p>
+                    </div>
+                  </li>
+                ))}
               </ul>
             </div>
-            
-            <div className="bg-brand-gray text-white p-8 rounded-lg">
-              <h3 className="text-xl font-bold mb-4">¿Eres autor o investigador?</h3>
-              <p className="text-gray-400 text-sm mb-6">Conoce cómo auto-archivar tu producción académica y aumentar la visibilidad de tus investigaciones.</p>
-              <Link to="/yo-soy/profesor" className="text-brand-yellow font-bold text-sm hover:underline">Ver servicios para profesores</Link>
+
+            <div className="bg-white border border-brand-border p-6 md:p-8">
+              <h4 className="text-base font-bold text-brand-gray mb-2">¿Buscas un documento específico?</h4>
+              <p className="text-xs text-brand-gray/75 leading-relaxed mb-4">
+                Si necesitas ayuda para localizar una tesis o citar un recurso del repositorio, nuestro equipo te orienta.
+              </p>
+              <Link to="/formacion-y-asesoria" className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-black transition-colors">
+                Solicitar asesoría <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-          </div>
+          </aside>
         </div>
       </section>
     </div>

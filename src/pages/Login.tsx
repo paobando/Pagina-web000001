@@ -40,7 +40,7 @@ export default function Login() {
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div className="space-y-4">
               <div>
-                <label htmlFor="username" className="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">
+                <label htmlFor="username" className="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2">
                   Usuario Institucional
                 </label>
                 <div className="relative group">
@@ -59,7 +59,7 @@ export default function Login() {
               </div>
 
               <div>
-                <label htmlFor="password" className="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">
+                <label htmlFor="password" className="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2">
                   Contraseña
                 </label>
                 <div className="relative group">
@@ -90,9 +90,9 @@ export default function Login() {
               <div className="w-4 h-4 border border-brand-border flex items-center justify-center group-hover:border-brand-blue transition-colors">
                  {/* Checkbox logic would go here */}
               </div>
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Recordarme</span>
+              <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Recordarme</span>
             </label>
-            <Link to="#" className="text-[10px] font-black text-brand-blue uppercase tracking-widest hover:underline">
+            <Link to="#" className="text-xs font-black text-brand-blue uppercase tracking-widest hover:underline">
               ¿Olvidaste tu clave?
             </Link>
           </div>
@@ -100,7 +100,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-brand-gray text-white py-4 text-[10px] font-black uppercase tracking-[0.2em] hover:bg-brand-blue transition-all relative overflow-hidden group border-none"
+            className="w-full bg-brand-gray text-white py-4 text-xs font-black uppercase tracking-[0.2em] hover:bg-brand-blue transition-all relative overflow-hidden group border-none"
           >
             {isLoading ? (
               <span className="flex items-center justify-center gap-2">
@@ -116,14 +116,14 @@ export default function Login() {
 
         {/* Footer/Help Area */}
         <div className="mt-8 flex flex-col md:flex-row items-center justify-between gap-6 px-4">
-           <Link to="/" className="flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-brand-blue transition-colors">
+           <Link to="/" className="flex items-center gap-2 text-xs font-bold text-gray-500 hover:text-brand-blue transition-colors">
               <ArrowLeft className="w-4 h-4" /> Principal
            </Link>
            <div className="flex gap-6">
-              <Link to="/contacto" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-brand-gray">
+              <Link to="/contacto" className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-gray-500 hover:text-brand-gray">
                  <ShieldCheck className="w-4 h-4" /> Privacidad
               </Link>
-              <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-brand-gray">
+              <button className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-gray-500 hover:text-brand-gray">
                  <HelpCircle className="w-4 h-4" /> Ayuda
               </button>
            </div>

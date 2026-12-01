@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { SectionReveal } from '../components/UI';
 import BookSlider from '../components/BookSlider';
 import PisosExplorer from '../components/PisosExplorer';
+import { type Pillar, WEEKDAYS, MONTHS, cap, daysFromNow, openStatus, WEEK_EVENTS, WEEK_COUNT } from '../constants/agenda';
 
 // Identidad "Biblioteca · Territorio de saberes" (trazos extraídos del documento de marca)
 import ilustracionTerritorio from '../assets/territorio/territorio.svg';
@@ -19,7 +20,6 @@ import simboloAire from '../assets/territorio/simbolo-aire.svg';
 /* Regla: máximo 3 ítems por bloque curado para no saturar.           */
 /* ------------------------------------------------------------------ */
 
-type Pillar = 'investigacion' | 'creatividad' | 'cultura';
 
 /** Cada pilar vive en un piso; su color viene del elemento de ese piso. */
 const PILLARS: Record<Pillar, { label: string; bar: string; dot: string; chipDark: string; symbol: string }> = {
@@ -37,56 +37,11 @@ const BORROW_TILES: { label: string; path: string; externalUrl?: string; icon: R
   { label: 'Portátiles', path: '/prestamo-de-recursos-moviles', icon: <Laptop className="w-6 h-6" strokeWidth={1.5} /> },
 ];
 
-// Horario numérico para el estado en vivo del hero (horas de 24 h). 0 = domingo.
-const OPEN_HOURS: Record<number, [number, number] | null> = { 0: null, 1: [7, 21], 2: [7, 21], 3: [7, 21], 4: [7, 21], 5: [7, 21], 6: [8, 17] };
-const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-
-/** "7 a.m.", "9:00 p.m." → hora legible a partir de un número de 24 h. */
-function formatHour(h: number) {
-  const suffix = h < 12 ? 'a.m.' : 'p.m.';
-  const h12 = h % 12 === 0 ? 12 : h % 12;
-  return `${h12}:00 ${suffix}`;
-}
-
-/** Estado de la biblioteca ahora mismo: abierta (y a qué hora cierra) o cuándo vuelve a abrir. */
-function openStatus(now: Date): { open: boolean; text: string } {
-  const today = OPEN_HOURS[now.getDay()];
-  const hour = now.getHours() + now.getMinutes() / 60;
-  if (today && hour >= today[0] && hour < today[1]) return { open: true, text: `Abierto ahora · cierra a las ${formatHour(today[1])}` };
-  if (today && hour < today[0]) return { open: false, text: `Cerrado · abre hoy a las ${formatHour(today[0])}` };
-  for (let i = 1; i <= 7; i++) {
-    const d = (now.getDay() + i) % 7;
-    const h = OPEN_HOURS[d];
-    if (h) return { open: false, text: `Cerrado · abre ${i === 1 ? 'mañana' : `el ${WEEKDAYS[d]}`} a las ${formatHour(h[0])}` };
-  }
-  return { open: false, text: 'Cerrado' };
-}
-
-/** Fecha a `offset` días de hoy; si cae domingo (cerrado) pasa al lunes. */
-function daysFromNow(offset: number) {
-  const d = new Date();
-  d.setDate(d.getDate() + offset);
-  if (offset >= 0 && d.getDay() === 0) d.setDate(d.getDate() + 1);
-  return d;
-}
-
-/* "Esta semana": agenda y tema del mes fusionados. 1 destacado + 2 próximos. */
-/* Fechas relativas a hoy para que el prototipo nunca se vea desactualizado.  */
-/* Ids = los de Agenda.tsx. La cita y el nombre son contenido de ejemplo.     */
-type WeekEvent = { id: number; pillar: Pillar; floor: 1 | 2 | 3; title: string; offset: number; time: string; place: string };
-const WEEK_EVENTS: WeekEvent[] = [
-  { id: 2, pillar: 'cultura', floor: 1, title: 'Club de lectura: Voces latinoamericanas', offset: 2, time: '4:00 p.m.', place: 'Piso 1 · Raíces' },
-  { id: 1, pillar: 'investigacion', floor: 3, title: 'Taller: cita en APA, 7.ª edición', offset: 1, time: '10:00 a.m.', place: 'Piso 3 · Sala Colibrí' },
-  { id: 4, pillar: 'creatividad', floor: 2, title: 'Exposición: Patrimonio del Valle', offset: 4, time: '8:00 a.m.', place: 'Piso 2 · Sala ballena jorobada' },
-];
 const FEATURED_STORY = {
   description: 'Una tarde al mes leemos y conversamos sobre autores de la región. No necesitas haber terminado el libro ni ser parte de Icesi.',
   quote: 'Llegué buscando un libro para una clase y me quedé por las conversaciones del jueves.',
   who: 'Valentina, estudiante de Diseño',
 };
-const WEEK_COUNT = 8;
 
 const NEWS_PILLAR: Record<string, Pillar | undefined> = { Recursos: 'investigacion', Cultura: 'cultura' };
 
@@ -142,7 +97,8 @@ export default function Inicio() {
   ];
 
   const status = openStatus(new Date());
-  const [featured, ...upcoming] = WEEK_EVENTS;
+  const [featured, ...rest] = WEEK_EVENTS;
+  const upcoming = rest.slice(0, 2);
   const featuredDate = daysFromNow(featured.offset);
 
   return (
@@ -367,7 +323,7 @@ export default function Inicio() {
       <SectionReveal className="bg-brand-light py-16 md:py-24 border-y border-brand-border">
         <PisosExplorer
           eyebrow={<Eyebrow>Territorio de saberes</Eyebrow>}
-          thisWeek={Object.fromEntries(WEEK_EVENTS.map((e) => {
+          thisWeek={Object.fromEntries([...WEEK_EVENTS].sort((a, b) => b.offset - a.offset).map((e) => {
             const d = daysFromNow(e.offset);
             return [e.floor, { id: e.id, title: e.title, when: `${cap(WEEKDAYS[d.getDay()])} ${d.getDate()} · ${e.time}` }];
           }))}

@@ -1,6 +1,6 @@
 import { useState, useRef, FormEvent } from 'react';
 import { Calendar, Book, Smartphone, Globe, Music, Info, ArrowRight, CheckCircle, Clock, Users, UserCheck, Laptop, MapPin, Headphones, Monitor, Check, AlertCircle, Plus, Trash2, ShoppingCart, Sparkles, ShieldCheck, Film, Palette, Scissors, Gamepad2, BookOpen, CalendarDays, X, ChevronLeft, ChevronRight, Tag, Heart } from 'lucide-react';
-import { PageHeader, WireframeCard, ServiceSLA } from '../components/UI';
+import { PageHeader, WireframeCard, ServiceSLA, HubHighlights } from '../components/UI';
 import { Link } from 'react-router-dom';
 
 export function ServiciosPrestamos() {
@@ -42,21 +42,17 @@ export function ServiciosPrestamos() {
       path: '/compra-de-material-bibliografico', 
       icon: <ShoppingCart /> 
     },
-    { 
-      title: 'Cultura y creatividad', 
-      description: 'Clubes de lectura, cine foros, exposiciones y talleres para toda la comunidad.', 
-      path: '/cultura-y-creatividad', 
-      icon: <Sparkles /> 
-    },
   ];
 
   return (
     <div>
       <PageHeader 
         title="Servicios" 
-        description="Servicios orientados a resolver tus necesidades de espacios colaborativos, equipos tecnológicos y colecciones bibliográficas."
+        description="Reserva una sala, llévate un portátil o pide un libro a otra biblioteca."
         breadcrumbs={[{ label: 'Servicios' }]}
       />
+
+      <HubHighlights popular={{ title: 'Préstamo de recursos móviles', note: 'Portátiles y audífonos para usar en la biblioteca.', path: '/prestamo-de-recursos-moviles' }} pillar="creatividad" />
       
       <section className="wireframe-section">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -73,7 +69,7 @@ export function ServiciosPrestamos() {
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="flex flex-col md:flex-row items-center gap-12">
             <div className="w-full md:w-1/2">
-              <span className="text-brand-blue font-black text-[10px] uppercase tracking-[0.4em] mb-2 block">Normativa de uso</span>
+              <span className="text-brand-blue font-black text-xs uppercase tracking-[0.4em] mb-2 block">Normativa de uso</span>
               <h2 className="text-3xl font-black text-brand-gray mb-6 tracking-tight">Términos y condiciones de los servicios</h2>
               <p className="text-gray-500 leading-relaxed mb-8">
                 Para acceder a cualquiera de los servicios de la biblioteca es indispensable portar el carné institucional vigente y encontrarse a paz y salvo con devoluciones o multas.
@@ -85,11 +81,11 @@ export function ServiciosPrestamos() {
                 </div>
                 <div className="flex items-start gap-3">
                   <CheckCircle className="text-emerald-600 w-5 h-5 shrink-0 mt-0.5" />
-                  <p className="text-sm text-gray-600 font-medium">Responsabilidad plena sobre la integridad física de computadores, audífonos y libros.</p>
+                  <p className="text-sm text-gray-600 font-medium">Cuida los equipos y libros como si fueran tuyos.</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <CheckCircle className="text-emerald-600 w-5 h-5 shrink-0 mt-0.5" />
-                  <p className="text-sm text-gray-600 font-medium">Cumplimiento estricto de los horarios pactados de devolución y volumen moderado en salas.</p>
+                  <p className="text-sm text-gray-600 font-medium">Devuelve a tiempo y habla bajito en las salas: así todos encontramos lo que necesitamos.</p>
                 </div>
               </div>
             </div>
@@ -173,24 +169,24 @@ export function ReservaSalas() {
               <Users size={140} />
             </div>
             <div className="relative z-10">
-              <span className="bg-brand-yellow text-brand-gray font-black text-[9px] px-2 py-0.5 rounded-sm uppercase tracking-wider">
+              <span className="bg-brand-yellow text-brand-gray font-black text-xs px-2 py-0.5 rounded-sm uppercase tracking-wider">
                 Trabajo colaborativo
               </span>
               <h3 className="text-2xl font-black text-white mt-4 mb-3 tracking-tight">Capacidad: Min. 2 - Max. 10 personas</h3>
-              <p className="text-xs text-gray-400 leading-relaxed mb-6">
+              <p className="text-xs text-gray-500 leading-relaxed mb-6">
                 Espacios diseñados exclusivamente para estudio colaborativo y reuniones académicas de grupo. Para reclamar la llave del espacio en mostrador, se requiere la presencia de los integrantes portando carné vigente.
               </p>
             </div>
             <div className="flex items-center gap-2 border-t border-white/10 pt-4 relative z-10">
               <UserCheck className="w-4 h-4 text-brand-yellow shrink-0" />
-              <span className="text-[10px] uppercase font-black tracking-wider text-brand-yellow">Min. 2 - Max. 10 personas</span>
+              <span className="text-xs uppercase font-black tracking-wider text-brand-yellow">Min. 2 - Max. 10 personas</span>
             </div>
           </div>
 
           {/* Card 3: Step by Step Guide with green numerals and exact step 3 text */}
           <div className="bg-brand-light border border-brand-border p-8 rounded-sm md:row-span-2 flex flex-col justify-between hover:border-brand-blue transition-all duration-300">
             <div>
-              <span className="text-[10px] font-black uppercase text-brand-blue tracking-widest block mb-1">
+              <span className="text-xs font-black uppercase text-brand-blue tracking-widest block mb-1">
                 ¿CÓMO FUNCIONA?
               </span>
               <h3 className="text-xl font-bold text-brand-gray mb-6 tracking-tight">Proceso de Préstamo</h3>
@@ -239,7 +235,7 @@ export function ReservaSalas() {
             </div>
 
             <div className="border-t border-brand-border pt-4 mt-6 bg-white p-3 rounded-md">
-              <span className="block text-[10px] text-gray-400 font-bold uppercase">Consejo de uso</span>
+              <span className="block text-xs text-gray-500 font-bold uppercase">Consejo de uso</span>
               <p className="text-xs text-gray-700 font-semibold mt-1">Mantener un volumen de voz moderado.</p>
             </div>
           </div>
@@ -346,7 +342,7 @@ export function PrestamoRecursosMoviles() {
     <div>
       <PageHeader 
         title="Préstamo de recursos móviles" 
-        description="Equipos tecnológicos de alta calidad disponibles exclusivamente para apoyar tus actividades de estudio e investigación académica dentro de las instalaciones."
+        description="Pide un portátil o audífonos para usar dentro de la biblioteca."
         breadcrumbs={[{ label: 'Servicios', path: '/servicios' }, { label: 'Préstamo de recursos móviles' }]}
       />
       
@@ -371,19 +367,19 @@ export function PrestamoRecursosMoviles() {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                   <div className="border-l-4 border-brand-blue pl-4">
-                    <span className="block text-[10px] uppercase font-bold text-gray-400">Punto Físico</span>
+                    <span className="block text-xs uppercase font-bold text-gray-500">Punto Físico</span>
                     <span className="font-bold text-sm text-brand-gray">Mostrador de Circulación (Piso 1)</span>
-                    <p className="text-xs text-gray-400 mt-1">Ubicado justo al lado del acceso principal.</p>
+                    <p className="text-xs text-gray-500 mt-1">Ubicado justo al lado del acceso principal.</p>
                   </div>
                   <div className="border-l-4 border-brand-blue pl-4">
-                    <span className="block text-[10px] uppercase font-bold text-gray-400">Horario de Entrega</span>
+                    <span className="block text-xs uppercase font-bold text-gray-500">Horario de Entrega</span>
                     <span className="font-bold text-sm text-brand-gray">Lunes a Viernes: 7:00 AM - 9:00 PM</span>
-                    <p className="text-xs text-gray-400 mt-1">Sábados: 8:00 AM - 4:00 PM (Jornada Continua).</p>
+                    <p className="text-xs text-gray-500 mt-1">Sábados: 8:00 AM - 4:00 PM (Jornada Continua).</p>
                   </div>
                   <div className="border-l-4 border-brand-blue pl-4">
-                    <span className="block text-[10px] uppercase font-bold text-gray-400">Devoluciones</span>
+                    <span className="block text-xs uppercase font-bold text-gray-500">Devoluciones</span>
                     <span className="font-bold text-sm text-brand-gray">Mismo mostrador</span>
-                    <p className="text-xs text-gray-400 mt-1">No se permite depositar en buzones ni otros pisos.</p>
+                    <p className="text-xs text-gray-500 mt-1">No se permite depositar en buzones ni otros pisos.</p>
                   </div>
                 </div>
               </div>
@@ -419,7 +415,7 @@ export function PrestamoRecursosMoviles() {
                       
                       {/* Technical specifications bullets */}
                       <div className="border-t border-brand-border pt-4 mb-6">
-                        <span className="block text-[9px] font-bold text-gray-400 uppercase tracking-wider mb-2">Especificaciones y Accesorios</span>
+                        <span className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Especificaciones y Accesorios</span>
                         <ul className="space-y-1.5">
                           {item.specs.map((spec, sidx) => (
                             <li key={sidx} className="text-xs text-gray-500 flex items-center gap-2">
@@ -431,7 +427,7 @@ export function PrestamoRecursosMoviles() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-brand-blue bg-brand-light p-3 rounded-sm justify-center w-full mt-auto">
+                    <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-blue bg-brand-light p-3 rounded-sm justify-center w-full mt-auto">
                       <Clock className="w-3.5 h-3.5" /> Tiempo máximo de préstamo: {item.time}
                     </div>
                   </div>
@@ -472,21 +468,21 @@ export function PrestamoRecursosMoviles() {
                   <span className="text-brand-yellow font-black text-lg">01</span>
                   <div>
                     <span className="block font-bold text-sm text-white">Consulta stock y disponibilidad</span>
-                    <p className="text-xs text-gray-400 mt-1">Dirígete directamente al Mostrador Central de Circulación en el Primer Piso.</p>
+                    <p className="text-xs text-gray-500 mt-1">Dirígete directamente al Mostrador Central de Circulación en el Primer Piso.</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
                   <span className="text-brand-yellow font-black text-lg">02</span>
                   <div>
                     <span className="block font-bold text-sm text-white">Presenta tu identificación</span>
-                    <p className="text-xs text-gray-400 mt-1">Es obligatorio presentar tu carné institucional físico o digital vigente.</p>
+                    <p className="text-xs text-gray-500 mt-1">Es obligatorio presentar tu carné institucional físico o digital vigente.</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
                   <span className="text-brand-yellow font-black text-lg">03</span>
                   <div>
                     <span className="block font-bold text-sm text-white">Firma y validación física</span>
-                    <p className="text-xs text-gray-400 mt-1">Verifica junto con el auxiliar encargado el buen estado del equipo y accesorios antes de retirarte.</p>
+                    <p className="text-xs text-gray-500 mt-1">Verifica junto con el auxiliar encargado el buen estado del equipo y accesorios antes de retirarte.</p>
                   </div>
                 </div>
               </div>
@@ -751,11 +747,11 @@ export function CulturaCreatividad() {
               <div className="flex gap-6 lg:text-right">
                 <div>
                   <span className="block text-3xl font-bold text-brand-yellow leading-none">5</span>
-                  <span className="text-[11px] text-white/60 uppercase tracking-wider">Clubes activos</span>
+                  <span className="text-xs text-white/60 uppercase tracking-wider">Clubes activos</span>
                 </div>
                 <div className="border-l border-white/15 pl-6">
                   <span className="block text-3xl font-bold text-white leading-none">Libre</span>
-                  <span className="text-[11px] text-white/60 uppercase tracking-wider">Acceso abierto</span>
+                  <span className="text-xs text-white/60 uppercase tracking-wider">Acceso abierto</span>
                 </div>
               </div>
               <button
@@ -812,7 +808,7 @@ export function CulturaCreatividad() {
           <div className="mb-16">
             <div className="flex items-center justify-between gap-4 mb-5">
               <p className="text-xs font-bold text-brand-muted">
-                Desliza o usa las flechas para recorrer los {clubs.length} clubes en una sola línea
+                {clubs.length} clubes
               </p>
               <div className="flex items-center gap-2 shrink-0">
                 <button
@@ -949,7 +945,7 @@ export function CulturaCreatividad() {
                   <div className="flex items-start gap-5 flex-1">
                     <div className={`w-20 h-20 shrink-0 flex flex-col items-center justify-center text-center p-2 ${evt.highlight ? 'bg-tierra text-black' : 'bg-brand-gray text-white'}`}>
                       <span className="text-2xl font-bold leading-none tabular-nums">{evt.day}</span>
-                      <span className="text-[11px] font-medium mt-1 leading-tight">{evt.month}</span>
+                      <span className="text-xs font-medium mt-1 leading-tight">{evt.month}</span>
                     </div>
 
                     <div className="space-y-2 min-w-0">
@@ -1033,7 +1029,7 @@ export function CulturaCreatividad() {
             <button
               type="button"
               onClick={() => setRegistrationModal({ ...registrationModal, isOpen: false })}
-              className="absolute top-5 right-5 text-gray-400 hover:text-black transition-colors cursor-pointer"
+              className="absolute top-5 right-5 text-gray-500 hover:text-black transition-colors cursor-pointer"
               aria-label="Cerrar"
             >
               <X className="w-5 h-5" />
@@ -1042,7 +1038,7 @@ export function CulturaCreatividad() {
             {!isSubmitted ? (
               <form onSubmit={handleRegisterSubmit} className="space-y-4">
                 <div className="pr-6">
-                  <span className="text-[10px] font-bold text-brand-blue uppercase tracking-wider block mb-1">
+                  <span className="text-xs font-bold text-brand-blue uppercase tracking-wider block mb-1">
                     {registrationModal.itemType === 'club' ? 'Inscripción a Club' : 'Reserva de Cupo'}
                   </span>
                   <h3 className="text-xl font-bold text-brand-gray">
@@ -1173,7 +1169,7 @@ export function CulturaCreatividad() {
                 setProposalModal(false);
                 setProposalSubmitted(false);
               }}
-              className="absolute top-5 right-5 text-gray-400 hover:text-black transition-colors cursor-pointer"
+              className="absolute top-5 right-5 text-gray-500 hover:text-black transition-colors cursor-pointer"
               aria-label="Cerrar"
             >
               <X className="w-5 h-5" />
@@ -1182,7 +1178,7 @@ export function CulturaCreatividad() {
             {!proposalSubmitted ? (
               <form onSubmit={handleProposalSubmit} className="space-y-4">
                 <div>
-                  <span className="text-[10px] font-bold text-brand-blue uppercase tracking-wider block mb-1">
+                  <span className="text-xs font-bold text-brand-blue uppercase tracking-wider block mb-1">
                     Convocatoria Cultural
                   </span>
                   <h3 className="text-xl font-bold text-brand-gray">
@@ -1323,7 +1319,7 @@ export function Tocadiscos() {
       <section className="wireframe-section">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-16">
           <div className="space-y-8">
-            <div className="inline-block bg-brand-yellow text-brand-gray px-4 py-1 text-[10px] font-black uppercase tracking-widest">Experiencia Audiófila</div>
+            <div className="inline-block bg-brand-yellow text-brand-gray px-4 py-1 text-xs font-black uppercase tracking-widest">Experiencia Audiófila</div>
             <h2 className="text-4xl font-black text-brand-gray tracking-tighter leading-tight">Un refugio musical en el campus.</h2>
             <p className="text-gray-500 text-lg leading-relaxed">
               Contamos con dos estaciones de escucha equipadas con tocadiscos Audio-Technica y audífonos profesionales para que disfrutes de nuestra colección de más de 500 vinilos de jazz, salsa, rock y música clásica.
@@ -1333,12 +1329,12 @@ export function Tocadiscos() {
               <div className="p-6 bg-brand-light border border-brand-border">
                 <Music className="text-brand-blue mb-4" />
                 <h4 className="font-bold mb-2">Colección Curada</h4>
-                <p className="text-xs text-gray-400">Desde clásicos inmortales hasta joyas ocultas del folclor.</p>
+                <p className="text-xs text-gray-500">Desde clásicos inmortales hasta joyas ocultas del folclor.</p>
               </div>
               <div className="p-6 bg-brand-light border border-brand-border">
                 <Clock className="text-brand-blue mb-4" />
                 <h4 className="font-bold mb-2">Sesiones de 1 Hora</h4>
-                <p className="text-xs text-gray-400">Tiempo suficiente para disfrutar de un álbum completo.</p>
+                <p className="text-xs text-gray-500">Tiempo suficiente para disfrutar de un álbum completo.</p>
               </div>
             </div>
           </div>
@@ -1411,7 +1407,7 @@ export function PrestamoMaterial() {
              <div key={i} className="p-8 border border-brand-border text-center">
                <h4 className="font-bold text-sm mb-4 uppercase tracking-widest text-brand-blue">{c.cat}</h4>
                <p className="text-3xl font-black text-brand-gray mb-1">{c.days}</p>
-               <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">{c.qty} ejemplares</p>
+               <p className="text-xs text-gray-500 font-bold uppercase tracking-widest">{c.qty} ejemplares</p>
              </div>
           ))}
         </div>

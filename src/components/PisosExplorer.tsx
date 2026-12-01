@@ -125,7 +125,7 @@ export default function PisosExplorer({ today, eyebrow, thisWeek = {} }: { today
                   <span className={`absolute left-0 inset-y-0 w-1 ${f.edge}`} aria-hidden="true" />
                   <span className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-none tabular-nums">{f.n}</span>
                   <span className="flex flex-col min-w-0">
-                    <span className={`text-[11px] lg:text-xs ${on ? 'text-white/60' : 'text-brand-muted'}`}>{f.element}</span>
+                    <span className={`text-xs lg:text-xs ${on ? 'text-white/60' : 'text-brand-muted'}`}>{f.element}</span>
                     <span className="block text-base sm:text-sm lg:text-lg font-bold leading-tight truncate">{f.pillar}</span>
                   </span>
                   <img src={f.symbol} alt="" className={`hidden lg:block ml-auto w-7 h-7 ${on ? 'brightness-[1.6]' : ''}`} />

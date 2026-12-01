@@ -1,6 +1,6 @@
 import { useState, useMemo, FormEvent, useEffect } from 'react';
 import { Search, Database, Book, FileText, Globe, HelpCircle, ArrowRight, Filter, ChevronDown, Info, ExternalLink, Video } from 'lucide-react';
-import { PageHeader, WireframeCard } from '../components/UI';
+import { PageHeader, WireframeCard, HubHighlights } from '../components/UI';
 import { Link, useSearchParams } from 'react-router-dom';
 
 export function RecursosInformacion() {
@@ -19,6 +19,8 @@ export function RecursosInformacion() {
         description="Accede a nuestra amplia colección de recursos físicos y digitales diseñados para apoyar tu aprendizaje e investigación."
         breadcrumbs={[{ label: 'Recursos de información' }]}
       />
+
+      <HubHighlights popular={{ title: 'Bases de datos', note: 'Scopus, JSTOR y más de 100 plataformas, también desde casa.', path: '/bases-de-datos' }} pillar="investigacion" />
       
       <section className="wireframe-section">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -46,19 +48,19 @@ export function RecursosInformacion() {
             <div className="w-full md:w-1/2 grid grid-cols-2 gap-4">
               <div className="bg-white p-6 border border-brand-border text-center">
                 <span className="text-3xl font-black text-brand-blue block mb-2">100+</span>
-                <span className="text-xs text-gray-400 font-bold uppercase tracking-widest">Bases de datos</span>
+                <span className="text-xs text-gray-500 font-bold uppercase tracking-widest">Bases de datos</span>
               </div>
               <div className="bg-white p-6 border border-brand-border text-center">
                 <span className="text-3xl font-black text-brand-blue block mb-2">50k+</span>
-                <span className="text-xs text-gray-400 font-bold uppercase tracking-widest">E-books</span>
+                <span className="text-xs text-gray-500 font-bold uppercase tracking-widest">E-books</span>
               </div>
               <div className="bg-white p-6 border border-brand-border text-center">
                 <span className="text-3xl font-black text-brand-blue block mb-2">12k+</span>
-                <span className="text-xs text-gray-400 font-bold uppercase tracking-widest">Revistas</span>
+                <span className="text-xs text-gray-500 font-bold uppercase tracking-widest">Revistas</span>
               </div>
               <div className="bg-white p-6 border border-brand-border text-center">
                 <span className="text-3xl font-black text-brand-blue block mb-2">24/7</span>
-                <span className="text-xs text-gray-400 font-bold uppercase tracking-widest">Acceso remoto</span>
+                <span className="text-xs text-gray-500 font-bold uppercase tracking-widest">Acceso remoto</span>
               </div>
             </div>
           </div>
@@ -129,7 +131,7 @@ export function BuscarTodo() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
               <div className="md:col-span-1 space-y-8">
                 <div>
-                  <h4 className="font-bold text-sm uppercase tracking-widest text-gray-400 mb-6 flex items-center gap-2">
+                  <h4 className="font-bold text-sm uppercase tracking-widest text-gray-500 mb-6 flex items-center gap-2">
                     <Filter className="w-4 h-4" /> Filtros por tipo
                   </h4>
                   <div className="space-y-4">
@@ -147,19 +149,19 @@ export function BuscarTodo() {
                 <div className="bg-brand-light p-16 text-center border border-dashed border-brand-border rounded-sm">
                   <Globe className="w-16 h-16 text-gray-200 mx-auto mb-6" />
                   <h3 className="text-xl font-black text-brand-gray mb-3 tracking-tight">Encuentra información en todo el sitio</h3>
-                  <p className="text-sm text-gray-400 max-w-sm mx-auto leading-relaxed">
+                  <p className="text-sm text-gray-500 max-w-sm mx-auto leading-relaxed">
                     Usa este buscador para localizar rápidamente cualquier página, sección o servicio que necesites de la biblioteca.
                   </p>
                 </div>
                 
                 <div className="mt-16">
-                  <h4 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-8 border-b border-brand-border pb-4">Secciones populares</h4>
+                  <h4 className="text-xs font-black text-gray-500 uppercase tracking-widest mb-8 border-b border-brand-border pb-4">Secciones populares</h4>
                   <div className="flex flex-wrap gap-3">
                     {['Bases de datos', 'Salas de estudio', 'Normas APA', 'Horarios', 'Agenda'].map(tag => (
                       <button 
                         key={tag} 
                         onClick={() => { setQuery(tag); setSearchParams({ q: tag }); setHasSearched(true); }}
-                        className="px-6 py-3 bg-white border border-brand-border text-brand-blue text-[10px] font-black uppercase tracking-widest hover:bg-brand-blue hover:text-white transition-all shadow-sm"
+                        className="px-6 py-3 bg-white border border-brand-border text-brand-blue text-xs font-black uppercase tracking-widest hover:bg-brand-blue hover:text-white transition-all shadow-sm"
                       >
                         {tag}
                       </button>
@@ -172,30 +174,30 @@ export function BuscarTodo() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
                <div className="md:col-span-1 border-r border-brand-border pr-8 space-y-10">
                   <div>
-                    <h4 className="text-[10px] font-black uppercase tracking-widest text-brand-gray mb-6">Categorías encontradas</h4>
+                    <h4 className="text-xs font-black uppercase tracking-widest text-brand-gray mb-6">Categorías encontradas</h4>
                     <div className="space-y-3">
                       {Array.from(new Set(searchResults.map(r => r.type))).map(type => (
                         <label key={type} className="flex items-center gap-3 cursor-pointer group">
                            <div className="w-4 h-4 border border-brand-border group-hover:border-brand-blue transition-colors"></div>
-                           <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">{type} ({searchResults.filter(r => r.type === type).length})</span>
+                           <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">{type} ({searchResults.filter(r => r.type === type).length})</span>
                         </label>
                       ))}
                     </div>
                   </div>
-                  <button onClick={() => { setHasSearched(false); setSearchParams({}); setQuery(''); }} className="text-[10px] font-black text-brand-blue uppercase tracking-widest border-b border-brand-blue pb-1">Nueva búsqueda</button>
+                  <button onClick={() => { setHasSearched(false); setSearchParams({}); setQuery(''); }} className="text-xs font-black text-brand-blue uppercase tracking-widest border-b border-brand-blue pb-1">Nueva búsqueda</button>
                </div>
 
                <div className="md:col-span-3">
                   <div className="flex justify-between items-center mb-8 pb-4 border-b border-brand-border">
-                     <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">Encontramos {searchResults.length} resultados para "{query}"</span>
+                     <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Encontramos {searchResults.length} resultados para "{query}"</span>
                   </div>
 
                   <div className="space-y-8">
                      {searchResults.length > 0 ? searchResults.map((result) => (
                        <Link to={result.path} key={result.id} className="p-8 border border-brand-border hover:border-brand-blue hover:shadow-lg transition-all group block bg-white">
                          <div className="flex items-center gap-4 mb-4">
-                           <span className="text-[10px] font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10">{result.type}</span>
-                           <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2"><Globe className="w-3 h-3" /> {result.source}</span>
+                           <span className="text-xs font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10">{result.type}</span>
+                           <span className="text-xs font-bold text-gray-500 uppercase tracking-widest flex items-center gap-2"><Globe className="w-3 h-3" /> {result.source}</span>
                          </div>
                          <h4 className="text-xl font-black text-brand-gray mb-3 group-hover:text-brand-blue transition-colors">{result.title}</h4>
                          <p className="text-xs text-gray-500 mb-6 font-medium leading-relaxed">{result.description}</p>
@@ -206,7 +208,7 @@ export function BuscarTodo() {
                      )) : (
                        <div className="p-12 bg-brand-light border border-dashed border-brand-border text-center">
                          <Info className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                         <p className="text-gray-500 uppercase text-[10px] font-black tracking-widest">No se encontraron secciones para "{query}"</p>
+                         <p className="text-gray-500 uppercase text-xs font-black tracking-widest">No se encontraron secciones para "{query}"</p>
                        </div>
                      )}
                   </div>
@@ -217,6 +219,12 @@ export function BuscarTodo() {
       </section>
     </div>
   );
+}
+
+/** Iniciales para el monograma de un recurso ("Altmetric Explorer" → "AE"). */
+function monogram(title: string) {
+  const words = title.replace(/[–-].*$/, '').split(/\s+/).filter((w) => /^[A-ZÁÉÍÓÚ]/.test(w));
+  return (words.slice(0, 2).map((w) => w[0]).join('') || title.slice(0, 2)).toUpperCase();
 }
 
 export function BasesDeDatos() {
@@ -373,6 +381,8 @@ export function BasesDeDatos() {
 
   // Accordion state
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
+  // En móvil los filtros viven detrás de un botón "Filtrar" para no ocupar dos pantallas.
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   return (
     <div>
@@ -385,13 +395,22 @@ export function BasesDeDatos() {
       <section className="wireframe-section">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
           {/* Sidebar Filters */}
-          <aside className="lg:col-span-1 space-y-8">
-            <div className="bg-white border border-brand-border p-6 sticky top-24">
+          <aside className="lg:col-span-1 space-y-4">
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((v) => !v)}
+              aria-expanded={filtersOpen}
+              className="lg:hidden w-full h-12 flex items-center justify-between px-4 border border-brand-border bg-white text-sm font-bold text-brand-gray"
+            >
+              <span className="inline-flex items-center gap-2"><Filter className="w-4 h-4" /> Buscar y filtrar</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${filtersOpen ? 'rotate-180' : ''}`} />
+            </button>
+            <div className={`${filtersOpen ? 'block' : 'hidden'} lg:block bg-white border border-brand-border p-6 lg:sticky lg:top-24`}>
               <div className="flex justify-between items-center mb-6">
                 <h3 className="font-black text-brand-gray text-sm uppercase tracking-tighter">Búsqueda de recursos</h3>
                 <button 
                   onClick={clearFilters}
-                  className="text-[10px] font-bold text-brand-blue hover:underline uppercase tracking-widest"
+                  className="text-xs font-bold text-brand-blue hover:underline uppercase tracking-widest"
                 >
                   Limpiar
                 </button>
@@ -400,7 +419,7 @@ export function BasesDeDatos() {
               <div className="space-y-6">
                 {/* Search */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Buscador</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Buscador</label>
                   <div className="relative">
                     <input 
                       type="text" 
@@ -409,26 +428,26 @@ export function BasesDeDatos() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                     />
-                    <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                   </div>
                 </div>
 
                 {/* Alphabetical */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Por orden alfabético</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Por orden alfabético</label>
                   <div className="grid grid-cols-6 gap-1">
                     {alphabet.map(letter => (
                       <button 
                         key={letter} 
                         onClick={() => setSelectedLetter(letter)}
-                        className={`aspect-square flex items-center justify-center text-[10px] font-bold border transition-colors ${selectedLetter === letter ? 'bg-brand-blue text-white border-brand-blue' : 'border-brand-border hover:bg-brand-blue/10 hover:border-brand-blue'}`}
+                        className={`aspect-square flex items-center justify-center text-xs font-bold border transition-colors ${selectedLetter === letter ? 'bg-brand-blue text-white border-brand-blue' : 'border-brand-border hover:bg-brand-blue/10 hover:border-brand-blue'}`}
                       >
                         {letter}
                       </button>
                     ))}
                     <button 
                       onClick={() => setSelectedLetter('TODAS')}
-                      className={`col-span-2 text-[8px] font-bold border transition-colors ${selectedLetter === 'TODAS' ? 'bg-brand-blue text-white border-brand-blue' : 'border-brand-border hover:bg-brand-blue/10 hover:border-brand-blue'}`}
+                      className={`col-span-2 text-xs font-bold border transition-colors ${selectedLetter === 'TODAS' ? 'bg-brand-blue text-white border-brand-blue' : 'border-brand-border hover:bg-brand-blue/10 hover:border-brand-blue'}`}
                     >
                       TODAS
                     </button>
@@ -443,10 +462,10 @@ export function BasesDeDatos() {
                         onClick={() => setOpenAccordion(openAccordion === cat.title ? null : cat.title)}
                         className="w-full flex justify-between items-center group"
                       >
-                        <span className={`text-[10px] font-bold uppercase tracking-widest transition-colors ${activeFilters[cat.title].length > 0 ? 'text-brand-blue' : 'text-brand-gray group-hover:text-brand-blue'}`}>
+                        <span className={`text-xs font-bold uppercase tracking-widest transition-colors ${activeFilters[cat.title].length > 0 ? 'text-brand-blue' : 'text-brand-gray group-hover:text-brand-blue'}`}>
                           Por {cat.title} {activeFilters[cat.title].length > 0 && `(${activeFilters[cat.title].length})`}
                         </span>
-                        <ChevronDown className={`w-3 h-3 text-gray-400 transition-transform ${openAccordion === cat.title ? 'rotate-180' : ''}`} />
+                        <ChevronDown className={`w-3 h-3 text-gray-500 transition-transform ${openAccordion === cat.title ? 'rotate-180' : ''}`} />
                       </button>
                       
                       {openAccordion === cat.title && (
@@ -462,7 +481,7 @@ export function BasesDeDatos() {
                               <div className={`w-4 h-4 border-2 transition-colors flex items-center justify-center ${activeFilters[cat.title].includes(item) ? 'bg-brand-blue border-brand-blue' : 'border-brand-border group-hover:border-brand-blue'}`}>
                                 {activeFilters[cat.title].includes(item) && <div className="w-2 h-0.5 bg-white"></div>}
                               </div>
-                              <span className={`text-[10px] leading-tight ${activeFilters[cat.title].includes(item) ? 'text-brand-blue font-bold' : 'text-gray-500'}`}>
+                              <span className={`text-xs leading-tight ${activeFilters[cat.title].includes(item) ? 'text-brand-blue font-bold' : 'text-gray-500'}`}>
                                 {item}
                               </span>
                             </label>
@@ -476,8 +495,8 @@ export function BasesDeDatos() {
                 <div className="pt-6 border-t border-brand-border">
                   <div className="bg-brand-light p-4 rounded-sm flex items-start gap-3">
                     <Info className="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
-                    <p className="text-[10px] text-gray-500 leading-relaxed">
-                      Si tienes problemas para acceder a un recurso, recuerda que debes estar autenticado con tu usuario institucional.
+                    <p className="text-xs text-gray-500 leading-relaxed">
+                      ¿No abre? Inicia sesión con tu usuario Icesi.
                     </p>
                   </div>
                 </div>
@@ -488,12 +507,12 @@ export function BasesDeDatos() {
           {/* Main Content */}
           <div className="lg:col-span-3 space-y-8">
             <div className="flex justify-between items-center border-b border-brand-border pb-4">
-              <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">
+              <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">
                 Mostrando {filteredDatabases.length} recursos digitales
               </span>
               <div className="flex items-center gap-4">
-                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Ordenar por:</span>
-                <select className="text-[10px] font-bold text-brand-gray bg-transparent border-none focus:ring-0 cursor-pointer">
+                <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Ordenar por:</span>
+                <select className="text-xs font-bold text-brand-gray bg-transparent border-none focus:ring-0 cursor-pointer">
                   <option>Relevancia</option>
                   <option>Nombre A-Z</option>
                   <option>Más recientes</option>
@@ -501,84 +520,44 @@ export function BasesDeDatos() {
               </div>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-3">
               {filteredDatabases.length > 0 ? (
                 filteredDatabases.map((db, i) => (
-                  <div key={i} className="wireframe-card group hover:border-brand-blue transition-all">
-                    <div className="flex flex-col md:flex-row gap-8">
-                      <div className="w-full md:w-48 aspect-square bg-brand-light shrink-0 flex items-center justify-center text-gray-300 font-bold border border-brand-border">
-                        LOGO DB
-                      </div>
-                      <div className="flex-grow">
-                        <h3 className="text-2xl font-black text-brand-gray mb-4 group-hover:text-brand-blue transition-colors leading-tight">
-                          {db.title}
-                        </h3>
-                        <p className="text-sm text-gray-500 mb-6 leading-relaxed">
-                          {db.description}
-                        </p>
-                        
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pt-6 border-t border-brand-border">
-                          <div className="flex items-center gap-2">
-                            {db.isOpen ? (
-                              <Globe className="w-4 h-4 text-green-600" />
-                            ) : (
-                              <Database className="w-4 h-4 text-brand-blue" />
-                            )}
-                            <span className={`text-[10px] font-bold uppercase tracking-widest ${db.isOpen ? 'text-green-600' : 'text-brand-blue'}`}>
-                              Recurso digital de {db.access.toLowerCase()}
-                            </span>
-                          </div>
-                          <Link to="/login" className="wireframe-button-primary py-2 px-8 text-xs">
-                            Consultar recurso
+                  <article key={i} className="group bg-white border border-brand-border hover:border-brand-gray transition-colors p-5 md:p-6">
+                    <div className="flex gap-4 md:gap-5">
+                      {/* Monograma en lugar del recuadro "LOGO DB" */}
+                      <span aria-hidden="true" className={`w-12 h-12 md:w-14 md:h-14 shrink-0 flex items-center justify-center text-base md:text-lg font-bold ${db.isOpen ? 'bg-tierra/15 text-tierra-ink' : 'bg-brand-blue/10 text-brand-blue'}`}>
+                        {monogram(db.title)}
+                      </span>
+                      <div className="flex-grow min-w-0">
+                        <h3 className="text-lg md:text-xl font-bold text-brand-gray leading-tight mb-1">{db.title}</h3>
+                        <p className="text-sm text-brand-gray/80 leading-relaxed line-clamp-2 mb-3">{db.description}</p>
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <span className={`inline-flex items-center gap-1.5 text-sm font-bold ${db.isOpen ? 'text-tierra-ink' : 'text-brand-blue'}`}>
+                            {db.isOpen ? <Globe className="w-4 h-4" /> : <Database className="w-4 h-4" />}
+                            {db.isOpen ? 'Acceso abierto' : 'Suscrito por la biblioteca'}
+                          </span>
+                          <Link to="/login" className="inline-flex items-center gap-1 h-10 px-4 bg-brand-blue hover:bg-brand-blue/90 text-white text-sm font-bold transition-colors">
+                            Consultar <ExternalLink className="w-4 h-4" />
                           </Link>
                         </div>
+                        <details className="mt-3 text-sm">
+                          <summary className="cursor-pointer text-brand-muted hover:text-brand-gray w-fit">Para quién es</summary>
+                          <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+                            <div><dt className="inline text-brand-muted">Facultad: </dt><dd className="inline text-brand-gray">{db.tags.facultad.join(', ')}</dd></div>
+                            <div><dt className="inline text-brand-muted">Área: </dt><dd className="inline text-brand-gray">{db.tags.area.join(', ')}</dd></div>
+                            <div><dt className="inline text-brand-muted">Perfil: </dt><dd className="inline text-brand-gray">{db.tags.perfil.join(', ')}</dd></div>
+                            <div><dt className="inline text-brand-muted">Tipo: </dt><dd className="inline text-brand-gray">{db.tags.recurso.join(', ')}</dd></div>
+                          </dl>
+                        </details>
                       </div>
                     </div>
-
-                    {/* Conventions / Tags Section */}
-                    <div className="mt-8 pt-6 border-t border-brand-border bg-brand-light/30 -mx-6 -mb-6 p-6">
-                      <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-4">Convenciones</h4>
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        <div>
-                          <span className="block text-[9px] text-gray-400 uppercase mb-2">Facultad</span>
-                          <div className="flex flex-wrap gap-1">
-                            {db.tags.facultad.map(t => (
-                              <span key={t} className="px-2 py-0.5 bg-brand-blue/10 text-brand-blue text-[9px] font-bold rounded-full">{t}</span>
-                            ))}
-                          </div>
-                        </div>
-                        <div>
-                          <span className="block text-[9px] text-gray-400 uppercase mb-2">Área del conocimiento</span>
-                          <div className="flex flex-wrap gap-1">
-                            {db.tags.area.map(t => (
-                              <span key={t} className="px-2 py-0.5 bg-brand-yellow/20 text-brand-gray text-[9px] font-bold rounded-full">{t}</span>
-                            ))}
-                          </div>
-                        </div>
-                        <div>
-                          <span className="block text-[9px] text-gray-400 uppercase mb-2">Tipo de perfil</span>
-                          <div className="flex flex-wrap gap-1">
-                            {db.tags.perfil.map(t => (
-                              <span key={t} className="px-2 py-0.5 bg-green-100 text-green-700 text-[9px] font-bold rounded-full">{t}</span>
-                            ))}
-                          </div>
-                        </div>
-                        <div>
-                          <span className="block text-[9px] text-gray-400 uppercase mb-2">Tipo de recurso</span>
-                          <div className="flex flex-wrap gap-1">
-                            {db.tags.recurso.map(t => (
-                              <span key={t} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-[9px] font-bold rounded-full">{t}</span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  </article>
                 ))
               ) : (
                 <div className="bg-brand-light p-20 text-center border border-dashed border-brand-border">
                   <div className="w-16 h-16 bg-gray-100 flex items-center justify-center rounded-full mx-auto mb-6">
-                    <Search className="text-gray-400" />
+                    <Search className="text-gray-500" />
                   </div>
                   <h3 className="text-xl font-bold mb-2">No se encontraron resultados</h3>
                   <p className="text-gray-500 mb-8">Prueba ajustando los filtros o realizando una búsqueda diferente.</p>

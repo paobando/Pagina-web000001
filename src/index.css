@@ -91,6 +91,6 @@
   }
   /* Chip: color al 10% de fondo, texto 11px */
   .chip {
-    @apply inline-flex items-center px-2 py-1 text-[11px] leading-[1.3];
+    @apply inline-flex items-center px-2 py-1 text-xs leading-[1.3];
   }
 }

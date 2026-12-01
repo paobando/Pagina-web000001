@@ -218,7 +218,7 @@ type BookSliderProps = {
 };
 
 /** Portada real (Open Library); mientras carga o si falla, la tipográfica con el color del libro. */
-function BookCover({ book }: { book: Book }) {
+export function BookCover({ book }: { book: Book }) {
   const [failed, setFailed] = useState(false);
   const ink = WHITE_INK.has(book.accentColor) ? '#fff' : '#000';
   return (
@@ -245,6 +245,12 @@ function BookCover({ book }: { book: Book }) {
       )}
     </div>
   );
+}
+
+/** Un libro real por pilar, para "También te puede interesar". */
+export function bookForPillar(p: 'investigacion' | 'creatividad' | 'cultura') {
+  const title = { investigacion: 'De animales a dioses', creatividad: 'Roba como un artista', cultura: 'Cien años de soledad' }[p];
+  return BOOKS_DATA.find((b) => b.title === title)!;
 }
 
 export default function BookSlider({ eyebrow, title, description, className, compact = false, moods = false }: BookSliderProps = {}) {
@@ -421,7 +427,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
 
                       {/* Top Row: Year and Star */}
                       <div className="flex justify-between items-center relative z-10">
-                        <span className="text-[9px] font-black uppercase tracking-[0.2em] opacity-40">
+                        <span className="text-xs font-black uppercase tracking-[0.2em] opacity-40">
                           {book.categoryLabel}
                         </span>
 
@@ -429,23 +435,23 @@ export default function BookSlider({ eyebrow, title, description, className, com
 
                       {/* Cover Core Content */}
                       <div className="my-auto relative z-10 pt-4">
-                        <span className="text-[9px] font-black uppercase text-brand-blue tracking-widest mb-1.5 block">
+                        <span className="text-xs font-black uppercase text-brand-blue tracking-widest mb-1.5 block">
                           EDICIÓN {book.year}
                         </span>
                         <h4 className={`${compact ? 'text-sm' : 'text-xl md:text-2xl'} font-black text-brand-gray leading-tight tracking-tight line-clamp-3 group-hover/book:text-brand-blue transition-colors`}>
                           {book.title}
                         </h4>
-                        <p className="text-gray-400 text-xs font-semibold uppercase tracking-widest mt-3 whitespace-nowrap overflow-hidden text-ellipsis">
+                        <p className="text-gray-500 text-xs font-semibold uppercase tracking-widest mt-3 whitespace-nowrap overflow-hidden text-ellipsis">
                           {book.author}
                         </p>
                       </div>
 
                       {/* Bottom Details panel */}
                       <div className={`${compact ? 'hidden' : 'flex'} items-center justify-between border-t border-brand-border/50 pt-4 mt-2 relative z-10`}>
-                        <span className="text-[9px] font-bold text-gray-400">
+                        <span className="text-xs font-bold text-gray-500">
                           {book.pages} Páginas
                         </span>
-                        <span className={`text-[8px] font-black uppercase tracking-wider px-2 py-1 rounded-xs border ${
+                        <span className={`text-xs font-black uppercase tracking-wider px-2 py-1 rounded-xs border ${
                           book.available 
                             ? 'bg-green-50 border-green-200 text-green-700' 
                             : 'bg-amber-50 border-amber-200 text-amber-700'
@@ -460,14 +466,14 @@ export default function BookSlider({ eyebrow, title, description, className, com
                       <h5 className={`${compact ? 'text-sm' : 'text-base'} font-bold text-brand-gray mb-1.5 line-clamp-1 group-hover/book:text-brand-blue transition-colors`}>
                         {book.title}
                       </h5>
-                      <div className={`${compact ? 'hidden' : 'flex'} items-center gap-1.5 text-[11px] font-semibold text-gray-700 bg-slate-50 border border-slate-200 px-2 py-1 rounded-md mb-2`}>
+                      <div className={`${compact ? 'hidden' : 'flex'} items-center gap-1.5 text-xs font-semibold text-gray-700 bg-slate-50 border border-slate-200 px-2 py-1 rounded-md mb-2`}>
                         <MapPin className="w-3.5 h-3.5 text-brand-blue shrink-0" />
                         <span className="font-bold text-gray-900">{book.location.split(' - ')[0]}</span>
                         <span className="text-gray-300">·</span>
-                        <span className="font-mono text-[10px] text-gray-600 font-bold tracking-tight">{book.callNumber}</span>
+                        <span className="font-mono text-xs text-gray-600 font-bold tracking-tight">{book.callNumber}</span>
                       </div>
-                      <div className="flex items-center justify-between text-[10px]">
-                        <span className={`text-gray-400 font-medium truncate ${compact ? 'max-w-[90px]' : 'max-w-[170px]'}`}>{book.author}</span>
+                      <div className="flex items-center justify-between text-xs">
+                        <span className={`text-gray-500 font-medium truncate ${compact ? 'max-w-[90px]' : 'max-w-[170px]'}`}>{book.author}</span>
                         <span className={`font-black uppercase tracking-wider flex items-center gap-1 ${book.available ? 'text-green-600' : 'text-amber-600'}`}>
                           <span className={`w-1.5 h-1.5 rounded-full ${book.available ? 'bg-green-500' : 'bg-amber-500'}`} />
                           {book.available ? 'Disponible' : 'Prestado'}
@@ -524,7 +530,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
                 <div className="flex justify-between items-center mb-10">
                   <div className="flex items-center gap-2 bg-brand-light/70 px-4 py-1.5 border border-brand-border rounded-full">
                     <BookOpen className="w-3.5 h-3.5 text-brand-blue" />
-                    <span className="text-[10px] font-black uppercase tracking-widest text-[#333]">Consulta Biblioteca</span>
+                    <span className="text-xs font-black uppercase tracking-widest text-[#333]">Consulta Biblioteca</span>
                   </div>
                   <button
                     onClick={() => setSelectedBook(null)}
@@ -538,14 +544,14 @@ export default function BookSlider({ eyebrow, title, description, className, com
                   {/* Book structural blueprint cover (mini) */}
                   <div className="w-28 md:w-32 aspect-[3/4] bg-brand-light border border-brand-border shadow-md rounded-lg p-4 shrink-0 relative flex flex-col justify-between overflow-hidden">
                     <div className="absolute left-0 top-0 w-[4px] h-full" style={{ backgroundColor: selectedBook.accentColor }} />
-                    <span className="text-[8px] font-black uppercase text-gray-400">{selectedBook.year}</span>
+                    <span className="text-xs font-black uppercase text-gray-500">{selectedBook.year}</span>
                     <h5 className="text-xs font-black text-brand-gray leading-tight line-clamp-3">{selectedBook.title}</h5>
-                    <span className="text-[8px] font-bold text-brand-blue uppercase overflow-hidden text-ellipsis whitespace-nowrap">{selectedBook.author.split(',')[0]}</span>
+                    <span className="text-xs font-bold text-brand-blue uppercase overflow-hidden text-ellipsis whitespace-nowrap">{selectedBook.author.split(',')[0]}</span>
                   </div>
 
                    {/* Core detail summary */}
                   <div className="flex-grow">
-                    <span className="text-[10px] font-black uppercase text-brand-blue tracking-[0.22em] mb-1.5 block">
+                    <span className="text-xs font-black uppercase text-brand-blue tracking-[0.22em] mb-1.5 block">
                       {selectedBook.categoryLabel}
                     </span>
                     <h3 className="text-2xl md:text-3xl font-black text-brand-gray leading-tight tracking-tight mb-2">
@@ -560,7 +566,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
 
                     {/* Integrated Quick Badges: Availability Status and Physical Location */}
                     <div className="flex flex-wrap gap-1.5 mt-1">
-                      <span className={`inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-sm border ${
+                      <span className={`inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-sm border ${
                         selectedBook.available 
                           ? 'bg-green-50 border-green-200 text-green-700' 
                           : 'bg-amber-50 border-amber-200 text-amber-700'
@@ -568,7 +574,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
                         <span className={`w-1.5 h-1.5 rounded-full ${selectedBook.available ? 'bg-green-500' : 'bg-amber-500'}`} />
                         {selectedBook.available ? 'Disponible' : 'En Préstamo'}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-sm border bg-slate-50 border-slate-200 text-slate-600">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-sm border bg-slate-50 border-slate-200 text-slate-600">
                         <MapPin className="w-3.5 h-3.5 text-brand-blue shrink-0" />
                         {selectedBook.location.split(' - ')[0]}
                       </span>
@@ -581,7 +587,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
               <div className="p-8 md:p-10 flex-grow space-y-8">
                 {/* Synopsis box */}
                 <div>
-                  <h4 className="text-xs font-black uppercase text-gray-400 tracking-widest mb-3">Sinopsis del Libro</h4>
+                  <h4 className="text-xs font-black uppercase text-gray-500 tracking-widest mb-3">Sinopsis del Libro</h4>
                   <p className="text-gray-500 text-sm leading-relaxed p-5 bg-brand-light border border-brand-border rounded-xl">
                     {selectedBook.synopsis}
                   </p>
@@ -594,14 +600,14 @@ export default function BookSlider({ eyebrow, title, description, className, com
                       <MapPin className="w-4 h-4 text-brand-blue" />
                       <span className="text-xs font-black text-brand-gray uppercase tracking-wider">Localización en Biblioteca</span>
                     </div>
-                    <span className="text-[10px] font-mono font-bold bg-white border border-brand-border px-2.5 py-1 text-brand-gray rounded-sm shadow-2xs">
+                    <span className="text-xs font-mono font-bold bg-white border border-brand-border px-2.5 py-1 text-brand-gray rounded-sm shadow-2xs">
                       Código: {selectedBook.callNumber}
                     </span>
                   </div>
                   
                   <div className="p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                      <h5 className="text-[10px] font-black uppercase text-gray-400 tracking-wider mb-1">Ubicación de Colección</h5>
+                      <h5 className="text-xs font-black uppercase text-gray-500 tracking-wider mb-1">Ubicación de Colección</h5>
                       <p className="text-sm font-black text-brand-gray">{selectedBook.location}</p>
                     </div>
                     <div className="sm:text-right shrink-0">
@@ -621,8 +627,8 @@ export default function BookSlider({ eyebrow, title, description, className, com
                 {selectedBook.copiesList && selectedBook.copiesList.length > 0 && (
                   <div className="pt-4 border-t border-brand-border">
                     <div className="flex justify-between items-center mb-4">
-                      <h4 className="text-xs font-black uppercase text-gray-400 tracking-widest">Ejemplares Físicos</h4>
-                      <span className="text-[9px] font-black uppercase tracking-wider text-brand-blue bg-brand-blue/5 border border-brand-blue/20 px-2.5 py-1 rounded-sm">
+                      <h4 className="text-xs font-black uppercase text-gray-500 tracking-widest">Ejemplares Físicos</h4>
+                      <span className="text-xs font-black uppercase tracking-wider text-brand-blue bg-brand-blue/5 border border-brand-blue/20 px-2.5 py-1 rounded-sm">
                         Total: {selectedBook.copiesList.length} {selectedBook.copiesList.length === 1 ? 'ejemplar' : 'ejemplares'}
                       </span>
                     </div>
@@ -630,7 +636,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
                     <div className="border border-brand-border overflow-hidden rounded-lg bg-white shadow-xs">
                       <table className="w-full text-left border-collapse">
                         <thead>
-                          <tr className="bg-brand-light border-b border-brand-border text-[9px] font-black uppercase tracking-widest text-gray-400">
+                          <tr className="bg-brand-light border-b border-brand-border text-xs font-black uppercase tracking-widest text-gray-500">
                             <th className="py-2 px-4">Código</th>
                             <th className="py-2 px-4">Tipo de Ítem</th>
                             <th className="py-2 px-4 text-right">Estado</th>
@@ -641,7 +647,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
                             <tr key={idx} className="hover:bg-brand-light/30 transition-colors">
                               <td className="py-3 px-4 font-mono font-bold text-brand-gray">{copy.barcode}</td>
                               <td className="py-3 px-4 font-medium text-gray-500">
-                                <span className="inline-block px-2 py-0.5 bg-gray-50 border border-gray-200 text-[10px] rounded-sm uppercase tracking-wide">
+                                <span className="inline-block px-2 py-0.5 bg-gray-50 border border-gray-200 text-xs rounded-sm uppercase tracking-wide">
                                   {copy.type}
                                 </span>
                               </td>
@@ -658,7 +664,7 @@ export default function BookSlider({ eyebrow, title, description, className, com
                                       En Préstamo
                                     </span>
                                     {copy.returnDate && (
-                                      <span className="text-[9px] text-gray-400 font-bold uppercase tracking-wider mt-1 block">
+                                      <span className="text-xs text-gray-500 font-bold uppercase tracking-wider mt-1 block">
                                         Devolución: {copy.returnDate}
                                       </span>
                                     )}
@@ -675,22 +681,22 @@ export default function BookSlider({ eyebrow, title, description, className, com
 
                 {/* technical metadata */}
                 <div className="pt-4 border-t border-brand-border">
-                  <h4 className="text-xs font-black uppercase text-gray-400 tracking-widest mb-3.5">Detalles Técnicos</h4>
+                  <h4 className="text-xs font-black uppercase text-gray-500 tracking-widest mb-3.5">Detalles Técnicos</h4>
                   <div className="grid grid-cols-2 gap-y-3.5 text-xs text-gray-500 font-medium">
                     <div>
-                      <span className="block text-gray-400 uppercase tracking-widest text-[9px]">ISBN-13</span>
+                      <span className="block text-gray-500 uppercase tracking-widest text-xs">ISBN-13</span>
                       <span className="font-bold text-brand-gray">{selectedBook.isbn}</span>
                     </div>
                     <div>
-                      <span className="block text-gray-400 uppercase tracking-widest text-[9px]">Año Publicación</span>
+                      <span className="block text-gray-500 uppercase tracking-widest text-xs">Año Publicación</span>
                       <span className="font-bold text-brand-gray">{selectedBook.year}</span>
                     </div>
                     <div>
-                      <span className="block text-gray-400 uppercase tracking-widest text-[9px]">Extensión</span>
+                      <span className="block text-gray-500 uppercase tracking-widest text-xs">Extensión</span>
                       <span className="font-bold text-brand-gray">{selectedBook.pages} páginas</span>
                     </div>
                     <div>
-                      <span className="block text-gray-400 uppercase tracking-widest text-[9px]">Suscripción</span>
+                      <span className="block text-gray-500 uppercase tracking-widest text-xs">Suscripción</span>
                       <span className="font-bold text-brand-blue">Ecosistema Físico & Digital</span>
                     </div>
                   </div>

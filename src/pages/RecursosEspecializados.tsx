@@ -406,17 +406,17 @@ export function GuiasTutoriales() {
           </div>
           <div className="relative w-full md:w-64">
             <input type="text" placeholder="Filtrar guías..." className="wireframe-input py-2 text-sm pl-10" />
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
           {guides.map((guide, i) => (
             <div key={i} className="wireframe-card group">
-              <div className="aspect-video bg-brand-light mb-6 flex items-center justify-center text-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-colors">
-                {guide.type === 'Video' ? <Play className="w-12 h-12" /> : <FileText className="w-12 h-12" />}
+              <div className="w-14 h-14 bg-brand-light mb-5 flex items-center justify-center text-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                {guide.type === 'Video' ? <Play className="w-7 h-7" /> : <FileText className="w-7 h-7" />}
               </div>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-brand-blue mb-2 block">{guide.type} • {guide.duration || guide.pages}</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-blue mb-2 block">{guide.type} • {guide.duration || guide.pages}</span>
               <h3 className="text-lg font-bold mb-4 text-brand-gray group-hover:text-brand-blue transition-colors">{guide.title}</h3>
               <button className="text-brand-blue font-bold text-sm flex items-center gap-2">
                 Ver material <ArrowRight className="w-4 h-4" />
@@ -438,6 +438,7 @@ export function GuiasTutoriales() {
 
 export function RepositorioAudiovisual() {
   const [activeFormat, setActiveFormat] = useState<'Todos' | 'Video' | 'Audio' | 'Fotografía'>('Todos');
+  const [visible, setVisible] = useState(6);
   const [selectedCategory, setSelectedCategory] = useState<string>('Todas las áreas');
   const [searchFilter, setSearchFilter] = useState('');
   const [activeMedia, setActiveMedia] = useState<{
@@ -634,7 +635,7 @@ export function RepositorioAudiovisual() {
               {/* Search & Direct portal button */}
               <div className="flex flex-col sm:flex-row gap-3">
                 <div className="relative flex-grow">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
                   <input 
                     type="text" 
                     value={searchFilter}
@@ -645,7 +646,7 @@ export function RepositorioAudiovisual() {
                   {searchFilter && (
                     <button 
                       onClick={() => setSearchFilter('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600 p-1"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -668,19 +669,19 @@ export function RepositorioAudiovisual() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
             <div className="bg-white p-5 border border-brand-border/60 rounded-xl shadow-xs text-center">
               <span className="text-2xl md:text-3xl font-black text-brand-blue block mb-1">1,400+</span>
-              <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">Grabaciones académicas</span>
+              <span className="text-xs text-gray-500 font-bold uppercase tracking-wider">Grabaciones académicas</span>
             </div>
             <div className="bg-white p-5 border border-brand-border/60 rounded-xl shadow-xs text-center">
               <span className="text-2xl md:text-3xl font-black text-brand-blue block mb-1">350+</span>
-              <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">Horas de conferencias</span>
+              <span className="text-xs text-gray-500 font-bold uppercase tracking-wider">Horas de conferencias</span>
             </div>
             <div className="bg-white p-5 border border-brand-border/60 rounded-xl shadow-xs text-center">
               <span className="text-2xl md:text-3xl font-black text-brand-blue block mb-1">100%</span>
-              <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">Acceso abierto</span>
+              <span className="text-xs text-gray-500 font-bold uppercase tracking-wider">Acceso abierto</span>
             </div>
             <div className="bg-white p-5 border border-brand-border/60 rounded-xl shadow-xs text-center">
               <span className="text-2xl md:text-3xl font-black text-brand-blue block mb-1">Creative Commons</span>
-              <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">Licenciamiento legal</span>
+              <span className="text-xs text-gray-500 font-bold uppercase tracking-wider">Licenciamiento legal</span>
             </div>
           </div>
 
@@ -765,7 +766,7 @@ export function RepositorioAudiovisual() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-              {filteredItems.map((item) => (
+              {filteredItems.slice(0, visible).map((item) => (
                 <div 
                   key={item.id}
                   className="bg-white border border-brand-border/70 rounded-xl overflow-hidden hover:border-brand-blue hover:shadow-xl transition-all duration-300 flex flex-col group"
@@ -775,7 +776,7 @@ export function RepositorioAudiovisual() {
                     <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
                     
                     {/* Format Badge */}
-                    <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 bg-black/60 backdrop-blur-md rounded-md text-[10px] font-black uppercase tracking-wider text-white">
+                    <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 bg-black/60 backdrop-blur-md rounded-md text-xs font-black uppercase tracking-wider text-white">
                       {item.format === 'Video' && <Video className="w-3 h-3 text-red-400" />}
                       {item.format === 'Audio' && <Headphones className="w-3 h-3 text-amber-400" />}
                       {item.format === 'Fotografía' && <ImageIcon className="w-3 h-3 text-emerald-400" />}
@@ -783,7 +784,7 @@ export function RepositorioAudiovisual() {
                     </div>
 
                     {/* Duration badge */}
-                    <div className="absolute top-3 right-3 z-10 flex items-center gap-1 px-2.5 py-1 bg-black/60 backdrop-blur-md rounded-md text-[10px] font-bold text-white">
+                    <div className="absolute top-3 right-3 z-10 flex items-center gap-1 px-2.5 py-1 bg-black/60 backdrop-blur-md rounded-md text-xs font-bold text-white">
                       <Clock className="w-3 h-3" />
                       <span>{item.duration}</span>
                     </div>
@@ -800,14 +801,14 @@ export function RepositorioAudiovisual() {
                     </button>
 
                     {/* Category Label at bottom */}
-                    <div className="absolute bottom-3 left-3 right-3 z-10 text-[11px] font-semibold text-white/90 truncate">
+                    <div className="absolute bottom-3 left-3 right-3 z-10 text-xs font-semibold text-white/90 truncate">
                       {item.faculty}
                     </div>
                   </div>
 
                   {/* Body Content */}
                   <div className="p-5 flex flex-col flex-grow">
-                    <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">
+                    <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
                       <span className="text-brand-blue">{item.category}</span>
                       <span>{item.date}</span>
                     </div>
@@ -820,33 +821,21 @@ export function RepositorioAudiovisual() {
                       {item.synopsis}
                     </p>
 
-                    <div className="pt-3 border-t border-brand-border/50 text-[11px] text-gray-600 flex items-center gap-1.5 mb-4">
-                      <User className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                    <div className="pt-3 border-t border-brand-border/50 text-xs text-gray-600 flex items-center gap-1.5">
+                      <User className="w-3.5 h-3.5 text-gray-500 shrink-0" />
                       <span className="font-semibold truncate">{item.speaker}</span>
                     </div>
 
-                    {/* Action buttons */}
-                    <div className="flex gap-2">
-                      <button
-                        onClick={() => setActiveMedia(item)}
-                        className="flex-1 py-2 px-3 bg-brand-blue text-white rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-blue-700 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                      >
-                        <Play className="w-3 h-3 fill-current" />
-                        <span>Reproducir</span>
-                      </button>
-                      <a
-                        href="https://audiovisuales.icesi.edu.co"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="py-2 px-3 border border-brand-border text-brand-gray hover:text-brand-blue hover:border-brand-blue rounded-lg text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center cursor-pointer"
-                        title="Abrir en mediacenter externo"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
                   </div>
                 </div>
               ))}
+            </div>
+          )}
+          {filteredItems.length > visible && (
+            <div className="flex justify-center -mt-8 mb-16">
+              <button onClick={() => setVisible((v) => v + 6)} className="px-6 py-3 border border-brand-border text-sm font-bold text-brand-gray hover:border-brand-blue hover:text-brand-blue transition-colors">
+                Ver más ({filteredItems.length - visible} restantes)
+              </button>
             </div>
           )}
 
@@ -907,46 +896,9 @@ export function RepositorioAudiovisual() {
           {/* Service Level Agreement */}
           <div className="max-w-4xl mx-auto mb-16">
             <ServiceSLA 
-              title="SLA: Compromisos de Servicio del Repositorio Audiovisual"
+              title="Repositorio audiovisual"
               items={audiovisualSLA}
             />
-          </div>
-
-          {/* Links to Related Resources */}
-          <div className="border-t border-brand-border/60 pt-12">
-            <h4 className="text-lg font-bold text-brand-gray mb-6 text-center">Otros recursos de información vinculados</h4>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
-              <Link 
-                to="/repositorio-academico"
-                className="p-4 bg-white border border-brand-border hover:border-brand-blue rounded-xl flex items-center justify-between group transition-all"
-              >
-                <div>
-                  <h5 className="font-bold text-sm text-brand-gray group-hover:text-brand-blue transition-colors">Repositorio académico</h5>
-                  <p className="text-[11px] text-gray-500">Tesis, artículos y libros digitales</p>
-                </div>
-                <ArrowRight className="w-4 h-4 text-brand-blue transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link 
-                to="/bases-de-datos"
-                className="p-4 bg-white border border-brand-border hover:border-brand-blue rounded-xl flex items-center justify-between group transition-all"
-              >
-                <div>
-                  <h5 className="font-bold text-sm text-brand-gray group-hover:text-brand-blue transition-colors">Bases de datos</h5>
-                  <p className="text-[11px] text-gray-500">Recursos digitales especializados</p>
-                </div>
-                <ArrowRight className="w-4 h-4 text-brand-blue transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link 
-                to="/catalogo-publico"
-                className="p-4 bg-white border border-brand-border hover:border-brand-blue rounded-xl flex items-center justify-between group transition-all"
-              >
-                <div>
-                  <h5 className="font-bold text-sm text-brand-gray group-hover:text-brand-blue transition-colors">Catálogo público</h5>
-                  <p className="text-[11px] text-gray-500">Material físico y audiovisuales en sala</p>
-                </div>
-                <ArrowRight className="w-4 h-4 text-brand-blue transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
           </div>
 
         </div>
@@ -1001,9 +953,9 @@ export function RepositorioAudiovisual() {
                   <div className="w-full bg-white/20 h-1.5 rounded-full mb-2 overflow-hidden">
                     <div className="bg-brand-blue h-full w-1/3 rounded-full"></div>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-white/80">
+                  <div className="flex items-center justify-between text-xs text-white/80">
                     <span>12:45</span>
-                    <span className="font-bold text-white uppercase text-[10px] tracking-wider">Audio Estéreo • Alta Definición</span>
+                    <span className="font-bold text-white uppercase text-xs tracking-wider">Audio Estéreo • Alta Definición</span>
                     <span>{activeMedia.duration}</span>
                   </div>
                 </div>
@@ -1016,7 +968,7 @@ export function RepositorioAudiovisual() {
                 <p className="text-xs text-white/70 max-w-xl leading-relaxed mb-1">
                   {activeMedia.synopsis}
                 </p>
-                <span className="text-[10px] text-white/40 uppercase tracking-widest font-semibold">
+                <span className="text-xs text-white/40 uppercase tracking-widest font-semibold">
                   Licencia Creative Commons Atribución - No Comercial 4.0 Internacional (CC BY-NC 4.0)
                 </span>
               </div>

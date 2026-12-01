@@ -1,5 +1,7 @@
+import ilustracionTerritorio from '../assets/territorio/territorio.svg';
 import { Info, Newspaper, HelpCircle, Mail, Phone, Globe, ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Send, Calendar, BookOpen, Cpu, Compass, GraduationCap, MapPin } from 'lucide-react';
-import { PageHeader, WireframeCard } from '../components/UI';
+import { PageHeader, WireframeCard, HubHighlights } from '../components/UI';
+import { etiquetaDePilar } from '../constants/territorio';
 import { Link } from 'react-router-dom';
 import { useState, useRef } from 'react';
 import teamDirectorImg from '../assets/images/team_library_director_1796139252815.jpg';
@@ -24,6 +26,8 @@ export function SobreBiblioteca() {
         description="Información institucional, noticias, agenda de eventos y canales de atención para toda la comunidad universitaria."
         breadcrumbs={[{ label: 'La biblioteca' }]}
       />
+
+      <HubHighlights popular={{ title: 'Agenda de eventos', note: 'Talleres, clubes de lectura y exposiciones de este mes.', path: '/agenda' }} pillar="cultura" />
       
       <section className="wireframe-section">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
@@ -47,9 +51,7 @@ export function SobreBiblioteca() {
                 Conoce más sobre nosotros
               </Link>
             </div>
-            <div className="aspect-video bg-gray-200 rounded-xl flex items-center justify-center text-gray-400 font-bold">
-              IMAGEN INSTITUCIONAL
-            </div>
+            <img src={ilustracionTerritorio} alt="" aria-hidden="true" className="w-full max-w-md mx-auto opacity-40" />
           </div>
         </div>
       </section>
@@ -118,7 +120,7 @@ export function QuienesSomos() {
     {
       number: '01',
       title: 'Conocimiento',
-      elementLabel: 'Investigación · Piso 3',
+      elementLabel: etiquetaDePilar('investigacion'),
       barClass: 'bg-aire',
       textClass: 'text-aire-ink',
       description:
@@ -128,7 +130,7 @@ export function QuienesSomos() {
     {
       number: '02',
       title: 'Creatividad',
-      elementLabel: 'Co-creación · Piso 2',
+      elementLabel: etiquetaDePilar('creatividad'),
       barClass: 'bg-agua',
       textClass: 'text-agua',
       description:
@@ -138,7 +140,7 @@ export function QuienesSomos() {
     {
       number: '03',
       title: 'Cultura',
-      elementLabel: 'Comunidad · Piso 1',
+      elementLabel: etiquetaDePilar('cultura'),
       barClass: 'bg-tierra',
       textClass: 'text-tierra-ink',
       description:
@@ -303,70 +305,6 @@ export function QuienesSomos() {
           </div>
         </div>
 
-        {/* 3 Pilares y 4 Ejes transversales */}
-        <div className="space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-brand-border pb-6">
-            <div>
-              <p className="eyebrow text-brand-muted mb-2">Modelo de biblioteca</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-brand-gray tracking-tight text-balance">
-                Tres pilares y cuatro ejes de acción
-              </h2>
-            </div>
-            <p className="text-sm text-brand-gray/75 max-w-md leading-relaxed">
-              Nuestro quehacer se sostiene en tres pilares fundamentales que cobran vida a través de cuatro ejes transversales de trabajo.
-            </p>
-          </div>
-
-          {/* 3 Pilares */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {pillars.map((pillar) => (
-              <div
-                key={pillar.number}
-                className="relative bg-white border border-brand-border p-8 flex flex-col justify-between gap-6"
-              >
-                <span className={`absolute top-0 inset-x-0 h-1 ${pillar.barClass}`} aria-hidden="true" />
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className={`font-bold ${pillar.textClass}`}>{pillar.elementLabel}</span>
-                    <span className="font-mono font-bold text-brand-muted tabular-nums">{pillar.number}</span>
-                  </div>
-                  <h3 className="text-2xl font-bold text-brand-gray">{pillar.title}</h3>
-                  <p className="text-sm text-brand-gray/80 leading-relaxed">
-                    {pillar.description}
-                  </p>
-                </div>
-                <p className="text-xs font-medium text-brand-muted pt-4 border-t border-brand-border">
-                  {pillar.focus}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* 4 Ejes que hacen parte de los pilares */}
-          <div className="bg-brand-light border border-brand-border p-8 md:p-10">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
-              <h3 className="text-xl font-bold text-brand-gray">Ejes articuladores</h3>
-              <span className="text-xs text-brand-muted">
-                Tecnologías · Lecturas · Investigación · Pedagogías
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {axes.map((axis) => (
-                <div key={axis.number} className="space-y-3 border-t border-brand-border pt-5">
-                  <div className="flex items-center justify-between text-brand-blue">
-                    {axis.icon}
-                    <span className="font-mono text-xs font-bold text-brand-muted tabular-nums">{axis.number}</span>
-                  </div>
-                  <h4 className="text-lg font-bold text-brand-gray">{axis.title}</h4>
-                  <p className="text-sm text-brand-gray/75 leading-relaxed">
-                    {axis.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
         {/* Slider del equipo de biblioteca */}
         <div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
@@ -474,6 +412,59 @@ export function QuienesSomos() {
           </div>
         </div>
 
+        {/* Pilares (uno por piso) + ejes transversales, en un solo bloque */}
+        <div className="space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-brand-border pb-6">
+            <div>
+              <p className="eyebrow text-brand-muted mb-2">Modelo de biblioteca</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-brand-gray tracking-tight text-balance">
+                Tres pilares, un piso cada uno
+              </h2>
+            </div>
+            <p className="text-sm text-brand-gray/75 max-w-md leading-relaxed">
+              Cada pilar tiene su piso. Cuatro ejes los atraviesan a todos: tecnologías, lecturas, investigación y pedagogías.
+            </p>
+          </div>
+
+          {/* 3 Pilares */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {pillars.map((pillar) => (
+              <div
+                key={pillar.number}
+                className="relative bg-white border border-brand-border p-8 flex flex-col justify-between gap-6"
+              >
+                <span className={`absolute top-0 inset-x-0 h-1 ${pillar.barClass}`} aria-hidden="true" />
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className={`font-bold ${pillar.textClass}`}>{pillar.elementLabel}</span>
+                    <span className="font-mono font-bold text-brand-muted tabular-nums">{pillar.number}</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-brand-gray">{pillar.title}</h3>
+                  <p className="text-sm text-brand-gray/80 leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </div>
+                <p className="text-xs font-medium text-brand-muted pt-4 border-t border-brand-border">
+                  {pillar.focus}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Los 4 ejes atraviesan los tres pilares: una sola fila, sin caja aparte */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 border-t border-brand-border pt-8">
+            {axes.map((axis) => (
+              <div key={axis.number} className="flex gap-3">
+                <span className="text-brand-blue shrink-0 mt-0.5">{axis.icon}</span>
+                <div>
+                  <h3 className="font-bold text-brand-gray">{axis.title}</h3>
+                  <p className="text-sm text-brand-gray/75 leading-relaxed">{axis.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Nuestros Valores */}
         <div className="bg-white border border-brand-border p-8 md:p-12">
           <div className="text-center max-w-xl mx-auto mb-10">
@@ -517,7 +508,7 @@ export function NoticiasNovedades() {
       <section className="wireframe-section">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           <div className="lg:col-span-1 border-r border-brand-border pr-8">
-            <h3 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-6">Filtrar por categoría</h3>
+            <h3 className="text-xs font-black uppercase tracking-widest text-gray-500 mb-6">Filtrar por categoría</h3>
             <div className="space-y-2">
               {['Todas', 'Servicios', 'Recursos', 'Cultura', 'Investigación', 'Apoyo Académico'].map(cat => (
                 <button key={cat} className="w-full text-left py-2 px-4 text-sm font-bold text-brand-gray hover:bg-brand-light transition-all rounded-sm flex items-center justify-between group">
@@ -532,13 +523,10 @@ export function NoticiasNovedades() {
             <div className="grid grid-cols-1 gap-12">
               {news.map((item, i) => (
                 <div key={i} className="flex flex-col md:flex-row gap-8 group">
-                  <div className="w-full md:w-1/3 aspect-video bg-brand-light border border-brand-border flex items-center justify-center text-[10px] text-gray-300 font-bold uppercase overflow-hidden">
-                    <div className="group-hover:scale-110 transition-transform duration-500">IMAGEN NOTICIA</div>
-                  </div>
-                  <div className="w-full md:w-2/3">
+                  <div className="w-full border-l-2 border-brand-border group-hover:border-brand-blue pl-6 transition-colors">
                     <div className="flex items-center gap-4 mb-3">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10">{item.category}</span>
-                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{item.date}</span>
+                      <span className="text-xs font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10">{item.category}</span>
+                      <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">{item.date}</span>
                     </div>
                     <h3 className="text-xl font-bold text-brand-gray mb-3 group-hover:text-brand-blue transition-colors leading-tight">{item.title}</h3>
                     <p className="text-sm text-gray-500 mb-6 line-clamp-2">{item.desc}</p>
@@ -574,16 +562,16 @@ export function Contacto() {
             <form className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-gray-400">Nombre completo</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Nombre completo</label>
                   <input type="text" className="wireframe-input py-2 text-sm" placeholder="Ej: Juan Pérez" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-gray-400">Correo institucional</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Correo institucional</label>
                   <input type="email" className="wireframe-input py-2 text-sm" placeholder="ejemplo@icesi.edu.co" />
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-gray-400">Asunto</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Asunto</label>
                 <select className="wireframe-input py-2 text-sm bg-white">
                   <option>Consulta general</option>
                   <option>Problemas de acceso</option>
@@ -592,7 +580,7 @@ export function Contacto() {
                 </select>
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-gray-400">Mensaje</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Mensaje</label>
                 <textarea className="wireframe-input h-32 resize-none py-2 text-sm" placeholder="Describe tu inquietud detalladamente..."></textarea>
               </div>
               <button className="bg-black text-white hover:bg-neutral-800 font-bold w-full flex items-center justify-center gap-2 py-4 rounded-lg text-sm transition-colors cursor-pointer shadow-sm">
@@ -639,7 +627,7 @@ export function Contacto() {
               <h3 className="text-xl font-bold mb-4">Síguenos en redes</h3>
               <div className="flex flex-wrap gap-3">
                 {['Facebook', 'Twitter', 'Instagram', 'YouTube'].map(social => (
-                  <button key={social} className="px-5 py-2 bg-white border border-brand-border text-[10px] font-black uppercase tracking-widest text-brand-gray hover:bg-brand-blue hover:text-white transition-all">
+                  <button key={social} className="px-5 py-2 bg-white border border-brand-border text-xs font-black uppercase tracking-widest text-brand-gray hover:bg-brand-blue hover:text-white transition-all">
                     {social}
                   </button>
                 ))}

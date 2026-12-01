@@ -56,7 +56,7 @@ export default function AIChatBot() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-sans">
+    <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 font-sans">
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -83,7 +83,7 @@ export default function AIChatBot() {
                   <h3 className="text-sm font-black uppercase tracking-[0.2em] leading-none mb-1">Asistente Icesi</h3>
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
-                    <span className="text-[10px] font-black text-gray-400 uppercase">AI-En línea</span>
+                    <span className="text-xs font-black text-gray-500 uppercase">AI-En línea</span>
                   </div>
                 </div>
               </div>
@@ -171,7 +171,7 @@ export default function AIChatBot() {
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ scale: 1.05, y: -4 }}
         whileTap={{ scale: 0.95 }}
-        className={`w-16 h-16 flex items-center justify-center shadow-2xl transition-all duration-300 rounded-3xl ${isOpen ? 'bg-brand-gray text-white rotate-90' : 'bg-brand-blue text-white'}`}
+        className={`w-12 h-12 md:w-14 md:h-14 flex items-center justify-center shadow-lg transition-all duration-300 rounded-full ${isOpen ? 'bg-brand-gray text-white rotate-90' : 'bg-brand-blue text-white'}`}
       >
         <AnimatePresence mode="wait">
           {isOpen ? (
@@ -180,7 +180,7 @@ export default function AIChatBot() {
             </motion.div>
           ) : (
             <motion.div key="chat" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}>
-              <MessageSquare className="w-7 h-7" />
+              <MessageSquare className="w-6 h-6" />
             </motion.div>
           )}
         </AnimatePresence>

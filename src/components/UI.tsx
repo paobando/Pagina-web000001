@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ELEMENTOS, elementoDeRuta, type Elemento } from '../constants/territorio';
-import { ChevronRight, ChevronDown, ArrowRight, Clock, ExternalLink } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { ChevronRight, ArrowRight, Clock, ExternalLink, TrendingUp, CalendarDays } from 'lucide-react';
+import { type Pillar, nextEventFor, whenLabel } from '../constants/agenda';
+import { motion } from 'motion/react';
 
 interface WireframeCardProps {
   title: string;
@@ -14,70 +15,50 @@ interface WireframeCardProps {
   externalUrl?: string;
 }
 
-export const WireframeCard: React.FC<WireframeCardProps> = ({ 
-  title, 
-  description, 
-  path, 
-  icon, 
-  variant = 'default', 
+export const WireframeCard: React.FC<WireframeCardProps> = ({
+  title,
+  description,
+  path,
+  icon,
+  variant = 'default',
   index = 0,
   externalUrl
 }) => {
+  // Una sola acción: toda la tarjeta lleva al detalle. Si hay servicio externo, un enlace secundario.
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.1, duration: 0.5 }}
-      whileHover={{ y: -8, transition: { duration: 0.2 } }}
-      className={`wireframe-card flex flex-col h-full group relative overflow-hidden ${variant === 'compact' ? 'p-4' : 'p-6 md:p-8'}`}
+      transition={{ delay: index * 0.06, duration: 0.4 }}
+      className={`wireframe-card flex flex-col h-full group relative overflow-hidden hover:-translate-y-1 transition-transform ${variant === 'compact' ? 'p-4' : 'p-6 md:p-8'}`}
     >
       <div className="absolute top-0 left-0 w-1 h-0 bg-[var(--el,var(--color-brand-blue))] group-hover:h-full transition-all duration-300" />
-      
-      <div className="flex items-start justify-between mb-4 relative z-10">
-        <div className="w-12 h-12 bg-brand-light flex items-center justify-center text-brand-blue rounded-lg group-hover:bg-[var(--el-ink,var(--color-brand-blue))] group-hover:text-white transition-all duration-300 transform group-hover:rotate-12">
-          {icon || <ChevronRight className="w-6 h-6" />}
-        </div>
-        <motion.div 
-          whileHover={{ x: 3 }}
-          className="p-2 rounded-full hover:bg-gray-50 transition-colors"
-        >
-          <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-brand-blue transition-colors" />
-        </motion.div>
+
+      <div className="w-12 h-12 mb-4 bg-brand-light flex items-center justify-center text-brand-blue rounded-lg group-hover:bg-[var(--el-ink,var(--color-brand-blue))] group-hover:text-white transition-colors duration-300">
+        {icon || <ChevronRight className="w-6 h-6" />}
       </div>
-      
-      <h3 className="text-xl font-bold mb-3 text-brand-gray group-hover:text-[var(--el-ink,var(--color-brand-blue))] transition-colors relative z-10">{title}</h3>
-      <p className="text-gray-500 text-sm leading-relaxed mb-6 flex-grow relative z-10">{description}</p>
-      
-      {externalUrl ? (
-        <div className="flex flex-col sm:flex-row gap-2 mt-auto pt-4 relative z-10 w-full border-t border-brand-border/40">
-          <Link 
-            to={path} 
-            className="flex-1 text-center py-2 px-2 border border-brand-border hover:border-brand-blue text-brand-gray hover:text-brand-blue font-bold text-[10px] uppercase tracking-wider rounded-sm transition-all inline-flex items-center justify-center gap-1 cursor-pointer bg-brand-light/40 hover:bg-brand-blue/5"
-          >
-            <span>Ver detalles</span>
-            <ArrowRight className="w-3 h-3" />
-          </Link>
-          <a 
+
+      <h3 className="text-xl font-bold mb-3 text-brand-gray group-hover:text-[var(--el-ink,var(--color-brand-blue))] transition-colors">
+        <Link to={path} className="after:absolute after:inset-0 after:z-10 focus:outline-none">{title}</Link>
+      </h3>
+      <p className="text-gray-600 text-sm leading-relaxed mb-6 flex-grow">{description}</p>
+
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
+        <span className="text-brand-blue group-hover:text-[var(--el-ink,var(--color-brand-blue))] font-bold text-sm inline-flex items-center gap-2 group-hover:gap-3 transition-all">
+          Ver más <ArrowRight className="w-4 h-4" />
+        </span>
+        {externalUrl && (
+          <a
             href={externalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="flex-1 text-center py-2 px-2 bg-brand-blue border border-brand-blue text-white font-bold text-[10px] uppercase tracking-wider rounded-sm transition-all inline-flex items-center justify-center gap-1 cursor-pointer hover:bg-brand-blue/90 hover:border-brand-blue/90 shadow-2xs"
+            className="relative z-20 inline-flex items-center gap-1 text-sm text-brand-gray hover:text-brand-blue underline underline-offset-4 decoration-brand-border hover:decoration-brand-blue transition-colors"
           >
-            <span>Ir al servicio</span>
-            <ExternalLink className="w-3 h-3" />
+            Abrir servicio <ExternalLink className="w-3.5 h-3.5" />
           </a>
-        </div>
-      ) : (
-        <Link 
-          to={path} 
-          className="text-brand-blue group-hover:text-[var(--el-ink,var(--color-brand-blue))] font-bold text-sm flex items-center gap-2 group-hover:gap-4 transition-all relative z-10 mt-auto"
-        >
-          <span>Ver más</span>
-          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-        </Link>
-      )}
+        )}
+      </div>
     </motion.div>
   );
 };
@@ -159,21 +140,21 @@ export function TerritorioRecorrido() {
     {
       key: 'aire',
       title: 'Investigación y conocimiento',
-      subtitle: 'Piso 3 · Recursos e información',
+      subtitle: `Piso ${ELEMENTOS.aire.piso} · Recursos e información`,
       description: 'Catálogo, bases de datos, repositorios y asesorías académicas.',
       path: '/recursos-de-informacion',
     },
     {
       key: 'agua',
       title: 'Creatividad y espacios',
-      subtitle: 'Piso 2 · Salas y tecnología',
+      subtitle: `Piso ${ELEMENTOS.agua.piso} · Salas y tecnología`,
       description: 'Reserva de salas grupales, préstamo de libros y portátiles.',
       path: '/servicios-y-prestamos',
     },
     {
       key: 'tierra',
       title: 'Cultura y comunidad',
-      subtitle: 'Piso 1 · Clubes y agenda',
+      subtitle: `Piso ${ELEMENTOS.tierra.piso} · Clubes y agenda`,
       description: 'Clubes permanentes, exposiciones, cineforos y tocadiscos.',
       path: '/cultura-y-creatividad',
     },
@@ -190,7 +171,7 @@ export function TerritorioRecorrido() {
             </h2>
           </div>
           <p className="text-xs md:text-sm text-brand-gray/75 max-w-md">
-            Accede rápidamente a los recursos de investigación, espacios de trabajo y programación cultural.
+            Tres pisos, tres formas de usar la biblioteca.
           </p>
         </div>
 
@@ -271,145 +252,63 @@ interface ServiceSLAProps {
   items: SLALine[];
 }
 
-type SLATab = 'resumen' | 'tiempos' | 'canales';
-
-export const ServiceSLA: React.FC<ServiceSLAProps> = ({ title = "Acuerdo de Niveles de Servicio (ANS)", items }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<SLATab>('resumen');
-
-  const tabs: { id: SLATab; label: string }[] = [
-    { id: 'resumen', label: 'Todos los compromisos' },
-    { id: 'tiempos', label: 'Tiempos de respuesta' },
-    { id: 'canales', label: 'Canales y condiciones' },
-  ];
-
+/**
+ * "Compromisos del servicio": antes una barra plegable "SLA: …" con tabla y pestañas.
+ * Ahora un bloque corto y visible, en lenguaje de visitante. `title` (p. ej. "SLA: Préstamo…")
+ * se usa solo como subtítulo, sin el prefijo SLA/ANS.
+ */
+export const ServiceSLA: React.FC<ServiceSLAProps> = ({ title, items }) => {
+  const subtitle = title?.replace(/^(SLA|ANS)\s*:\s*/i, '').replace(/Acuerdo de Niveles de Servicio \(ANS\)/i, '').trim();
   return (
-    <div className="mt-12 bg-white border border-brand-border rounded-sm overflow-hidden shadow-sm">
-      <button
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        aria-expanded={isOpen}
-        className="w-full bg-brand-gray/5 hover:bg-brand-gray/10 px-6 py-4 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer"
-      >
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-2 h-2 rounded-full bg-brand-blue shrink-0" />
-          <h4 className="text-xs font-black uppercase tracking-widest text-brand-gray">
-            {title}
-          </h4>
-        </div>
-        <div className="flex items-center gap-3 shrink-0">
-          <span className="hidden sm:inline-block text-[9px] font-bold text-gray-400 uppercase tracking-widest bg-brand-light px-2 py-1 border border-brand-border">
-            {items.length} {items.length === 1 ? 'compromiso' : 'compromisos'}
-          </span>
-          <ChevronDown
-            className={`w-4 h-4 text-brand-gray transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
-          />
-        </div>
-      </button>
-
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-brand-border"
-          >
-            {/* Pestañas */}
-            <div
-              role="tablist"
-              aria-label="Vistas del Acuerdo de Niveles de Servicio"
-              className="flex flex-wrap border-b border-brand-border bg-brand-light/40 px-4 pt-2 gap-1"
-            >
-              {tabs.map((tab) => {
-                const isSelected = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer ${
-                      isSelected
-                        ? 'border-[var(--el-ink,var(--color-brand-blue))] text-[var(--el-ink,var(--color-brand-blue))] bg-white'
-                        : 'border-transparent text-gray-500 hover:text-brand-gray'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Contenido de cada pestaña */}
-            {activeTab === 'resumen' && (
-              <div role="tabpanel" className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="bg-brand-light/30 border-b border-brand-border">
-                      <th className="p-4 text-[10px] font-black uppercase tracking-widest text-gray-400 w-1/2">Compromiso / Servicio</th>
-                      <th className="p-4 text-[10px] font-black uppercase tracking-widest text-gray-400 w-1/4">Tiempo de respuesta</th>
-                      <th className="p-4 text-[10px] font-black uppercase tracking-widest text-gray-400 w-1/4">Canal o Requisito</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-brand-border">
-                    {items.map((item, idx) => (
-                      <tr key={idx} className="hover:bg-brand-light/10 transition-colors">
-                        <td className="p-4 text-sm font-medium text-brand-gray">
-                          {item.compromiso}
-                        </td>
-                        <td className="p-4">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-brand-blue bg-brand-blue/5 border border-brand-blue/10">
-                            <Clock className="w-3 h-3 shrink-0" />
-                            {item.tiempo}
-                          </span>
-                        </td>
-                        <td className="p-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
-                          {item.canal}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-
-            {activeTab === 'tiempos' && (
-              <div role="tabpanel" className="divide-y divide-brand-border">
-                {items.map((item, idx) => (
-                  <div key={idx} className="p-4 md:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-brand-light/10 transition-colors">
-                    <p className="text-sm font-medium text-brand-gray">{item.compromiso}</p>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-brand-blue bg-brand-blue/5 border border-brand-blue/15 shrink-0 self-start sm:self-center">
-                      <Clock className="w-3.5 h-3.5 shrink-0" />
-                      {item.tiempo}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {activeTab === 'canales' && (
-              <div role="tabpanel" className="divide-y divide-brand-border">
-                {items.map((item, idx) => (
-                  <div key={idx} className="p-4 md:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-brand-light/10 transition-colors">
-                    <p className="text-sm font-medium text-brand-gray">{item.compromiso}</p>
-                    <span className="text-xs font-bold text-brand-gray bg-brand-light px-3 py-1.5 border border-brand-border shrink-0 self-start sm:self-center">
-                      {item.canal}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <div className="bg-brand-light/50 p-4 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[10px] text-gray-400 font-medium">
-              <span>* El cumplimiento de los tiempos está supeditado a solicitudes enviadas en jornada laboral ordinaria.</span>
-              <span className="font-bold text-brand-blue shrink-0">Biblioteca Universidad Icesi</span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+    <section aria-label="Compromisos del servicio" className="mt-12 border-t-2 border-[var(--el,var(--color-brand-blue))] bg-white pt-6">
+      <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-5">
+        <h2 className="text-lg md:text-xl font-bold text-brand-gray">Compromisos del servicio</h2>
+        {subtitle && <p className="text-sm text-brand-muted">{subtitle}</p>}
+      </div>
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
+        {items.map((item, idx) => (
+          <li key={idx} className="flex gap-3">
+            <Clock className="w-5 h-5 shrink-0 mt-0.5 text-[var(--el-ink,var(--color-brand-blue))]" aria-hidden="true" />
+            <span className="flex flex-col gap-0.5">
+              <span className="text-base font-bold text-brand-gray">{item.tiempo}</span>
+              <span className="text-sm leading-snug text-brand-gray/80">{item.compromiso}</span>
+              {item.canal && <span className="text-xs text-brand-muted">{item.canal}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 };
+
+/* ------------------------------------------------------------------ */
+/* Franja de enganche para los hubs: lo más usado + lo que pasa esta   */
+/* semana en ese pilar. Dos tarjetas, nada más.                        */
+/* ------------------------------------------------------------------ */
+export function HubHighlights({ popular, pillar }: { popular: { title: string; note: string; path: string }; pillar: Pillar }) {
+  const event = nextEventFor(pillar);
+  return (
+    <section aria-label="Destacados" className="max-w-7xl mx-auto px-4 md:px-8 pt-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Link to={popular.path} className="group flex items-start gap-4 p-5 border border-brand-border bg-white hover:border-brand-blue transition-colors">
+          <span className="w-10 h-10 shrink-0 flex items-center justify-center bg-brand-blue text-white"><TrendingUp className="w-5 h-5" /></span>
+          <span className="min-w-0">
+            <span className="block text-xs font-bold text-brand-blue mb-1">Lo más usado</span>
+            <span className="block font-bold text-brand-gray group-hover:text-brand-blue transition-colors">{popular.title}</span>
+            <span className="block text-sm text-gray-600 mt-0.5">{popular.note}</span>
+          </span>
+        </Link>
+        {event && (
+          <Link to={`/agenda/evento/${event.id}`} className="group flex items-start gap-4 p-5 border border-brand-border bg-white hover:border-brand-blue transition-colors">
+            <span className="w-10 h-10 shrink-0 flex items-center justify-center text-white" style={{ background: 'var(--el-ink, #3F3F46)' }}><CalendarDays className="w-5 h-5" /></span>
+            <span className="min-w-0">
+              <span className="block text-xs font-bold mb-1" style={{ color: 'var(--el-ink, #3F3F46)' }}>Esta semana aquí</span>
+              <span className="block font-bold text-brand-gray group-hover:text-brand-blue transition-colors">{event.title}</span>
+              <span className="block text-sm text-gray-600 mt-0.5">{whenLabel(event)} · {event.place}</span>
+            </span>
+          </Link>
+        )}
+      </div>
+    </section>
+  );
+}

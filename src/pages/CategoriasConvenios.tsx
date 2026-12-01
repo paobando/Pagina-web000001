@@ -3,7 +3,43 @@ import { Search, Database, ArrowRight, Filter, ChevronDown, ExternalLink, Info, 
 import { PageHeader, ServiceSLA } from '../components/UI';
 import { Link } from 'react-router-dom';
 
+// Recursos de ejemplo por área (nombres reales de bases de datos comunes en bibliotecas universitarias).
+const AREA_DBS: Record<string, { name: string; note: string; open?: boolean }[]> = {
+  'Ciencias de la salud': [
+    { name: 'ClinicalKey', note: 'Libros, revistas y guías clínicas de Elsevier.' },
+    { name: 'PubMed', note: 'Literatura biomédica de la Biblioteca Nacional de Medicina de EE. UU.', open: true },
+    { name: 'UpToDate', note: 'Apoyo a la decisión clínica, actualizado por especialistas.' },
+    { name: 'APA PsycInfo', note: 'Psicología y ciencias del comportamiento.' },
+  ],
+  'Ciencias humanas': [
+    { name: 'JSTOR', note: 'Revistas y libros de humanidades y ciencias sociales.' },
+    { name: 'SciELO', note: 'Revistas científicas de Iberoamérica en acceso abierto.', open: true },
+    { name: 'Project MUSE', note: 'Publicaciones académicas de editoriales universitarias.' },
+    { name: 'APA PsycInfo', note: 'Psicología y ciencias del comportamiento.' },
+  ],
+  'Ingeniería y diseño': [
+    { name: 'IEEE Xplore', note: 'Ingeniería eléctrica, electrónica y computación.' },
+    { name: 'ScienceDirect', note: 'Revistas y libros de ciencia y tecnología.' },
+    { name: 'SpringerLink', note: 'Libros y revistas de ingeniería y ciencias aplicadas.' },
+    { name: 'arXiv', note: 'Preprints de física, matemáticas y computación.', open: true },
+  ],
+  'Multidisciplinares': [
+    { name: 'Scopus', note: 'Resúmenes y citas de literatura revisada por pares.' },
+    { name: 'Web of Science', note: 'Índice de citas para medir el impacto de la investigación.' },
+    { name: 'EBSCOhost', note: 'Varias bases de datos en una sola búsqueda.' },
+    { name: 'DOAJ', note: 'Directorio de revistas en acceso abierto.', open: true },
+  ],
+  'Negocios y economía': [
+    { name: 'Business Source Complete', note: 'Revistas de administración, mercadeo y finanzas.' },
+    { name: 'Emerald Insight', note: 'Gestión, casos de estudio y políticas públicas.' },
+    { name: 'Statista', note: 'Estadísticas y estudios de mercado.' },
+    { name: 'Banco Mundial: datos abiertos', note: 'Indicadores de desarrollo por país.', open: true },
+  ],
+};
+
 export function CategoriaBasesDatos({ title, description }: { title: string; description: string }) {
+  const dbs = AREA_DBS[title] ?? AREA_DBS['Multidisciplinares'];
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   
   const filters = [
@@ -27,29 +63,38 @@ export function CategoriaBasesDatos({ title, description }: { title: string; des
       <section className="wireframe-section">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
           {/* Sidebar Filters */}
-          <aside className="lg:col-span-1 space-y-8">
-            <div className="bg-white border border-brand-border p-6 sticky top-24">
+          <aside className="lg:col-span-1 space-y-4">
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((v) => !v)}
+              aria-expanded={filtersOpen}
+              className="lg:hidden w-full h-12 flex items-center justify-between px-4 border border-brand-border bg-white text-sm font-bold text-brand-gray"
+            >
+              <span className="inline-flex items-center gap-2"><Filter className="w-4 h-4" /> Buscar y filtrar</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${filtersOpen ? 'rotate-180' : ''}`} />
+            </button>
+            <div className={`${filtersOpen ? 'block' : 'hidden'} lg:block bg-white border border-brand-border p-6 lg:sticky lg:top-24`}>
               <div className="flex justify-between items-center mb-6">
                 <h3 className="font-black text-brand-gray text-sm uppercase tracking-tighter">Filtrar {title}</h3>
-                <button className="text-[10px] font-bold text-brand-blue hover:underline uppercase tracking-widest">Limpiar</button>
+                <button className="text-xs font-bold text-brand-blue hover:underline uppercase tracking-widest">Limpiar</button>
               </div>
 
               <div className="space-y-6">
                 {/* Search */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Buscador interno</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Buscador interno</label>
                   <div className="relative">
                     <input type="text" placeholder="Buscar en esta categoría..." className="wireframe-input py-2 text-sm pr-10" />
-                    <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                   </div>
                 </div>
 
                 {/* Alphabetical */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Por orden alfabético</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Por orden alfabético</label>
                   <div className="grid grid-cols-6 gap-1">
                     {alphabet.map(letter => (
-                      <button key={letter} className="aspect-square flex items-center justify-center text-[10px] font-bold border border-brand-border hover:bg-brand-blue hover:text-white transition-colors">
+                      <button key={letter} className="aspect-square flex items-center justify-center text-xs font-bold border border-brand-border hover:bg-brand-blue hover:text-white transition-colors">
                         {letter}
                       </button>
                     ))}
@@ -61,8 +106,8 @@ export function CategoriaBasesDatos({ title, description }: { title: string; des
                   {filters.map((cat) => (
                     <div key={cat.title} className="space-y-2">
                       <button className="w-full flex justify-between items-center group">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-brand-gray group-hover:text-brand-blue transition-colors">{cat.title}</span>
-                        <ChevronDown className="w-3 h-3 text-gray-400" />
+                        <span className="text-xs font-bold uppercase tracking-widest text-brand-gray group-hover:text-brand-blue transition-colors">{cat.title}</span>
+                        <ChevronDown className="w-3 h-3 text-gray-500" />
                       </button>
                     </div>
                   ))}
@@ -74,56 +119,30 @@ export function CategoriaBasesDatos({ title, description }: { title: string; des
           {/* Main Content */}
           <div className="lg:col-span-3 space-y-8">
             <div className="flex justify-between items-center border-b border-brand-border pb-4">
-              <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">12 Recursos encontrados en {title}</span>
+              <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">{dbs.length} recursos en {title.toLowerCase()}</span>
             </div>
 
-            <div className="space-y-6">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="wireframe-card group hover:border-brand-blue transition-all">
-                  <div className="flex flex-col md:flex-row gap-8">
-                    <div className="w-full md:w-40 aspect-square bg-brand-light shrink-0 flex items-center justify-center text-gray-300 font-bold border border-brand-border">
-                      LOGO DB
-                    </div>
-                    <div className="flex-grow">
-                      <h3 className="text-xl font-bold mb-2 text-brand-gray group-hover:text-brand-blue transition-colors">
-                        Base de Datos Especializada {i}
-                      </h3>
-                      <p className="text-sm text-gray-500 mb-6 leading-relaxed">
-                        Proporciona acceso a una amplia gama de revistas académicas y publicaciones profesionales especializadas en el área de {title.toLowerCase()}. Incluye artículos de revisión, casos de estudio y reportes técnicos.
-                      </p>
-                      
-                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pt-6 border-t border-brand-border">
-                        <div className="flex items-center gap-2">
-                          <Database className="w-4 h-4 text-brand-blue" />
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-brand-blue">
-                            Recurso digital por suscripción
-                          </span>
-                        </div>
-                        <button className="wireframe-button-primary py-2 px-8 text-xs">
-                          Acceder recurso
-                        </button>
+            <div className="space-y-3">
+              {dbs.map((db) => (
+                <article key={db.name} className="bg-white border border-brand-border hover:border-brand-gray transition-colors p-5 md:p-6">
+                  <div className="flex gap-4 md:gap-5">
+                    <span aria-hidden="true" className={`w-12 h-12 md:w-14 md:h-14 shrink-0 flex items-center justify-center text-base md:text-lg font-bold ${db.open ? 'bg-tierra/15 text-tierra-ink' : 'bg-brand-blue/10 text-brand-blue'}`}>
+                      {db.name.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('')}
+                    </span>
+                    <div className="flex-grow min-w-0">
+                      <h3 className="text-lg md:text-xl font-bold text-brand-gray leading-tight mb-1">{db.name}</h3>
+                      <p className="text-sm text-brand-gray/80 leading-relaxed mb-3">{db.note}</p>
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <span className={`inline-flex items-center gap-1.5 text-sm font-bold ${db.open ? 'text-tierra-ink' : 'text-brand-blue'}`}>
+                          <Database className="w-4 h-4" /> {db.open ? 'Acceso abierto' : 'Suscrito por la biblioteca'}
+                        </span>
+                        <Link to="/login" className="inline-flex items-center gap-1 h-10 px-4 bg-brand-blue hover:bg-brand-blue/90 text-white text-sm font-bold transition-colors">
+                          Consultar <ExternalLink className="w-4 h-4" />
+                        </Link>
                       </div>
                     </div>
                   </div>
-
-                  {/* Conventions / Tags Section */}
-                  <div className="mt-8 pt-6 border-t border-brand-border bg-brand-light/30 -mx-6 -mb-6 p-6">
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-                      <div>
-                        <span className="block text-[9px] text-gray-400 uppercase mb-2">Área</span>
-                        <span className="px-2 py-0.5 bg-brand-yellow/20 text-brand-gray text-[9px] font-bold rounded-full">{title}</span>
-                      </div>
-                      <div>
-                        <span className="block text-[9px] text-gray-400 uppercase mb-2">Perfil</span>
-                        <span className="px-2 py-0.5 bg-green-100 text-green-700 text-[9px] font-bold rounded-full">Investigadores</span>
-                      </div>
-                      <div>
-                        <span className="block text-[9px] text-gray-400 uppercase mb-2">Recurso</span>
-                        <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-[9px] font-bold rounded-full">Artículos</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
@@ -444,11 +463,11 @@ export function ConveniosInterbibliotecarios() {
               </div>
               
               {conv.id === 'directorio' ? (
-                <button className="text-brand-yellow font-black text-[10px] uppercase tracking-widest flex items-center gap-2 mt-auto">
+                <button className="text-brand-yellow font-black text-xs uppercase tracking-widest flex items-center gap-2 mt-auto">
                   Abrir directorio <Sparkles className="w-4 h-4 text-brand-yellow" />
                 </button>
               ) : (
-                <button className="text-brand-blue font-black text-[10px] uppercase tracking-widest flex items-center gap-2 mt-auto">
+                <button className="text-brand-blue font-black text-xs uppercase tracking-widest flex items-center gap-2 mt-auto">
                   {selectedConvenio === conv.id ? 'Viendo instrucciones' : 'Ver instrucciones'} 
                   <ArrowRight className={`w-4 h-4 transition-transform ${selectedConvenio === conv.id ? 'rotate-90' : ''}`} />
                 </button>
@@ -463,7 +482,7 @@ export function ConveniosInterbibliotecarios() {
               <h2 className="text-3xl font-black tracking-tight underline decoration-brand-yellow decoration-4 underline-offset-8">
                 Instrucciones {convenios.find(c => c.id === selectedConvenio)?.title}
               </h2>
-              <button onClick={() => setSelectedConvenio(null)} className="text-[10px] font-bold text-white/40 uppercase tracking-widest hover:text-white transition-colors">Cerrar</button>
+              <button onClick={() => setSelectedConvenio(null)} className="text-xs font-bold text-white/40 uppercase tracking-widest hover:text-white transition-colors">Cerrar</button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
               <ul className="space-y-6">
@@ -477,7 +496,7 @@ export function ConveniosInterbibliotecarios() {
               <div className="bg-white/5 p-8 border border-white/10 flex flex-col justify-center">
                  <h4 className="font-bold text-brand-yellow mb-4 text-sm uppercase tracking-widest">¿Necesitas ayuda?</h4>
                  <p className="text-xs text-white/60 mb-6 leading-relaxed">Si tienes dudas sobre cómo aplicar a estos convenios o necesitas una carta de presentación específica, nuestro equipo de Referencia está para apoyarte.</p>
-                 <Link to="/contacto" className="wireframe-button-primary bg-white text-brand-gray border-none w-fit px-8 py-3 text-[10px]">Contactar a Referencia</Link>
+                 <Link to="/contacto" className="wireframe-button-primary bg-white text-brand-gray border-none w-fit px-8 py-3 text-xs">Contactar a Referencia</Link>
               </div>
             </div>
           </div>
@@ -537,7 +556,7 @@ export function ConveniosInterbibliotecarios() {
                     <Building className="w-5 h-5 text-brand-blue" />
                     Convenios Vigentes y Bibliotecas Aliadas
                   </h3>
-                  <p className="text-[10px] sm:text-xs text-gray-500 mt-1">
+                  <p className="text-xs sm:text-xs text-gray-500 mt-1">
                     Consulta el alcance, requisitos y sedes de préstamo de las universidades aliadas (RUAV, 4U, Nacionales).
                   </p>
                 </div>
@@ -567,7 +586,7 @@ export function ConveniosInterbibliotecarios() {
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="wireframe-input pl-11 pr-4 py-2.5 text-sm"
                       />
-                      <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-400" />
+                      <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-500" />
                     </div>
 
                     {/* Filter Tabs */}
@@ -578,7 +597,7 @@ export function ConveniosInterbibliotecarios() {
                           onClick={() => {
                             setActiveFilter(filter);
                           }}
-                          className={`px-3 py-1.5 text-[9px] font-black uppercase tracking-wider border rounded-sm transition-all ${
+                          className={`px-3 py-1.5 text-xs font-black uppercase tracking-wider border rounded-sm transition-all ${
                             activeFilter === filter 
                               ? 'bg-brand-blue text-white border-brand-blue shadow-sm' 
                               : 'bg-white text-brand-gray border-brand-border hover:border-brand-blue'
@@ -605,7 +624,7 @@ export function ConveniosInterbibliotecarios() {
                             }`}
                             onClick={() => setSelectedAliado(aliado)}
                           >
-                            <div className={`w-10 h-10 shrink-0 border flex items-center justify-center font-black text-[10px] rounded-sm tracking-tight ${aliado.colorTheme.bg} ${aliado.colorTheme.text} ${aliado.colorTheme.border}`}>
+                            <div className={`w-10 h-10 shrink-0 border flex items-center justify-center font-black text-xs rounded-sm tracking-tight ${aliado.colorTheme.bg} ${aliado.colorTheme.text} ${aliado.colorTheme.border}`}>
                               {aliado.sigla}
                             </div>
                             <div className="overflow-hidden">
@@ -613,10 +632,10 @@ export function ConveniosInterbibliotecarios() {
                                 {aliado.nombre}
                               </h4>
                               <div className="flex items-center gap-1.5 mt-1">
-                                <span className="text-[8px] font-black px-1.5 py-0.5 bg-brand-light text-brand-gray border border-brand-border uppercase tracking-wide rounded-sm shrink-0">
+                                <span className="text-xs font-black px-1.5 py-0.5 bg-brand-light text-brand-gray border border-brand-border uppercase tracking-wide rounded-sm shrink-0">
                                   {aliado.tipo}
                                 </span>
-                                <span className="text-[8px] text-gray-400 font-medium truncate flex items-center gap-0.5">
+                                <span className="text-xs text-gray-500 font-medium truncate flex items-center gap-0.5">
                                   <MapPin className="w-2.5 h-2.5 shrink-0" />
                                   {aliado.ubicacion.split(',')[0]}
                                 </span>
@@ -626,19 +645,19 @@ export function ConveniosInterbibliotecarios() {
                         ))}
                       </div>
                     ) : (
-                      <div className="py-12 text-center text-gray-400">
+                      <div className="py-12 text-center text-gray-500">
                         <div className="w-12 h-12 rounded-full bg-brand-light flex items-center justify-center mx-auto mb-3">
                           <Building className="w-6 h-6 text-gray-300" />
                         </div>
                         <p className="text-xs font-bold text-brand-gray">No se encontraron instituciones aliadas</p>
-                        <p className="text-[10px] text-gray-400 mt-1">Intenta con otra palabra clave o selecciona otra categoría.</p>
+                        <p className="text-xs text-gray-500 mt-1">Intenta con otra palabra clave o selecciona otra categoría.</p>
                       </div>
                     )}
                   </div>
                 </div>
 
                 {/* Right Side: Detailed View */}
-                <div className={`w-full md:w-2/5 bg-brand-light p-4 sm:p-6 overflow-y-auto flex flex-col justify-between border-t md:border-t-0 md:border-l border-brand-border ${!selectedAliado ? 'hidden md:flex md:items-center md:justify-center text-center text-gray-400' : 'flex bg-white'}`}>
+                <div className={`w-full md:w-2/5 bg-brand-light p-4 sm:p-6 overflow-y-auto flex flex-col justify-between border-t md:border-t-0 md:border-l border-brand-border ${!selectedAliado ? 'hidden md:flex md:items-center md:justify-center text-center text-gray-500' : 'flex bg-white'}`}>
                   {selectedAliado ? (
                     <div className="space-y-6">
                       <button 
@@ -650,7 +669,7 @@ export function ConveniosInterbibliotecarios() {
 
                       <div className="space-y-4">
                         <div>
-                          <span className="text-[8px] font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10 rounded-sm">
+                          <span className="text-xs font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10 rounded-sm">
                             {selectedAliado.tipoLabel}
                           </span>
                         </div>
@@ -663,7 +682,7 @@ export function ConveniosInterbibliotecarios() {
                             <h3 className="text-sm font-black text-brand-gray tracking-tight leading-snug">
                               {selectedAliado.nombre}
                             </h3>
-                            <p className="text-[10px] text-gray-400 font-medium flex items-center gap-1 mt-0.5">
+                            <p className="text-xs text-gray-500 font-medium flex items-center gap-1 mt-0.5">
                               <MapPin className="w-3 h-3 text-brand-blue shrink-0" />
                               {selectedAliado.ubicacion}
                             </p>
@@ -673,7 +692,7 @@ export function ConveniosInterbibliotecarios() {
 
                       <div className="pt-4 border-t border-brand-border space-y-4">
                         <div>
-                          <h5 className="text-[9px] font-black uppercase tracking-wider text-brand-yellow mb-1.5 flex items-center gap-1">
+                          <h5 className="text-xs font-black uppercase tracking-wider text-brand-yellow mb-1.5 flex items-center gap-1">
                             Cobertura y Alcance del Convenio:
                           </h5>
                           <p className="text-xs text-brand-gray leading-relaxed font-semibold bg-brand-light/40 p-3.5 border border-brand-border rounded-sm">
@@ -682,7 +701,7 @@ export function ConveniosInterbibliotecarios() {
                         </div>
 
                         <div>
-                          <h5 className="text-[9px] font-black uppercase tracking-wider text-brand-yellow mb-2">Requisitos para solicitar el préstamo:</h5>
+                          <h5 className="text-xs font-black uppercase tracking-wider text-brand-yellow mb-2">Requisitos para solicitar el préstamo:</h5>
                           <ul className="space-y-2">
                             {selectedAliado.requisitos.map((req, i) => (
                               <li key={i} className="flex gap-2 items-start text-xs text-gray-500 leading-relaxed font-semibold">
@@ -694,7 +713,7 @@ export function ConveniosInterbibliotecarios() {
                         </div>
                       </div>
 
-                      <div className="pt-4 border-t border-brand-border text-[9px] text-gray-400 font-medium leading-normal">
+                      <div className="pt-4 border-t border-brand-border text-xs text-gray-500 font-medium leading-normal">
                         * De conformidad con el reglamento general de conmutación de la Universidad Icesi, debes estar completamente a paz y salvo con la biblioteca Icesi al momento de presentarse.
                       </div>
                     </div>
@@ -704,7 +723,7 @@ export function ConveniosInterbibliotecarios() {
                         <Building className="w-7 h-7" />
                       </div>
                       <h4 className="font-bold text-xs text-brand-gray">Elige una Entidad</h4>
-                      <p className="text-[11px] text-gray-500 leading-normal">
+                      <p className="text-xs text-gray-500 leading-normal">
                         Haz clic sobre cualquier institución de la lista para ver la cobertura específica, requisitos vigentes y condiciones del servicio de préstamo.
                       </p>
                     </div>
@@ -714,7 +733,7 @@ export function ConveniosInterbibliotecarios() {
 
               {/* Modal Footer */}
               <div className="p-4 border-t border-brand-border bg-brand-light flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-center sm:text-left shrink-0">
-                <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest">
+                <span className="text-xs font-black text-gray-500 uppercase tracking-widest">
                   Convenios Oficiales de la Biblioteca Francisco de Paula Santander ({ALL_ALIADOS.length} Entidades)
                 </span>
                 <button 
@@ -723,7 +742,7 @@ export function ConveniosInterbibliotecarios() {
                     setIsModalOpen(false);
                     setSelectedAliado(null);
                   }}
-                  className="wireframe-button-primary bg-brand-gray text-white text-[9px] font-black uppercase tracking-widest py-2 px-6 self-center sm:self-auto border-none hover:bg-brand-blue rounded-sm"
+                  className="wireframe-button-primary bg-brand-gray text-white text-xs font-black uppercase tracking-widest py-2 px-6 self-center sm:self-auto border-none hover:bg-brand-blue rounded-sm"
                 >
                   Cerrar Directorio
                 </button>

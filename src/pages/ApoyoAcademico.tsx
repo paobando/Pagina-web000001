@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { GraduationCap, FileSearch, ShieldCheck, ShoppingCart, FileText, Globe, ArrowRight, Mail, Phone, Clock, CheckCircle, Calendar, User, Search, BookOpen, Video, MapPin, Award, Filter, HelpCircle, Check, ArrowLeft, Users, ExternalLink, X } from 'lucide-react';
-import { PageHeader, WireframeCard, ServiceSLA } from '../components/UI';
+import { PageHeader, WireframeCard, ServiceSLA, HubHighlights } from '../components/UI';
 import { Link } from 'react-router-dom';
 
 export function FormacionInvestigacion() {
@@ -39,6 +39,8 @@ export function FormacionInvestigacion() {
         description="Acompañamos a estudiantes, docentes e investigadores en el fortalecimiento de competencias informacionales y análisis de impacto científico."
         breadcrumbs={[{ label: 'Formación e investigación' }]}
       />
+
+      <HubHighlights popular={{ title: 'Asesoría en normas APA', note: 'Agenda 30 minutos con un bibliotecólogo.', path: '/formacion-y-asesoria' }} pillar="investigacion" />
       
       <section className="wireframe-section">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -52,7 +54,7 @@ export function FormacionInvestigacion() {
 
       <section className="bg-brand-light py-20 border-t border-brand-border">
         <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
-          <span className="text-brand-blue font-black text-[10px] uppercase tracking-[0.4em] mb-2 block">Acompañamiento docente</span>
+          <span className="text-brand-blue font-black text-xs uppercase tracking-[0.4em] mb-2 block">Acompañamiento docente</span>
           <h2 className="text-3xl font-black text-brand-gray mb-6 tracking-tight">¿Eres profesor o investigador?</h2>
           <p className="text-gray-500 leading-relaxed mb-10 max-w-2xl mx-auto">
             Ofrecemos servicios diseñados específicamente para acompañar tus programas de docencia, elaboración de sílabos, vigilancia tecnológica y producción científica.
@@ -1204,7 +1206,7 @@ export function VigilanciaEstrategica() {
               ].map((item, i) => (
                 <div key={i} className="p-6 border border-brand-border bg-brand-light">
                   <h4 className="font-bold text-brand-gray mb-2">{item.title}</h4>
-                  <p className="text-xs text-gray-400">{item.desc}</p>
+                  <p className="text-xs text-gray-500">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -1212,16 +1214,16 @@ export function VigilanciaEstrategica() {
 
           <div className="bg-brand-gray text-white p-10 rounded-sm">
             <h3 className="text-xl font-bold mb-8">Solicitud de informe</h3>
-            <p className="text-sm text-gray-400 mb-8 leading-relaxed">
+            <p className="text-sm text-gray-500 mb-8 leading-relaxed">
               Este servicio está dirigido principalmente a directores de programas, grupos de investigación y líderes de proyectos institucionales.
             </p>
             <form className="space-y-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Facultad / Unidad</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Facultad / Unidad</label>
                 <input type="text" className="w-full bg-white/5 border border-white/10 p-3 text-sm focus:outline-none focus:border-brand-yellow transition-colors" />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Tema o área de interés</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Tema o área de interés</label>
                 <textarea className="w-full bg-white/5 border border-white/10 p-3 text-sm focus:outline-none focus:border-brand-yellow transition-colors h-32"></textarea>
               </div>
               <button className="wireframe-button-primary w-full py-4 text-xs">Enviar solicitud de análisis</button>
@@ -1232,7 +1234,7 @@ export function VigilanciaEstrategica() {
         <div className="bg-brand-light p-12 border border-brand-border flex flex-col items-center text-center mb-12">
           <FileSearch className="w-12 h-12 text-brand-blue mb-6" />
           <h3 className="text-2xl font-bold mb-4">Reportes de Vigilancia</h3>
-          <p className="text-gray-400 text-sm max-w-2xl mb-8">
+          <p className="text-gray-500 text-sm max-w-2xl mb-8">
             Consulta los últimos informes públicos sobre tendencias globales en educación superior, tecnología y bibliometría producidos por nuestro equipo.
           </p>
           <Link to="/recursos-de-informacion" className="text-brand-blue font-bold text-sm uppercase tracking-widest flex items-center gap-2 hover:translate-x-1 transition-transform">Ir al repositorio de informes <ArrowRight className="w-4 h-4" /></Link>
@@ -1285,7 +1287,7 @@ export function CompraMaterial() {
             
             <div className="p-8 border-2 border-dashed border-brand-border rounded-xl">
               <h3 className="text-lg font-bold mb-4">¿Ya revisaste el catálogo?</h3>
-              <p className="text-sm text-gray-400 mb-6">Antes de solicitar una compra, por favor verifica que el material no se encuentre ya disponible en nuestras colecciones físicas o digitales.</p>
+              <p className="text-sm text-gray-500 mb-6">Antes de solicitar una compra, por favor verifica que el material no se encuentre ya disponible en nuestras colecciones físicas o digitales.</p>
               <Link to="/catalogo-publico" className="bg-black text-white hover:bg-neutral-800 font-bold px-6 py-3 rounded-lg w-full text-xs text-center block transition-colors">
                 Abrir catálogo público (EDS)
               </Link>
@@ -1297,19 +1299,19 @@ export function CompraMaterial() {
               <h2 className="text-2xl font-black text-brand-gray mb-10 tracking-tight">Formulario de sugerencia</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Título del recurso *</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Título del recurso *</label>
                   <input type="text" className="wireframe-input py-3" placeholder="Nombre completo de la obra" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Autor(es) / Editor</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Autor(es) / Editor</label>
                   <input type="text" className="wireframe-input py-3" placeholder="Apellidos, Nombres" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">ISBN / ISSN</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">ISBN / ISSN</label>
                   <input type="text" className="wireframe-input py-3" placeholder="978-..." />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Formato preferido</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Formato preferido</label>
                   <select className="wireframe-input py-3">
                     <option>Digital (E-book)</option>
                     <option>Físico (Impreso)</option>
@@ -1318,7 +1320,7 @@ export function CompraMaterial() {
                 </div>
               </div>
               <div className="space-y-2 mb-10">
-                <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Justificación académica o curso asociado</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Justificación académica o curso asociado</label>
                 <textarea className="wireframe-input py-3 h-32" placeholder="Indica el curso, programa académico o línea de investigación donde se requiere..."></textarea>
               </div>
               <div className="flex justify-end pt-6 border-t border-brand-border">
@@ -1386,7 +1388,7 @@ export function CheckBit() {
                 </div>
                 <div>
                   <h4 className="font-bold mb-1">Integridad</h4>
-                  <p className="text-xs text-gray-400">Promueve la honestidad académica en la producción de textos.</p>
+                  <p className="text-xs text-gray-500">Promueve la honestidad académica en la producción de textos.</p>
                 </div>
               </div>
               <div className="flex gap-4">
@@ -1395,7 +1397,7 @@ export function CheckBit() {
                 </div>
                 <div>
                   <h4 className="font-bold mb-1">Verificación</h4>
-                  <p className="text-xs text-gray-400">Identifica posibles omisiones en la citación de fuentes.</p>
+                  <p className="text-xs text-gray-500">Identifica posibles omisiones en la citación de fuentes.</p>
                 </div>
               </div>
             </div>

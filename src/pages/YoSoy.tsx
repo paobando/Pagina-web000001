@@ -161,7 +161,7 @@ export function GraduadoDashboard() {
 
   const graduadoSLA = [
     { compromiso: 'Activación y validación de afiliación de egresado en sistema de biblioteca', tiempo: '24 horas hábiles', canal: 'Oficina de Egresados al validar estatus' },
-    { compromiso: 'Préstamo físico de colecciones impresas nacionales en mostrador', tiempo: 'Menos de 5 minutos', canal: 'Mostrador de Circulación (Piso 1)' },
+    { compromiso: 'Préstamo físico de colecciones impresas nacionales en mostrador', tiempo: 'Menos de 5 minutos', canal: 'Puesto de préstamo y devolución (Piso 2)' },
     { compromiso: 'Soporte de consulta en línea y localización de producción científica propia', tiempo: '48 horas hábiles', canal: 'biblioteca@icesi.edu.co' },
   ];
 
@@ -218,7 +218,7 @@ export function GraduadoDashboard() {
                 </li>
                 <li className="flex gap-3 text-xs">
                   <span className="font-black text-brand-blue">02.</span>
-                  <span className="text-brand-gray font-medium">Acércate al Mostrador de Circulación de la Biblioteca en tu primera visita para activar el servicio de préstamo.</span>
+                  <span className="text-brand-gray font-medium">Acércate al puesto de préstamo y devolución en el segundo piso en tu primera visita para activar el servicio de préstamo.</span>
                 </li>
                 <li className="flex gap-3 text-xs">
                   <span className="font-black text-brand-blue">03.</span>

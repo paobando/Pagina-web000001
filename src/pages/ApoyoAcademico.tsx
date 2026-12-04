@@ -105,7 +105,7 @@ const CAPACITACIONES = [
     type: 'biblioteca',
     date: '21 Mayo, 2026',
     time: '03:00 PM - 04:30 PM',
-    location: 'Sala de Cómputo (Piso 3 - Biblioteca)',
+    location: 'Sala de cómputo · Sala General (Piso 2 - Biblioteca)',
     speaker: 'Andrés Felipe Solarte (Formador)',
     desc: 'Sincroniza tus referencias, organiza colecciones, crea grupos de colaboración y genera citas automáticas en tus documentos de texto.',
   },

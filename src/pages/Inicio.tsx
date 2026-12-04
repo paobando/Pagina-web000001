@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { SectionReveal } from '../components/UI';
 import BookSlider, { BookCover, findBook } from '../components/BookSlider';
 import PisosExplorer from '../components/PisosExplorer';
-import { type Pillar, WEEKDAYS, MONTHS, cap, daysFromNow, openStatus, WEEK_EVENTS, WEEK_COUNT } from '../constants/agenda';
+import { type Pillar, WEEKDAYS, MONTHS, cap, daysFromNow, WEEK_EVENTS, WEEK_COUNT } from '../constants/agenda';
 
 // Identidad "Biblioteca · Territorio de saberes" (trazos extraídos del documento de marca)
 import ilustracionTerritorio from '../assets/territorio/territorio.svg';
@@ -142,7 +142,6 @@ export default function Inicio() {
     { id: 2, title: 'Horarios especiales por temporada de exámenes', daysAgo: 9, category: 'Servicios', excerpt: 'Ampliamos el horario nocturno para el cierre de semestre.' },
   ];
 
-  const status = openStatus(new Date());
   const [featured, ...rest] = WEEK_EVENTS;
   const nextEvent = rest[0];
   const nextDate = daysFromNow(nextEvent.offset);
@@ -244,10 +243,6 @@ export default function Inicio() {
               </button>
             </form>
           </motion.div>
-          <p className="mt-4 inline-flex items-center gap-2 text-sm text-brand-gray" aria-live="polite">
-            <span className={`w-2 h-2 rounded-full ${status.open ? 'bg-tierra' : 'bg-brand-muted'}`} aria-hidden="true" />
-            {status.text}
-          </p>
           </div>
           <div className="hidden lg:block lg:col-span-5" aria-hidden="true">
             <img src={ilustracionTerritorio} alt="" className="w-full max-w-[440px] ml-auto opacity-35" />
@@ -262,7 +257,7 @@ export default function Inicio() {
             <div>
               <Eyebrow>Lo esencial</Eyebrow>
               <h2 className="section-title">
-                Consulta, reserva y <span className="text-brand-purple">fórmate</span>
+                Encuentra, reserva y <span className="text-brand-purple">aprende</span>
               </h2>
             </div>
             <Link to="/servicios-y-prestamos" className="shrink-0 inline-flex items-center gap-1 text-base text-black hover:text-brand-blue transition-colors">

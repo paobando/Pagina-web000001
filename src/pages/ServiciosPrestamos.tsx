@@ -3,6 +3,7 @@ import { Calendar, Book, Smartphone, Globe, Music, Info, ArrowRight, CheckCircle
 import { PageHeader, WireframeCard, ServiceSLA, HubHighlights } from '../components/UI';
 import { Link } from 'react-router-dom';
 import { daysFromNow, WEEKDAYS, MONTHS, cap } from '../constants/agenda';
+import CulturaInteractiva from '../components/CulturaInteractiva';
 
 export function ServiciosPrestamos() {
   const services = [
@@ -112,7 +113,7 @@ export function ServiciosPrestamos() {
 export function ReservaSalas() {
   const salasSLA = [
     { compromiso: 'Aprobación y confirmación de la reserva', tiempo: 'Inmediata', canal: 'Sistema de Reservas' },
-    { compromiso: 'Entrega física de llaves y cables', tiempo: 'Menos de 3 minutos', canal: 'Mostrador de Circulación (Piso 1)' },
+    { compromiso: 'Entrega física de llaves y cables', tiempo: 'Menos de 3 minutos', canal: 'Puesto de préstamo y devolución (Piso 2)' },
     { compromiso: 'Margen de tolerancia antes de liberar la sala', tiempo: '15 minutos máximo', canal: 'Reserva automática en recepción' },
   ];
 
@@ -209,7 +210,7 @@ export function ReservaSalas() {
                   </div>
                   <div>
                     <h4 className="font-bold text-sm text-brand-gray">Punto de atención</h4>
-                    <p className="text-xs text-gray-500 mt-1">Dirígete al Mostrador de Circulación del Primer Piso con tu grupo de estudio.</p>
+                    <p className="text-xs text-gray-500 mt-1">Dirígete al puesto de préstamo y devolución del segundo piso con tu grupo de estudio.</p>
                   </div>
                 </div>
 
@@ -313,7 +314,7 @@ export function ReservaSalas() {
               </div>
               <h4 className="font-bold text-sm text-brand-gray mb-2">Punto de Entrega</h4>
               <p className="text-xs text-gray-500 leading-relaxed">
-                Las llaves de las salas, los marcadores y los controles remotos de los televisores deben solicitarse directamente en el <b>Mostrador de Servicios del Primer Piso</b> y deben retornarse exactamente en el mismo punto de atención.
+                Las llaves de las salas, los marcadores y los controles remotos de los televisores deben solicitarse directamente en el <b>Puesto de préstamo y devolución del segundo piso</b> y deben retornarse exactamente en el mismo punto de atención.
               </p>
             </div>
           </div>
@@ -334,7 +335,7 @@ export function ReservaSalas() {
 
 export function PrestamoRecursosMoviles() {
   const recursosMovilesSLA = [
-    { compromiso: 'Entrega física de portátiles y accesorios en mostrador', tiempo: 'Menos de 5 minutos', canal: 'Mostrador de Servicios (Piso 1)' },
+    { compromiso: 'Entrega física de portátiles y accesorios en mostrador', tiempo: 'Menos de 5 minutos', canal: 'Puesto de préstamo y devolución (Piso 2)' },
     { compromiso: 'Revisión técnica de integridad y carga del equipo', tiempo: '3 minutos o menos', canal: 'Control con el auxiliar en mostrador' },
     { compromiso: 'Reposición intermedia del equipo por fallas técnicas', tiempo: 'Menos de 10 minutos', canal: 'Sujeto a disponibilidad física en stock' },
   ];
@@ -369,8 +370,8 @@ export function PrestamoRecursosMoviles() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                   <div className="border-l-4 border-brand-blue pl-4">
                     <span className="block text-xs uppercase font-bold text-gray-500">Punto Físico</span>
-                    <span className="font-bold text-sm text-brand-gray">Mostrador de Circulación (Piso 1)</span>
-                    <p className="text-xs text-gray-500 mt-1">Ubicado justo al lado del acceso principal.</p>
+                    <span className="font-bold text-sm text-brand-gray">Puesto de préstamo y devolución (Piso 2)</span>
+                    <p className="text-xs text-gray-500 mt-1">Préstamo y devolución de libros, equipos de cómputo y diademas.</p>
                   </div>
                   <div className="border-l-4 border-brand-blue pl-4">
                     <span className="block text-xs uppercase font-bold text-gray-500">Horario de Entrega</span>
@@ -522,7 +523,7 @@ function nextWeekday(dow: number) {
 /** Recomendados de los clubes. Títulos reales; quién recomienda es contenido de ejemplo. */
 const COLLECTION_PICKS = [
   { kind: 'Libro', title: 'Distancia de rescate', meta: 'Samanta Schweblin · 2014', by: 'Club de lectura', color: '#1F7A45', path: '/catalogo-publico' },
-  { kind: 'Vinilo', title: 'La candela viva', meta: 'Totó la Momposina · 1993', by: 'Sala de vinilos', color: '#B83A10', path: '/tocadiscos' },
+  { kind: 'Vinilo', title: 'La candela viva', meta: 'Totó la Momposina · 1993', by: 'Sala de música', color: '#B83A10', path: '/tocadiscos' },
   { kind: 'Película', title: 'El abrazo de la serpiente', meta: 'Ciro Guerra · 2015', by: 'Club de cine', color: '#3F3F46', path: '/repositorio-audiovisual' },
 ];
 
@@ -564,7 +565,7 @@ export function CulturaCreatividad() {
       weekday: 4,
       now: 'Estamos leyendo "Distancia de rescate", de Samanta Schweblin',
       schedule: 'Jueves cada 15 días · 4:00 p.m.',
-      location: 'Piso 1 · Terraza cultural',
+      location: 'Piso 1 · Hall de biblioteca',
       coordinator: 'Juanita Osorio · Fomento Lector',
       currentCycle: 'Voces latinoamericanas: Schweblin, Enríquez y Ospina',
       description: 'Encuentros para leer, debatir y compartir perspectivas sobre narrativa, poesía, cómic y ensayo.',
@@ -582,7 +583,7 @@ export function CulturaCreatividad() {
       weekday: 2,
       now: 'Estamos bordando un mural de flora del campus',
       schedule: 'Martes · 3:00 p.m. - 5:00 p.m.',
-      location: 'Piso 1 · Espacio maker',
+      location: 'Piso 2 · Laboratorio United Way',
       coordinator: 'Prof. Marcela Rendón & Colectivo Textil',
       currentCycle: 'Bordado botánico, remiendo consciente y mural de flora del campus',
       description: 'Pausa creativa y trabajo táctil: puntadas tradicionales, tejido e intervención de prendas en comunidad.',
@@ -600,7 +601,7 @@ export function CulturaCreatividad() {
       weekday: 3,
       now: 'Esta semana: torneo de ajedrez rápido',
       schedule: 'Miércoles · 4:30 p.m. - 7:00 p.m.',
-      location: 'Piso 3 · Sala de co-creación',
+      location: 'Piso 2 · Salas de estudio',
       coordinator: 'Santiago Mera · Comunidad Lúdica',
       currentCycle: 'Eurogames, ajedrez rápido y campañas de rol (35+ juegos disponibles)',
       description: 'Tardes para desconectarse de las pantallas y ejercitar el pensamiento estratégico y cooperativo.',
@@ -618,7 +619,7 @@ export function CulturaCreatividad() {
       weekday: 5,
       now: 'Ciclo de cine latinoamericano y documental',
       schedule: 'Viernes · 4:00 p.m. - 6:30 p.m.',
-      location: 'Piso 1 · Auditorio 1',
+      location: 'Piso 3 · Salas de video',
       coordinator: 'Carlos Andrés Gómez · Colectivo Cinéfilo',
       currentCycle: 'Cine latinoamericano y documental · Próxima: "El abrazo de la serpiente"',
       description: 'Proyecciones en alta definición seguidas de un diálogo abierto sobre guión, fotografía y contexto.',
@@ -636,7 +637,7 @@ export function CulturaCreatividad() {
       weekday: 1,
       now: 'Dibujamos las aves del campus en acuarela',
       schedule: 'Lunes · 3:30 p.m. - 5:30 p.m.',
-      location: 'Piso 2 · Balcón panorámico',
+      location: 'Piso 1 · Hall de biblioteca',
       coordinator: 'Laura Camila Rivera · Ilustradora',
       currentCycle: 'Urban sketching del campus, figura rápida y aves del campus en acuarela',
       description: 'Taller libre para soltar la mano y explorar el trazo, la luz y el boceto, sin importar tu nivel.',
@@ -651,7 +652,7 @@ export function CulturaCreatividad() {
       title: 'Exposición patrimonial: "Cartografías y memoria visual de Cali y el Valle"',
       category: 'Exposiciones',
       time: 'Todo el mes, en horario de biblioteca',
-      location: 'Piso 1 · Hall central',
+      location: 'Piso 1 · Hall de biblioteca',
       desc: 'Muestra cartográfica, documentos históricos y archivo fotográfico sobre la transformación de nuestra región.',
       spots: 'Acceso libre',
       highlight: true,
@@ -662,7 +663,7 @@ export function CulturaCreatividad() {
       title: 'Audición analógica guiada: 50 años de "The Dark Side of the Moon"',
       category: 'Música',
       time: '5:00 p.m. - 6:30 p.m.',
-      location: 'Piso 3 · Sala de vinilos',
+      location: 'Piso 3 · Sala de música',
       desc: 'Escucha completa en tornamesas de alta fidelidad con comentarios sobre innovación sonora y masterización.',
       spots: '22 cupos',
       highlight: false,
@@ -673,7 +674,7 @@ export function CulturaCreatividad() {
       title: 'Taller práctico de encuadernación artesanal japonesa (Watoji)',
       category: 'Talleres',
       time: '3:00 p.m. - 5:30 p.m.',
-      location: 'Piso 1 · Laboratorio de preservación',
+      location: 'Piso 1 · Sala Patrimonial',
       desc: 'Aprende las 4 costuras tradicionales japonesas para armar tus propias bitácoras. Materiales incluidos.',
       spots: '18 cupos',
       highlight: false,
@@ -684,7 +685,7 @@ export function CulturaCreatividad() {
       title: 'Cineforo especial: "El abrazo de la serpiente" + Conversatorio',
       category: 'Cineforo',
       time: '4:00 p.m. - 7:00 p.m.',
-      location: 'Piso 1 · Auditorio 1',
+      location: 'Piso 3 · Salas de video',
       desc: 'Proyección de la cinta colombiana seguida de un panel con docentes de Antropología y Humanidades.',
       spots: '90 cupos',
       highlight: true,
@@ -695,7 +696,7 @@ export function CulturaCreatividad() {
       title: 'Conversatorio: "El libro en la era de los algoritmos: ¿cómo leemos hoy?"',
       category: 'Conversatorios',
       time: '10:30 a.m. - 12:00 m.',
-      location: 'Piso 2 · Sala de lectura creativa',
+      location: 'Piso 2 · Colección de libros',
       desc: 'Diálogo abierto sobre el libro impreso, el audiolibro y la lectura actual con editores independientes.',
       spots: 'Entrada libre',
       highlight: false,
@@ -787,6 +788,9 @@ export function CulturaCreatividad() {
           </div>
         </div>
 
+        {/* 1.5 · Experiencia interactiva: Plan para tu hueco libre + Votación de programación */}
+        <CulturaInteractiva />
+
         {/* 2 · Clubes: los 5 a la vista + una tarjeta para proponer el sexto */}
         <div className="mb-16">
           <div className="flex items-end justify-between gap-4 mb-6">
@@ -836,7 +840,7 @@ export function CulturaCreatividad() {
               <div className="space-y-2">
                 <Plus className="w-6 h-6 text-tierra-ink" />
                 <h3 className="text-lg font-bold text-brand-gray">¿Falta tu club?</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">Propón un club, un taller o una exposición. Te prestamos el hall, el auditorio o una sala, y te respondemos en 5 días hábiles.</p>
+                <p className="text-sm text-gray-600 leading-relaxed">Propón un club, un taller o una exposición. Te prestamos el hall o una sala de estudio, y te respondemos en 5 días hábiles.</p>
               </div>
               <button type="button" onClick={() => setProposalModal(true)} className="self-start h-9 px-4 border border-black text-sm font-bold hover:bg-black hover:text-white transition-colors cursor-pointer">
                 Proponer
@@ -1237,7 +1241,7 @@ export function Tocadiscos() {
 
 export function PrestamoMaterial() {
   const prestamoMaterialSLA = [
-    { compromiso: 'Entrega en mostrador de libros de estantería general', tiempo: 'Menos de 5 minutos', canal: 'Mostrador de Circulación (Piso 1)' },
+    { compromiso: 'Entrega en mostrador de libros de estantería general', tiempo: 'Menos de 5 minutos', canal: 'Puesto de préstamo y devolución (Piso 2)' },
     { compromiso: 'Procesamiento de renovación automática de ejemplares', tiempo: 'Inmediata', canal: 'Sistema "Mi Cuenta" en línea (24/7)' },
     { compromiso: 'Paz y salvo o levantamiento de observaciones por multas', tiempo: '24 horas hábiles tras radicar pago', canal: 'biblioteca@icesi.edu.co' },
   ];

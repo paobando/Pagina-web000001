@@ -125,7 +125,7 @@ export function PageHeader({ title, description, breadcrumbs, element }: { title
 
 /**
  * Cierre de las páginas internas: acceso directo a los tres grandes ejes de la biblioteca
- * (Investigación, Creatividad y Cultura) con su piso, descripción clara y enlace principal.
+ * (Conocimiento, Creatividad y Cultura) con su piso, descripción clara y enlace principal.
  */
 export function TerritorioRecorrido() {
   const { pathname } = useLocation();
@@ -139,7 +139,7 @@ export function TerritorioRecorrido() {
   }[] = [
     {
       key: 'aire',
-      title: 'Investigación y conocimiento',
+      title: 'Conocimiento e investigación',
       subtitle: `Piso ${ELEMENTOS.aire.piso} · Recursos e información`,
       description: 'Catálogo, bases de datos, repositorios y asesorías académicas.',
       path: '/recursos-de-informacion',

@@ -20,7 +20,7 @@ export function relativeDay(offset: number) {
   return offset < 7 && dow(d) > dow(new Date()) ? 'Esta semana' : 'Próxima semana';
 }
 
-export const PILLAR_LABEL: Record<Pillar, string> = { investigacion: 'Investigación', creatividad: 'Creatividad', cultura: 'Cultura' };
+export const PILLAR_LABEL: Record<Pillar, string> = { investigacion: 'Conocimiento', creatividad: 'Creatividad', cultura: 'Cultura' };
 
 export interface EventType {
   id: number;
@@ -345,7 +345,7 @@ export default function Agenda() {
              <div className="p-8 border border-brand-border bg-brand-light">
                <h3 className="text-xs font-black uppercase tracking-widest text-gray-500 mb-6 font-sans">Filtrar eventos</h3>
                <div className="space-y-3">
-                 {['Todos', 'Investigación', 'Creatividad', 'Cultura', 'Virtual'].map(f => (
+                 {['Todos', 'Conocimiento', 'Creatividad', 'Cultura', 'Virtual'].map(f => (
                    <label key={f} className="flex items-center gap-3 cursor-pointer group">
                      <div className="w-4 h-4 border border-brand-border group-hover:border-brand-blue transition-colors"></div>
                      <span className="text-xs font-bold text-brand-gray group-hover:text-brand-blue">{f}</span>

@@ -43,7 +43,7 @@ const ARTICLE = {
 
 /** Cada pilar vive en un piso; su color viene del elemento de ese piso. */
 const PILLARS: Record<Pillar, { label: string; bar: string; dot: string; chipDark: string; symbol: string }> = {
-  investigacion: { label: 'Investigación', bar: 'bg-aire', dot: 'bg-aire ring-1 ring-black/20', chipDark: 'bg-aire/15 text-aire', symbol: simboloAire },
+  investigacion: { label: 'Conocimiento', bar: 'bg-aire', dot: 'bg-aire ring-1 ring-black/20', chipDark: 'bg-aire/15 text-aire', symbol: simboloAire },
   creatividad: { label: 'Creatividad', bar: 'bg-agua', dot: 'bg-agua', chipDark: 'bg-agua/30 text-[#B4B8F0]', symbol: simboloAgua },
   cultura: { label: 'Cultura', bar: 'bg-tierra', dot: 'bg-tierra', chipDark: 'bg-tierra/15 text-tierra', symbol: simboloTierra },
 };
@@ -170,7 +170,7 @@ export default function Inicio() {
               ¿Qué quieres encontrar hoy?
             </h1>
             <p className="text-lg md:text-xl font-extralight leading-[1.4] text-brand-gray max-w-xl mb-8">
-              <span className="underline decoration-brand-yellow decoration-2 underline-offset-[6px]">Investigación</span>,{' '}
+              <span className="underline decoration-brand-yellow decoration-2 underline-offset-[6px]">Conocimiento</span>,{' '}
               <span className="underline decoration-tierra decoration-2 underline-offset-[6px]">cultura</span> y{' '}
               <span className="underline decoration-agua decoration-2 underline-offset-[6px]">creatividad</span>, abiertas a todos.
             </p>

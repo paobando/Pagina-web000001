@@ -411,7 +411,7 @@ export function Footer() {
               <span className="text-white text-xl font-extralight leading-tight">Territorio de saberes</span>
             </div>
             <p className="text-white/90 text-xs sm:text-sm leading-relaxed max-w-sm">
-              Un territorio de saberes para la investigación, la cultura y la creatividad, abierto a la comunidad Icesi y a quien nos visite.
+              Un territorio de saberes para el conocimiento, la cultura y la creatividad, abierto a la comunidad Icesi y a quien nos visite.
             </p>
             <div className="flex items-center gap-3 pt-1">
               <span className="text-xs font-bold uppercase tracking-widest text-white/70">Síguenos:</span>

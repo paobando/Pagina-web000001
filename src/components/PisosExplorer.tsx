@@ -46,7 +46,7 @@ const ic = 'w-5 h-5';
 
 const FLOORS: Floor[] = [
   {
-    n: 3, element: 'Aire', pillar: 'Investigación', room: 'Sala Colibrí',
+    n: 3, element: 'Aire', pillar: 'Conocimiento', room: 'Sala Colibrí',
     phrase: 'Las ideas no tienen límites; vuelan, despiertan preguntas y nos llevan a explorar nuevos mundos.',
     symbol: simboloAire, animal: colibri, edge: 'bg-aire', illus: 'bg-aire', art: colibriAzul, chip: 'bg-aire text-aire-deep', ink: 'text-aire-ink',
     ambience: { level: 1, label: 'Silencio y concentración', short: 'Silencio' },
@@ -111,166 +111,274 @@ export default function PisosExplorer({ today, eyebrow }: { today?: string | nul
   const AmbienceIcon = AMBIENCE_ICON[floor.ambience.level];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-      {/* Columna izquierda: relato + selector de pisos (corte del edificio) */}
-      <div className="lg:col-span-4 flex flex-col gap-6">
-        {eyebrow}
-        <h2 className="section-title -mt-6 lg:!text-[44px]">Explora la biblioteca <span className="text-agua">por pisos</span></h2>
-        <p className="text-base leading-[1.45] text-brand-gray/80">
-          Tres pisos, tres elementos. Dinos qué quieres hacer y te llevamos al piso indicado.
-        </p>
-
+    <div className="max-w-7xl mx-auto px-4 md:px-8">
+      {/* Cabecera de ancho completo alineada con el ritmo de la página */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <p className="text-sm font-bold text-brand-gray mb-2">¿Qué quieres hacer?</p>
-          <div className="flex gap-2 overflow-x-auto lg:flex-wrap lg:overflow-visible -mx-4 px-4 lg:mx-0 lg:px-0 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Qué quieres hacer">
-            {INTENTS.map((it) => {
-              const on = intent?.label === it.label;
-              return (
-                <button
-                  key={it.label}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => chooseIntent(it)}
-                  className={`shrink-0 h-9 px-3.5 rounded-full text-sm font-bold border transition-colors cursor-pointer ${on ? 'bg-brand-gray text-white border-brand-gray' : 'bg-white text-brand-gray border-brand-border hover:border-brand-gray'}`}
-                >
-                  {it.label}
-                </button>
-              );
-            })}
-          </div>
+          {eyebrow}
+          <h2 className="section-title">
+            Explora la biblioteca <span className="text-agua">por pisos</span>
+          </h2>
+          <p className="text-base leading-[1.45] text-brand-gray/80 mt-2 max-w-2xl">
+            Tres pisos, tres elementos. Dinos qué quieres hacer o elige un nivel para ver sus espacios.
+          </p>
         </div>
 
-        <div className="relative pl-4" role="tablist" aria-label="Pisos de la biblioteca">
-          {/* Fuego: atraviesa los tres pisos */}
-          <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-fuego" aria-hidden="true" />
-          <div className="grid grid-cols-3 lg:grid-cols-1 gap-2">
-            {FLOORS.map((f) => {
-              const on = f.n === active;
-              return (
-                <button
-                  key={f.n}
-                  type="button"
-                  role="tab"
-                  id={`piso-tab-${f.n}`}
-                  aria-selected={on}
-                  aria-controls="piso-panel"
-                  onClick={() => setActive(f.n)}
-                  className={`group relative min-w-0 overflow-hidden flex flex-col lg:flex-row items-start lg:items-center gap-1 lg:gap-4 text-left border px-3 lg:px-5 py-3 lg:py-4 cursor-pointer transition-colors ${
-                    on ? 'bg-brand-gray text-white border-brand-gray' : 'bg-white text-brand-gray border-brand-border hover:border-brand-gray'
-                  }`}
-                >
-                  <span className={`absolute left-0 inset-y-0 w-1 ${f.edge}`} aria-hidden="true" />
-                  <span className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-none tabular-nums">{f.n}</span>
-                  <span className="flex flex-col min-w-0">
-                    <span className={`text-xs ${on ? 'text-white/65' : 'text-brand-muted'}`}>{f.element}</span>
-                    <span className="block text-sm lg:text-lg font-bold leading-tight truncate">{f.pillar}</span>
-                  </span>
-                  <img src={f.symbol} alt="" className={`hidden lg:block ml-auto w-7 h-7 ${on ? 'brightness-[1.6]' : ''}`} />
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="hidden lg:flex flex-col gap-4 pt-2">
+        <div className="shrink-0 flex flex-wrap items-center gap-5">
           {today !== undefined && (
             <span className="inline-flex items-center gap-2 text-sm text-brand-gray">
               <Clock className="w-4 h-4 text-brand-muted" />
               {today ? <>Abierto hoy, {today}</> : 'Hoy cerrado'}
             </span>
           )}
-          <Link to="/la-biblioteca" className="wireframe-button-primary self-start !bg-black hover:!bg-agua">
-            Conoce la biblioteca <ArrowRight className="w-4 h-4" />
+          <Link
+            to="/la-biblioteca"
+            className="inline-flex items-center gap-1 text-base text-black hover:text-brand-blue transition-colors"
+          >
+            Conoce la biblioteca <ArrowRight className="w-[18px] h-[18px]" />
           </Link>
         </div>
       </div>
 
-      {/* Columna derecha: el piso abierto */}
-      <div className="lg:col-span-8">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={floor.n}
-            id="piso-panel"
-            role="tabpanel"
-            aria-labelledby={`piso-tab-${floor.n}`}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden border border-brand-gray/15 bg-white shadow-card"
-          >
-            {/* Card tipo receta/estampilla: ilustración con grano arriba (izquierda en escritorio), ficha abajo */}
-            <div className="grid grid-cols-1 md:grid-cols-5">
-              <div className={`relative md:col-span-2 min-h-[200px] md:min-h-full overflow-hidden ${floor.illus}`}>
-                <span className="absolute top-4 left-4 z-10 px-2.5 py-1 rounded-full bg-white font-mono text-xs font-bold text-brand-gray tabular-nums">0{floor.n}</span>
-                <span className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white flex items-center justify-center">
-                  <img src={floor.symbol} alt="" className="w-5 h-5" />
-                </span>
-                <img src={floor.art} alt="" className="absolute inset-0 m-auto w-[78%] max-h-[82%] object-contain pointer-events-none select-none" />
-              </div>
+      {/* Barra horizontal de intenciones: evita que los filtros se apilen en una columna angosta */}
+      <div className="mb-8 pb-6 border-b border-brand-border">
+        <p className="text-xs font-bold uppercase tracking-wider text-brand-muted mb-3">
+          ¿Qué quieres hacer?
+        </p>
+        <div
+          className="flex gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="group"
+          aria-label="Qué quieres hacer"
+        >
+          {INTENTS.map((it) => {
+            const on = intent?.label === it.label;
+            return (
+              <button
+                key={it.label}
+                type="button"
+                aria-pressed={on}
+                onClick={() => chooseIntent(it)}
+                className={`shrink-0 h-9 px-3.5 text-sm font-bold border transition-colors cursor-pointer ${
+                  on
+                    ? 'bg-brand-gray text-white border-brand-gray'
+                    : 'bg-white text-brand-gray border-brand-border hover:border-brand-gray'
+                }`}
+              >
+                {it.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-              <div className="md:col-span-3 bg-white px-6 md:px-8 py-6 md:py-7 flex flex-col">
-                <span className={`self-start px-2.5 py-1 rounded-full ${floor.chip} font-mono text-[0.7rem] font-bold uppercase tracking-[0.18em]`}>
-                  Piso {floor.n} · {floor.ambience.short}
-                </span>
-                <h3 className="mt-4 text-3xl md:text-[40px] font-light leading-[1.1] tracking-tight text-brand-gray">{floor.pillar}</h3>
-                <p className="mt-1 text-sm text-brand-gray/70">{floor.ambience.label} · {floor.element} · {floor.room}</p>
-
-                <div className="mt-5 pt-5 border-t border-brand-gray/15">
-                  {intent && (
-                    <p className={`text-sm font-bold mb-3 ${floor.ink}`}>Para «{intent.label.toLowerCase()}»: {intent.space}.</p>
-                  )}
-                  <p className={`font-mono text-[0.7rem] font-bold uppercase tracking-[0.2em] mb-2 ${floor.ink}`}>Lo que encontrarás</p>
-                  <ul>
-                    {floor.spaces.map((sp) => {
-                      const hit = intent?.space === sp.name;
-                      const row = (
-                        <>
-                          {hit && <span className={`w-2 h-2 rounded-full shrink-0 ${floor.edge}`} aria-hidden="true" />}
-                          <span className={`text-sm md:text-[15px] ${hit ? 'font-bold' : ''} text-brand-gray`}>{sp.name}</span>
-                          <span className="ml-auto pl-3 shrink-0 font-mono text-xs text-brand-gray/70 text-right">{sp.tag}</span>
-                          {sp.path ? <ArrowRight className="w-3.5 h-3.5 shrink-0 text-brand-gray/40 group-hover/sp:text-brand-gray group-hover/sp:translate-x-0.5 transition-all" /> : <span className="w-3.5 shrink-0" />}
-                        </>
-                      );
-                      const cls = `group/sp flex items-center gap-2 py-2.5 border-b border-brand-gray/10`;
-                      return (
-                        <li key={sp.name}>
-                          {sp.path ? <Link to={sp.path} className={cls}>{row}</Link> : <div className={cls}>{row}</div>}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-
-                <p className="mt-5 text-sm text-center text-brand-gray/65 leading-relaxed max-w-sm mx-auto">{floor.phrase}</p>
-
-                <div className="mt-5 pt-4 border-t border-brand-gray/15 flex items-center justify-between gap-4 text-sm">
-                  {nextFloor ? (
-                    <button type="button" onClick={() => setActive(nextFloor.n)} className="inline-flex items-center gap-1.5 font-bold text-brand-gray hover:text-agua transition-colors cursor-pointer">
-                      <ArrowUp className="w-4 h-4" /> Piso {nextFloor.n}
-                    </button>
-                  ) : <span />}
-                  {prevFloor ? (
-                    <button type="button" onClick={() => setActive(prevFloor.n)} className="inline-flex items-center gap-1.5 font-bold text-brand-gray hover:text-agua transition-colors cursor-pointer">
-                      Piso {prevFloor.n} <ArrowDown className="w-4 h-4" />
-                    </button>
-                  ) : <span />}
-                </div>
-              </div>
+      {/* Explorador en 12 columnas con altura equilibrada */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        {/* Columna izquierda: corte vertical del edificio (Piso 3 → 2 → 1) */}
+        <div className="lg:col-span-4 flex flex-col">
+          <div className="relative pl-4 flex-1 flex flex-col" role="tablist" aria-label="Pisos de la biblioteca">
+            {/* Fuego: atraviesa los tres pisos */}
+            <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-fuego" aria-hidden="true" />
+            <div className="grid grid-cols-3 lg:grid-cols-1 lg:grid-rows-3 gap-2.5 flex-1">
+              {FLOORS.map((f) => {
+                const on = f.n === active;
+                return (
+                  <button
+                    key={f.n}
+                    type="button"
+                    role="tab"
+                    id={`piso-tab-${f.n}`}
+                    aria-selected={on}
+                    aria-controls="piso-panel"
+                    onClick={() => setActive(f.n)}
+                    className={`group relative min-w-0 overflow-hidden flex flex-col lg:flex-row items-start lg:items-center gap-1.5 lg:gap-4 text-left border px-3 lg:px-5 py-3.5 lg:py-4 cursor-pointer transition-colors ${
+                      on
+                        ? 'bg-brand-gray text-white border-brand-gray'
+                        : 'bg-white text-brand-gray border-brand-border hover:border-brand-gray'
+                    }`}
+                  >
+                    <span className={`absolute left-0 inset-y-0 w-1 ${f.edge}`} aria-hidden="true" />
+                    <span className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-none tabular-nums">
+                      {f.n}
+                    </span>
+                    <span className="flex flex-col min-w-0 gap-0.5">
+                      <span className={`text-xs ${on ? 'text-white/70' : 'text-brand-muted'}`}>
+                        {f.element}
+                        <span className="hidden lg:inline"> · {f.ambience.short}</span>
+                      </span>
+                      <span className="block text-sm lg:text-lg font-bold leading-tight truncate">
+                        {f.pillar}
+                      </span>
+                      <span className={`hidden lg:block text-xs truncate ${on ? 'text-white/75' : 'text-brand-gray/65'}`}>
+                        {f.room}
+                      </span>
+                    </span>
+                    <img
+                      src={f.symbol}
+                      alt=""
+                      className={`hidden lg:block ml-auto w-7 h-7 shrink-0 ${on ? 'brightness-[1.6]' : ''}`}
+                    />
+                  </button>
+                );
+              })}
             </div>
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        </div>
 
-        <div className="lg:hidden flex flex-col sm:flex-row sm:items-center gap-4 mt-6">
-          <Link to="/la-biblioteca" className="wireframe-button-primary self-start !bg-black hover:!bg-agua">
-            Conoce la biblioteca <ArrowRight className="w-4 h-4" />
-          </Link>
-          {today !== undefined && (
-            <span className="inline-flex items-center gap-2 text-sm text-brand-gray">
-              <Clock className="w-4 h-4 text-brand-muted" />
-              {today ? <>Abierto hoy, {today}</> : 'Hoy cerrado'}
-            </span>
-          )}
+        {/* Columna derecha: ficha del piso activo */}
+        <div className="lg:col-span-8 flex min-h-[700px] md:min-h-[630px] lg:min-h-[600px]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={floor.n}
+              id="piso-panel"
+              role="tabpanel"
+              aria-labelledby={`piso-tab-${floor.n}`}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25 }}
+              className="w-full min-h-[700px] md:min-h-[630px] lg:min-h-[600px] flex flex-col overflow-hidden border border-brand-gray/15 bg-white shadow-card"
+            >
+              <div className="grid grid-cols-1 md:grid-cols-12 flex-1">
+                {/* Panel visual del elemento */}
+                <div
+                  className={`relative md:col-span-4 min-h-[220px] md:min-h-full p-5 flex flex-col justify-between overflow-hidden ${floor.illus}`}
+                >
+                  <div className="relative z-10 flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-1 bg-white font-mono text-xs font-bold text-brand-gray tabular-nums">
+                      0{floor.n}
+                    </span>
+                    <span className="w-9 h-9 bg-white flex items-center justify-center">
+                      <img src={floor.symbol} alt="" className="w-5 h-5" />
+                    </span>
+                  </div>
+
+                  <div className="relative z-10 flex-1 flex items-center justify-center py-4">
+                    <img
+                      src={floor.art}
+                      alt=""
+                      className="w-[74%] max-h-[180px] md:max-h-[220px] object-contain pointer-events-none select-none"
+                    />
+                  </div>
+
+                  <div className="relative z-10 bg-white/95 px-3 py-2 flex items-center justify-between gap-2 text-xs text-brand-gray">
+                    <span className="font-bold truncate">{floor.room}</span>
+                    <span className="font-mono uppercase tracking-wider text-[11px] text-brand-muted shrink-0">
+                      {floor.element}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Contenido y espacios del piso */}
+                <div className="md:col-span-8 bg-white px-6 md:px-8 py-6 md:py-7 flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={`px-2.5 py-1 ${floor.chip} font-mono text-[11px] font-bold uppercase tracking-[0.18em]`}
+                      >
+                        Piso {floor.n} · {floor.ambience.short}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-gray/75">
+                        <AmbienceIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        {floor.ambience.label}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 text-3xl md:text-[38px] font-bold leading-[1.1] tracking-tight text-brand-gray">
+                      {floor.pillar}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-brand-gray/75 leading-relaxed border-l-2 border-brand-border pl-3 md:min-h-[2.85rem]">
+                      {floor.phrase}
+                    </p>
+
+                    <div className="mt-5 pt-5 border-t border-brand-gray/15">
+                      {intent && (
+                        <p className={`text-sm font-bold mb-3 ${floor.ink}`}>
+                          Para «{intent.label.toLowerCase()}»: {intent.space}.
+                        </p>
+                      )}
+                      <p className={`font-mono text-[11px] font-bold uppercase tracking-[0.2em] mb-2 ${floor.ink}`}>
+                        Lo que encontrarás
+                      </p>
+                      <ul>
+                        {floor.spaces.map((sp) => {
+                          const hit = intent?.space === sp.name;
+                          const row = (
+                            <>
+                              <span
+                                className={`w-7 h-7 shrink-0 flex items-center justify-center transition-colors ${
+                                  hit
+                                    ? `${floor.chip}`
+                                    : 'bg-brand-light text-brand-gray/70 group-hover/sp:text-brand-gray'
+                                }`}
+                                aria-hidden="true"
+                              >
+                                {sp.icon}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className={`block text-sm md:text-[15px] leading-snug ${hit ? 'font-bold' : ''} text-brand-gray`}>
+                                  {sp.name}
+                                </span>
+                                {hit && (
+                                  <span className="block text-xs text-brand-gray/70 mt-0.5">
+                                    {sp.note}
+                                  </span>
+                                )}
+                              </span>
+                              <span className="pl-2 shrink-0 font-mono text-xs text-brand-gray/70 text-right hidden sm:inline">
+                                {sp.tag}
+                              </span>
+                              {sp.path ? (
+                                <ArrowRight className="w-3.5 h-3.5 shrink-0 text-brand-gray/40 group-hover/sp:text-brand-gray group-hover/sp:translate-x-0.5 transition-all" />
+                              ) : (
+                                <span className="w-3.5 shrink-0" />
+                              )}
+                            </>
+                          );
+                          const cls = `group/sp flex items-center gap-3 py-2.5 border-b border-brand-gray/10`;
+                          return (
+                            <li key={sp.name}>
+                              {sp.path ? (
+                                <Link to={sp.path} className={cls}>
+                                  {row}
+                                </Link>
+                              ) : (
+                                <div className={cls}>{row}</div>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-brand-gray/15 flex items-center justify-between gap-4 text-sm">
+                    {nextFloor ? (
+                      <button
+                        type="button"
+                        onClick={() => setActive(nextFloor.n)}
+                        className="inline-flex items-center gap-1.5 font-bold text-brand-gray hover:text-agua transition-colors cursor-pointer"
+                      >
+                        <ArrowUp className="w-4 h-4" /> Subir al piso {nextFloor.n}
+                      </button>
+                    ) : (
+                      <span />
+                    )}
+                    {prevFloor ? (
+                      <button
+                        type="button"
+                        onClick={() => setActive(prevFloor.n)}
+                        className="inline-flex items-center gap-1.5 font-bold text-brand-gray hover:text-agua transition-colors cursor-pointer"
+                      >
+                        Bajar al piso {prevFloor.n} <ArrowDown className="w-4 h-4" />
+                      </button>
+                    ) : (
+                      <span />
+                    )}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>

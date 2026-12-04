@@ -1,7 +1,7 @@
 /**
  * Identidad "Biblioteca · Territorio de saberes".
  * Cada sección del sitio hereda, de forma discreta, el elemento del piso con el que se relaciona:
- *   Aire (piso 3)   → Investigación
+ *   Aire (piso 3)   → Conocimiento
  *   Agua (piso 2)   → Creatividad
  *   Tierra (piso 1) → Cultura
  *   Fuego           → Transversal: lo que nos reúne (la biblioteca, su gente, sus encuentros)
@@ -26,7 +26,7 @@ type InfoElemento = {
 };
 
 export const ELEMENTOS: Record<Elemento, InfoElemento> = {
-  aire: { label: 'Aire', pillar: 'Investigación', symbol: simboloAire, animal: colibri, edge: 'bg-aire', color: 'var(--color-aire)', ink: 'var(--color-aire-ink)', piso: 3, room: 'Sala Colibrí', verb: 'Explorar', path: '/catalogo-publico' },
+  aire: { label: 'Aire', pillar: 'Conocimiento', symbol: simboloAire, animal: colibri, edge: 'bg-aire', color: 'var(--color-aire)', ink: 'var(--color-aire-ink)', piso: 3, room: 'Sala Colibrí', verb: 'Explorar', path: '/catalogo-publico' },
   agua: { label: 'Agua', pillar: 'Creatividad', symbol: simboloAgua, animal: ballena, edge: 'bg-agua', color: 'var(--color-agua)', ink: 'var(--color-agua)', piso: 2, room: 'Sala ballena jorobada', verb: 'Fluir', path: '/reserva-de-salas' },
   tierra: { label: 'Tierra', pillar: 'Cultura', symbol: simboloTierra, animal: arbol, edge: 'bg-tierra', color: 'var(--color-tierra)', ink: 'var(--color-tierra-ink)', piso: 1, room: 'Raíces', verb: 'Cultivar', path: '/cultura-y-creatividad' },
   fuego: { label: 'Fuego', pillar: 'Encuentros', symbol: simboloFuego, animal: persona, edge: 'bg-fuego', color: 'var(--color-fuego)', ink: 'var(--color-fuego-ink)', verb: 'Encender', path: '/agenda' },
@@ -39,7 +39,7 @@ export const ELEMENTOS: Record<Elemento, InfoElemento> = {
 export type Pilar = 'investigacion' | 'creatividad' | 'cultura';
 export const PILAR_A_ELEMENTO: Record<Pilar, Exclude<Elemento, 'fuego'>> = { investigacion: 'aire', creatividad: 'agua', cultura: 'tierra' };
 export const pisoDePilar = (p: Pilar) => ELEMENTOS[PILAR_A_ELEMENTO[p]].piso as 1 | 2 | 3;
-/** "Investigación · Piso 3" */
+/** "Conocimiento · Piso 3" */
 export const etiquetaDePilar = (p: Pilar) => `${ELEMENTOS[PILAR_A_ELEMENTO[p]].pillar} · Piso ${pisoDePilar(p)}`;
 
 /** Variables CSS que heredan los componentes de una página interna (tarjetas, enlaces destacados). */
@@ -68,7 +68,7 @@ const RUTAS: [string, Elemento][] = [
   ['/preguntas-frecuentes', 'fuego'],
   ['/contacto', 'fuego'],
   ['/yo-soy', 'fuego'],
-  // Investigación · Aire: todo lo demás (recursos, formación, préstamo de libros, convenios)
+  // Conocimiento · Aire: todo lo demás (recursos, formación, préstamo de libros, convenios)
 ];
 
 export function elementoDeRuta(pathname: string): Elemento {

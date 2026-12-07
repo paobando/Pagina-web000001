@@ -1,10 +1,11 @@
 import ilustracionTerritorio from '../assets/territorio/territorio.svg';
-import { Info, Newspaper, HelpCircle, Mail, Phone, Globe, ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Send, Calendar, BookOpen, Cpu, Compass, GraduationCap, MapPin } from 'lucide-react';
+import { Info, Newspaper, HelpCircle, Mail, Phone, Globe, ArrowRight, ChevronDown, Send, Calendar, BookOpen, Cpu, Compass, GraduationCap, MapPin, Plus, Minus, Check } from 'lucide-react';
 import { PageHeader, WireframeCard, HubHighlights } from '../components/UI';
 import { etiquetaDePilar, ELEMENTOS } from '../constants/territorio';
 import { OPEN_HOURS } from '../constants/agenda';
 import { Link } from 'react-router-dom';
-import { useState, useRef } from 'react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import teamDirectorImg from '../assets/images/team_library_director_1796139252815.jpg';
 import teamResearchImg from '../assets/images/team_library_research_1796139252900.jpg';
 import teamCultureImg from '../assets/images/team_library_culture_1796139254347.jpg';
@@ -120,9 +121,9 @@ const PROMISES = [
 ];
 
 export function QuienesSomos() {
-  const teamSliderRef = useRef<HTMLDivElement>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
-  const [openMember, setOpenMember] = useState<string | null>(null);
+  const [openMember, setOpenMember] = useState<string | null>('clara-salazar');
+  const [activeNeed, setActiveNeed] = useState<string>('todos');
 
   const pillars = [
     {
@@ -131,9 +132,11 @@ export function QuienesSomos() {
       elementLabel: etiquetaDePilar('investigacion'),
       barClass: 'bg-aire',
       textClass: 'text-aire-ink',
+      path: '/recursos-de-informacion',
+      cta: 'Explorar recursos',
       description:
         'Impulsamos el rigor académico mediante colecciones especializadas, datos de investigación abiertos y herramientas de descubrimiento científico.',
-      focus: 'Acceso abierto, curaduría científica y vigilancia tecnológica',
+      focus: 'Piso 3 · Bases de datos, partituras, revistas y Salas de video',
     },
     {
       number: '02',
@@ -141,9 +144,11 @@ export function QuienesSomos() {
       elementLabel: etiquetaDePilar('creatividad'),
       barClass: 'bg-agua',
       textClass: 'text-agua',
+      path: '/servicios',
+      cta: 'Explorar espacios',
       description:
         'Diseñamos ambientes flexibles, laboratorios de experimentación y préstamo de tecnología para prototipar ideas y aprender haciendo.',
-      focus: 'Espacios colaborativos, recursos móviles y producción multimedia',
+      focus: 'Piso 2 · Salas de estudio, portátiles, Sala General y Lab United Way',
     },
     {
       number: '03',
@@ -151,9 +156,11 @@ export function QuienesSomos() {
       elementLabel: etiquetaDePilar('cultura'),
       barClass: 'bg-tierra',
       textClass: 'text-tierra-ink',
+      path: '/cultura-y-creatividad',
+      cta: 'Ver clubes y agenda',
       description:
         'Promovemos la lectura plural, las artes, la memoria regional y los clubes de diálogo como punto de encuentro vivo del campus.',
-      focus: 'Clubes permanentes, exposiciones patrimoniales y agenda cultural',
+      focus: 'Piso 1 · Sala Oasis, Sala Patrimonial y Hall de biblioteca',
     },
   ];
 
@@ -195,14 +202,19 @@ export function QuienesSomos() {
       initials: 'CS',
       role: 'Directora de Biblioteca',
       area: 'Dirección Estratégica',
+      needLabel: 'Alianzas y dirección',
       pillar: 'Conocimiento · Creatividad · Cultura',
       axis: 'Investigación y Pedagogías',
       email: 'csalazar@icesi.edu.co',
       ext: 'Ext. 4101',
-      office: 'Edificio L · Piso 1',
+      office: 'Piso 1 · Oficinas administrativas de biblioteca',
       photo: teamDirectorImg,
       accentBar: 'bg-fuego',
       bio: 'Lidera la visión estratégica de la biblioteca como territorio de saberes, articulando docencia, investigación y proyección cultural.',
+      helps: [
+        'Alianzas institucionales y proyectos entre facultades',
+        'Propuestas estratégicas para nuevos espacios y colecciones',
+      ],
     },
     {
       id: 'andres-villalobos',
@@ -210,14 +222,19 @@ export function QuienesSomos() {
       initials: 'AV',
       role: 'Coordinador de Investigación y Datos',
       area: 'Apoyo a la Investigación',
+      needLabel: 'Tesis, datos y bases científicas',
       pillar: 'Conocimiento',
       axis: 'Investigación y Tecnologías',
       email: 'avillalobos@icesi.edu.co',
       ext: 'Ext. 4114',
-      office: 'Edificio L · Piso 3',
+      office: 'Piso 3 · Puestos de atención de bases de datos',
       photo: teamResearchImg,
       accentBar: 'bg-aire',
       bio: 'Acompaña a grupos de investigación en vigilancia estratégica, métricas científicas, repositorio institucional y gestión de datos FAIR.',
+      helps: [
+        'Asesoría en búsquedas sistemáticas y normas APA',
+        'Publicación de tesis y datasets en Datover',
+      ],
     },
     {
       id: 'mariana-castaneda',
@@ -225,14 +242,19 @@ export function QuienesSomos() {
       initials: 'MC',
       role: 'Coordinadora de Cultura y Lecturas',
       area: 'Extensión Cultural',
+      needLabel: 'Clubes, cine y exposiciones',
       pillar: 'Cultura',
       axis: 'Lecturas y Pedagogías',
       email: 'mcastaneda@icesi.edu.co',
       ext: 'Ext. 4128',
-      office: 'Edificio L · Piso 1',
+      office: 'Piso 1 · Hall de biblioteca',
       photo: teamCultureImg,
       accentBar: 'bg-tierra',
       bio: 'Diseña la programación de exposiciones, cineforos y clubes permanentes de lectura, textiles y creación comunitaria.',
+      helps: [
+        'Inscripción o creación de clubes y talleres abiertos',
+        'Reserva del Hall de biblioteca para muestras culturales',
+      ],
     },
     {
       id: 'sebastian-mosquera',
@@ -240,14 +262,19 @@ export function QuienesSomos() {
       initials: 'SM',
       role: 'Líder de Tecnologías y Pedagogías Digitales',
       area: 'Innovación y Aprendizaje',
+      needLabel: 'Salas, equipos y talleres',
       pillar: 'Creatividad',
       axis: 'Tecnologías y Pedagogías',
       email: 'smosquera@icesi.edu.co',
       ext: 'Ext. 4132',
-      office: 'Edificio L · Piso 2',
+      office: 'Piso 2 · Laboratorio United Way',
       photo: teamTechImg,
       accentBar: 'bg-agua',
       bio: 'Coordina talleres de alfabetización informacional, herramientas de descubrimiento, laboratorios creativos y recursos móviles.',
+      helps: [
+        'Talleres de Zotero, análisis de similitud y bases de datos',
+        'Actividades en el Laboratorio United Way y Sala General',
+      ],
     },
     {
       id: 'laura-montoya',
@@ -255,25 +282,30 @@ export function QuienesSomos() {
       initials: 'LM',
       role: 'Coordinadora de Servicios y Colecciones',
       area: 'Atención y Circulación',
+      needLabel: 'Préstamos y convenios',
       pillar: 'Conocimiento y Cultura',
       axis: 'Lecturas e Investigación',
       email: 'lmontoya@icesi.edu.co',
       ext: 'Ext. 4108',
-      office: 'Edificio L · Piso 1',
+      office: 'Piso 2 · Puesto de préstamo y devolución',
       photo: teamServicesImg,
       accentBar: 'bg-brand-blue',
       bio: 'Gestiona el acceso a colecciones físicas y digitales, convenios interbibliotecarios y la experiencia diaria de préstamo y salas.',
+      helps: [
+        'Préstamo de libros, portátiles, diademas y salas',
+        'Cartas para convenios RUAV, Alianza 4U y bibliotecas aliadas',
+      ],
     },
   ];
 
   const current = teamMembers.find((m) => m.id === openMember);
   const hoursPerWeek = Object.values(OPEN_HOURS).reduce((t, h) => t + (h ? h[1] - h[0] : 0), 0);
 
-  const slideTeam = (direction: 'left' | 'right') => {
-    if (!teamSliderRef.current) return;
-    const { clientWidth } = teamSliderRef.current;
-    const scrollAmount = direction === 'left' ? -Math.min(clientWidth * 0.8, 360) : Math.min(clientWidth * 0.8, 360);
-    teamSliderRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  const handleSelectNeed = (memberId: string | 'todos') => {
+    setActiveNeed(memberId);
+    if (memberId !== 'todos') {
+      setOpenMember(memberId);
+    }
   };
 
   return (
@@ -312,14 +344,14 @@ export function QuienesSomos() {
           </div>
         </div>
 
-        {/* Cifras: salen de datos que ya están en el sitio */}
+        {/* Cifras: salen de datos reales del sitio */}
         <div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-brand-border border border-brand-border">
             {[
-              { n: '3', l: 'pisos, uno por pilar' },
               { n: String(hoursPerWeek), l: 'horas abiertas a la semana' },
-              { n: '100+', l: 'bases de datos' },
-              { n: '5', l: 'clubes gratuitos' },
+              { n: '100+', l: 'bases de datos suscritas y abiertas' },
+              { n: '12', l: 'bibliotecas aliadas en convenio' },
+              { n: '5', l: 'clubes gratuitos cada semana' },
             ].map((c) => (
               <div key={c.l} className="bg-white p-6">
                 <span className="block text-4xl font-bold text-brand-gray tabular-nums">{c.n}</span>
@@ -329,73 +361,165 @@ export function QuienesSomos() {
           </div>
         </div>
 
-        {/* Equipo: todas las caras a la vista; los datos se abren al tocar a cada persona */}
+        {/* Equipo: filtro rápido por necesidad + tarjetas interactivas */}
         <div>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
             <div>
               <p className="eyebrow text-brand-muted mb-2">Equipo humano</p>
               <h2 className="text-3xl md:text-4xl font-bold text-brand-gray tracking-tight text-balance">
                 Conoce al equipo de la Biblioteca
               </h2>
               <p className="text-sm text-brand-gray/75 mt-2 max-w-2xl leading-relaxed">
-                Profesionales dedicados a conectar tus proyectos académicos con las colecciones, las tecnologías y la vida cultural del campus.
+                Elige lo que necesitas o toca cualquier perfil para ver su correo, piso de atención y cómo puede ayudarte.
               </p>
+            </div>
+          </div>
+
+          {/* Filtro por necesidad: "¿A quién le escribo según lo que necesito?" */}
+          <div className="mb-6">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-muted mb-2.5">
+              ¿A quién acudir según lo que necesitas?
+            </p>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar equipo por necesidad">
+              <button
+                type="button"
+                aria-pressed={activeNeed === 'todos'}
+                onClick={() => handleSelectNeed('todos')}
+                className={`h-9 px-3.5 text-xs sm:text-sm font-bold border transition-colors cursor-pointer ${
+                  activeNeed === 'todos'
+                    ? 'bg-black text-white border-black'
+                    : 'bg-white text-brand-gray border-brand-border hover:border-black'
+                }`}
+              >
+                Todo el equipo
+              </button>
+              {teamMembers.map((m) => {
+                const on = activeNeed === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => handleSelectNeed(m.id)}
+                    className={`h-9 px-3.5 text-xs sm:text-sm font-bold border transition-colors cursor-pointer ${
+                      on
+                        ? 'bg-black text-white border-black'
+                        : 'bg-white text-brand-gray border-brand-border hover:border-black'
+                    }`}
+                  >
+                    {m.needLabel}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {teamMembers.map((member) => {
               const on = openMember === member.id;
+              const dimmed = activeNeed !== 'todos' && activeNeed !== member.id;
               return (
                 <button
                   key={member.id}
                   type="button"
                   aria-expanded={on}
                   aria-controls="team-detail"
-                  onClick={() => setOpenMember(on ? null : member.id)}
-                  className={`group text-left bg-white border transition-colors cursor-pointer ${on ? 'border-brand-gray' : 'border-brand-border hover:border-brand-gray'}`}
+                  onClick={() => {
+                    setActiveNeed('todos');
+                    setOpenMember(on ? null : member.id);
+                  }}
+                  className={`group flex flex-col text-left bg-white border transition-all cursor-pointer ${
+                    on
+                      ? 'border-black ring-1 ring-black'
+                      : 'border-brand-border hover:border-brand-gray'
+                  } ${dimmed ? 'opacity-50 hover:opacity-100' : ''}`}
                 >
-                  <span className={`block h-1 ${member.accentBar}`} aria-hidden="true" />
-                  <span className="block aspect-square overflow-hidden bg-brand-light">
+                  <span className={`block h-1 w-full ${member.accentBar}`} aria-hidden="true" />
+                  <span className="block w-full aspect-square overflow-hidden bg-brand-light">
                     {!failedImages[member.id] ? (
                       <img
                         src={member.photo}
                         alt=""
                         onError={() => setFailedImages((prev) => ({ ...prev, [member.id]: true }))}
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform"
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
                       <span className="w-full h-full flex items-center justify-center bg-brand-gray text-white text-3xl font-bold">{member.initials}</span>
                     )}
                   </span>
-                  <span className="block p-4">
-                    <span className="block font-bold text-brand-gray leading-snug">{member.name}</span>
-                    <span className="block text-sm text-gray-600 leading-snug mt-0.5">{member.role}</span>
+                  <span className="flex-1 flex flex-col justify-between p-4 w-full">
+                    <span>
+                      <span className="block font-bold text-brand-gray leading-snug">{member.name}</span>
+                      <span className="block text-xs sm:text-sm text-gray-600 leading-snug mt-0.5">{member.role}</span>
+                    </span>
+                    <span className="mt-3 pt-2.5 border-t border-brand-border/70 flex items-center justify-between text-xs font-bold text-brand-blue">
+                      <span>{on ? 'Ficha abierta' : 'Ver contacto'}</span>
+                      {on ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                    </span>
                   </span>
                 </button>
               );
             })}
           </div>
 
-          {current && (
-            <div id="team-detail" className="mt-4 border border-brand-gray bg-brand-light p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6">
-              <div className="md:col-span-7">
-                <span className="text-sm text-brand-muted">{current.area}</span>
-                <h3 className="text-2xl font-bold text-brand-gray">{current.name}</h3>
-                <p className="text-base text-gray-700 leading-relaxed mt-2">{current.bio}</p>
-              </div>
-              <div className="md:col-span-5 space-y-2 text-sm text-brand-gray">
-                <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-brand-muted" /> {current.office} · {current.ext}</p>
-                <p className="flex items-center gap-2"><Mail className="w-4 h-4 text-brand-muted" /> <a href={`mailto:${current.email}`} className="text-brand-blue hover:underline">{current.email}</a></p>
-                <Link to="/contacto" className="inline-flex items-center gap-1 mt-3 h-10 px-4 bg-black text-white font-bold hover:bg-brand-blue transition-colors">
-                  Pregúntale a {current.name.split(' ')[0]} <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          )}
+          <AnimatePresence mode="wait">
+            {current && (
+              <motion.div
+                key={current.id}
+                id="team-detail"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="relative mt-4 border border-black bg-brand-light p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6"
+              >
+                <span className={`absolute top-0 inset-x-0 h-1 ${current.accentBar}`} aria-hidden="true" />
+                <div className="md:col-span-7 space-y-4">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-brand-blue">{current.area} · {current.pillar}</span>
+                    <h3 className="text-2xl font-bold text-brand-gray mt-0.5">{current.name}</h3>
+                    <p className="text-sm font-medium text-brand-muted">{current.role}</p>
+                  </div>
+                  <p className="text-sm md:text-base text-gray-700 leading-relaxed">{current.bio}</p>
+                  <div className="pt-1">
+                    <p className="text-xs font-bold uppercase tracking-wider text-brand-gray mb-2">¿En qué te puedo ayudar?</p>
+                    <ul className="space-y-1.5">
+                      {current.helps.map((help) => (
+                        <li key={help} className="flex items-start gap-2 text-sm text-brand-gray">
+                          <Check className="w-4 h-4 text-tierra-ink shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{help}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                <div className="md:col-span-5 bg-white border border-brand-border p-5 flex flex-col justify-between gap-4">
+                  <div className="space-y-3 text-sm text-brand-gray">
+                    <p className="text-xs font-bold uppercase tracking-wider text-brand-muted">Contacto directo</p>
+                    <p className="flex items-start gap-2.5">
+                      <MapPin className="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+                      <span>{current.office} · {current.ext}</span>
+                    </p>
+                    <p className="flex items-center gap-2.5">
+                      <Mail className="w-4 h-4 text-brand-blue shrink-0" />
+                      <a href={`mailto:${current.email}`} className="text-brand-blue font-bold hover:underline break-all">
+                        {current.email}
+                      </a>
+                    </p>
+                  </div>
+                  <Link
+                    to="/contacto"
+                    className="inline-flex items-center justify-center gap-1.5 h-10 px-4 bg-black text-white text-sm font-bold hover:bg-brand-blue transition-colors"
+                  >
+                    Pregúntale a {current.name.split(' ')[0]} <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
-        {/* Pilares (uno por piso) + ejes transversales, en un solo bloque */}
+        {/* Pilares (uno por piso, enlazados a su sección) + ejes transversales */}
         <div className="space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-brand-border pb-6">
             <div>
@@ -405,16 +529,17 @@ export function QuienesSomos() {
               </h2>
             </div>
             <p className="text-sm text-brand-gray/75 max-w-md leading-relaxed">
-              Cada pilar tiene su piso. Cuatro ejes los atraviesan a todos: tecnologías, lecturas, investigación y pedagogías.
+              Cada pilar vive en un piso del Edificio L. Cuatro ejes los atraviesan a todos: tecnologías, lecturas, investigación y pedagogías.
             </p>
           </div>
 
-          {/* 3 Pilares */}
+          {/* 3 Pilares clicables */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {pillars.map((pillar) => (
-              <div
+              <Link
                 key={pillar.number}
-                className="relative bg-white border border-brand-border p-8 flex flex-col justify-between gap-6"
+                to={pillar.path}
+                className="group relative bg-white border border-brand-border hover:border-brand-gray p-8 flex flex-col justify-between gap-6 transition-colors"
               >
                 <span className={`absolute top-0 inset-x-0 h-1 ${pillar.barClass}`} aria-hidden="true" />
                 <div className="space-y-4">
@@ -422,15 +547,20 @@ export function QuienesSomos() {
                     <span className={`font-bold ${pillar.textClass}`}>{pillar.elementLabel}</span>
                     <span className="font-mono font-bold text-brand-muted tabular-nums">{pillar.number}</span>
                   </div>
-                  <h3 className="text-2xl font-bold text-brand-gray">{pillar.title}</h3>
+                  <h3 className="text-2xl font-bold text-brand-gray group-hover:text-brand-blue transition-colors">{pillar.title}</h3>
                   <p className="text-sm text-brand-gray/80 leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
-                <p className="text-xs font-medium text-brand-muted pt-4 border-t border-brand-border">
-                  {pillar.focus}
-                </p>
-              </div>
+                <div className="pt-4 border-t border-brand-border space-y-2">
+                  <p className="text-xs font-medium text-brand-muted">
+                    {pillar.focus}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-sm font-bold text-brand-blue group-hover:gap-2 transition-all">
+                    {pillar.cta} <ArrowRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
 

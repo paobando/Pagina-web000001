@@ -1,9 +1,14 @@
-import { useState, useRef, FormEvent } from 'react';
+import { useState, useRef, FormEvent, type ReactNode } from 'react';
 import { Calendar, Book, Smartphone, Globe, Music, Info, ArrowRight, CheckCircle, Clock, Users, UserCheck, Laptop, MapPin, Headphones, Monitor, Check, AlertCircle, Plus, Trash2, ShoppingCart, Sparkles, ShieldCheck, Film, Palette, Scissors, Gamepad2, BookOpen, CalendarDays, X, ChevronLeft, ChevronRight, Tag, Heart } from 'lucide-react';
 import { PageHeader, WireframeCard, ServiceSLA, HubHighlights } from '../components/UI';
 import { Link } from 'react-router-dom';
 import { daysFromNow, WEEKDAYS, MONTHS, cap } from '../constants/agenda';
 import CulturaInteractiva from '../components/CulturaInteractiva';
+import iconoCalendario from '../assets/iconos/calendar-check.svg';
+import iconoGrupo from '../assets/iconos/group.svg';
+import iconoTiempo from '../assets/iconos/time.svg';
+import iconoChevron from '../assets/iconos/chevron-down.svg';
+import ilustracionLlave from '../assets/ilustraciones/reserva-llave.png';
 
 export function ServiciosPrestamos() {
   const services = [
@@ -110,223 +115,153 @@ export function ServiciosPrestamos() {
   );
 }
 
+const RESERVA_URL = 'https://banner9.icesi.edu.co/ic_reservas/login?expired=true';
+
+const RESERVA_PASOS: ReactNode[] = [
+  'Entra al portal de reservas con tu usuario institucional.',
+  <>Haz clic en <b>Agregar reserva</b>.</>,
+  'Completa los datos y confirma la reserva.',
+  'Verifica que se registró y ¡listo!',
+];
+
+const RESERVA_RECOMENDACIONES = [
+  'No se permite el consumo de alimentos dentro de las salas.',
+  'Usa la sala solo durante tu reserva.',
+  'La sala es un espacio libre de humo y vapeo.',
+  'Entrega la sala ordenada y a tiempo.',
+  'Mantén un volumen de voz moderado.',
+];
+
+const RESERVA_CONDICIONES = [
+  'Cada reserva es por bloques de máximo 2 horas. Renovar bloques seguidos depende de la disponibilidad de salas.',
+  'Para reclamar la llave en el puesto de préstamo y devolución (piso 2) deben estar presentes los integrantes del grupo con su carné vigente.',
+  'Tienes 15 minutos de tolerancia: si el grupo no llega en ese tiempo, la reserva se libera automáticamente.',
+  'Las llaves, marcadores y controles se devuelven en el mismo puesto donde se recibieron.',
+];
+
 export function ReservaSalas() {
-  const salasSLA = [
-    { compromiso: 'Aprobación y confirmación de la reserva', tiempo: 'Inmediata', canal: 'Sistema de Reservas' },
-    { compromiso: 'Entrega física de llaves y cables', tiempo: 'Menos de 3 minutos', canal: 'Puesto de préstamo y devolución (Piso 2)' },
-    { compromiso: 'Margen de tolerancia antes de liberar la sala', tiempo: '15 minutos máximo', canal: 'Reserva automática en recepción' },
-  ];
+  const [condicionesAbiertas, setCondicionesAbiertas] = useState(false);
 
   return (
     <div>
-      <PageHeader 
-        title="Reserva de salas" 
-        description="Espacios equipados para el trabajo colaborativo, reuniones académicas y proyectos de co-creación entre estudiantes y docentes."
+      <PageHeader
+        title="Reserva de salas"
+        description="Reserva una sala para el estudio colaborativo y las reuniones académicas."
         breadcrumbs={[{ label: 'Servicios', path: '/servicios' }, { label: 'Reserva de salas' }]}
       />
-      
-      <section className="wireframe-section">
-        {/* Bento Grid Container */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          
-          {/* Card 1: Main Platform CTA */}
-          <div className="md:col-span-2 bg-gradient-to-br from-brand-blue/5 to-white border border-brand-border p-8 rounded-sm flex flex-col justify-between group hover:border-brand-blue hover:shadow-sm transition-all duration-300">
-            <div>
-              <div className="w-10 h-10 bg-black text-white flex items-center justify-center mb-6 rounded-sm">
-                <Calendar className="w-5 h-5" />
-              </div>
-              <h3 className="text-2xl font-black text-brand-gray mb-3 tracking-tight">Acceso a la plataforma de reservas</h3>
-              <p className="text-sm text-gray-500 mb-6 leading-relaxed max-w-xl">
-                La separación de las salas se gestiona a través del sistema web institucional de la Universidad Icesi. Puedes programar tu espacio de estudio colaborativo desde cualquier lugar con tus credenciales institucionales.
-              </p>
-              <div className="flex flex-wrap gap-x-6 gap-y-2 mb-6">
-                <span className="flex items-center gap-2 text-xs font-bold text-brand-gray">
-                  <CheckCircle className="w-4 h-4 text-emerald-600" /> Separación anticipada
-                </span>
-                <span className="flex items-center gap-2 text-xs font-bold text-brand-gray">
-                  <CheckCircle className="w-4 h-4 text-emerald-600" /> Validación institucional
-                </span>
-                <span className="flex items-center gap-2 text-xs font-bold text-brand-gray">
-                  <CheckCircle className="w-4 h-4 text-emerald-600" /> Confirmación inmediata
-                </span>
-              </div>
-            </div>
-            
-            <div>
-              {/* Primary Action Button in Black */}
-              <a 
-                href="https://salas.icesi.edu.co" 
-                target="_blank" 
-                rel="noreferrer"
-                className="bg-black text-white hover:bg-neutral-800 px-6 py-3.5 rounded-lg w-full sm:w-auto text-center font-bold text-sm tracking-tight inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm transition-colors"
-              >
-                Ir a plataforma de reservas <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
 
-          {/* Card 2: Collaborative focus & capacity (Min. 2 - Max. 10 personas) */}
-          <div className="bg-brand-gray text-white p-8 rounded-sm flex flex-col justify-between hover:shadow-md transition-all duration-300 relative overflow-hidden">
-            <div className="absolute -bottom-6 -right-6 opacity-5">
-              <Users size={140} />
+      <section className="py-12 md:py-16 px-4 md:px-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,260fr)_minmax(0,585fr)_minmax(0,595fr)] gap-6">
+          {/* Acceso a la plataforma */}
+          <div className="lg:col-span-2 bg-brand-blue text-white p-8 md:p-10 flex flex-col items-start gap-6">
+            <div className="bg-white size-[52px] flex items-center justify-center shrink-0">
+              <img src={iconoCalendario} alt="" className="size-[26px]" />
             </div>
-            <div className="relative z-10">
-              <span className="bg-brand-yellow text-brand-gray font-black text-xs px-2 py-0.5 rounded-sm uppercase tracking-wider">
-                Trabajo colaborativo
-              </span>
-              <h3 className="text-2xl font-black text-white mt-4 mb-3 tracking-tight">Capacidad: Min. 2 - Max. 10 personas</h3>
-              <p className="text-xs text-gray-500 leading-relaxed mb-6">
-                Espacios diseñados exclusivamente para estudio colaborativo y reuniones académicas de grupo. Para reclamar la llave del espacio en mostrador, se requiere la presencia de los integrantes portando carné vigente.
+            <div className="flex flex-col gap-5">
+              <h2 className="text-2xl md:text-[32px] font-bold leading-tight">Reserva tu espacio ahora</h2>
+              <p className="text-base md:text-lg leading-[1.3]">
+                Elige la sala, la fecha y el horario que necesitas. Entra con tu usuario institucional y realiza tu reserva desde cualquier lugar.
               </p>
             </div>
-            <div className="flex items-center gap-2 border-t border-white/10 pt-4 relative z-10">
-              <UserCheck className="w-4 h-4 text-brand-yellow shrink-0" />
-              <span className="text-xs uppercase font-black tracking-wider text-brand-yellow">Min. 2 - Max. 10 personas</span>
-            </div>
+            <a
+              href={RESERVA_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="bg-black text-white h-11 px-4 text-sm font-bold inline-flex items-center justify-center drop-shadow-[0_2px_6px_rgba(0,0,0,0.2)] hover:bg-neutral-800 transition-colors"
+            >
+              Ir a la plataforma de reservas
+            </a>
           </div>
 
-          {/* Card 3: Step by Step Guide with green numerals and exact step 3 text */}
-          <div className="bg-brand-light border border-brand-border p-8 rounded-sm md:row-span-2 flex flex-col justify-between hover:border-brand-blue transition-all duration-300">
-            <div>
-              <span className="text-xs font-black uppercase text-brand-blue tracking-widest block mb-1">
-                ¿CÓMO FUNCIONA?
-              </span>
-              <h3 className="text-xl font-bold text-brand-gray mb-6 tracking-tight">Proceso de Préstamo</h3>
-              
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
-                    01
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm text-brand-gray">Reserva en línea</h4>
-                    <p className="text-xs text-gray-500 mt-1">Ingresa al portal institucional con tu correo, selecciona la sala y define el horario.</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
-                    02
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm text-brand-gray">Punto de atención</h4>
-                    <p className="text-xs text-gray-500 mt-1">Dirígete al puesto de préstamo y devolución del segundo piso con tu grupo de estudio.</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
-                    03
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm text-brand-gray">Confirmación de registro</h4>
-                    <p className="text-xs text-gray-500 mt-1 font-medium">Confirma la reserva, verifica que se registró y ¡listo!</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
-                    04
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm text-brand-gray">Uso del espacio</h4>
-                    <p className="text-xs text-gray-500 mt-1">Ingresa a la sala grupal asignada. Al finalizar, regresa la llave y accesorios dentro del horario.</p>
-                  </div>
-                </div>
+          {/* Datos clave */}
+          <div className="flex flex-col gap-6">
+            <div className="flex-1 bg-white border border-brand-border px-6 md:px-8 py-4 flex flex-col justify-center gap-4">
+              <h3 className="text-lg font-bold leading-[1.3] text-brand-gray-400">¿Quiénes pueden reservar?</h3>
+              {[
+                ['Estudiantes de pregrado:', 'hasta 2 horas, una reserva cada 3 días.'],
+                ['Estudiantes de posgrado:', 'hasta 2 horas, una reserva cada 15 días.'],
+              ].map(([quien, regla]) => (
+                <p key={quien} className="flex items-start gap-1.5 text-sm leading-[1.3] text-brand-gray-400 opacity-60">
+                  <img src={iconoGrupo} alt="" className="size-3.5 mt-[2px] shrink-0" />
+                  <span><b>{quien}</b> {regla}</span>
+                </p>
+              ))}
+            </div>
+            <div className="flex-1 bg-white border border-brand-border px-6 md:px-8 py-4 flex flex-col justify-center gap-4">
+              <h3 className="text-lg font-bold leading-[1.3] text-brand-gray">Salas de estudio grupal</h3>
+              <p className="text-sm leading-[1.3] text-brand-gray-400">
+                Salas para el estudio colaborativo y las reuniones académicas, con tableros y algunas con pantallas.
+              </p>
+              <div className="flex flex-wrap gap-x-2 gap-y-2 text-sm leading-[1.3] text-brand-gray-400 opacity-60">
+                <span className="flex-1 min-w-[160px] flex items-center gap-1.5">
+                  <img src={iconoTiempo} alt="" className="size-3.5 shrink-0" /> Máximo 2 horas por uso
+                </span>
+                <span className="flex-1 min-w-[160px] flex items-center gap-1.5">
+                  <img src={iconoGrupo} alt="" className="size-3.5 shrink-0" /> De 2 a 10 personas.
+                </span>
               </div>
             </div>
-
-            <div className="border-t border-brand-border pt-4 mt-6 bg-white p-3 rounded-md">
-              <span className="block text-xs text-gray-500 font-bold uppercase">Consejo de uso</span>
-              <p className="text-xs text-gray-700 font-semibold mt-1">Mantener un volumen de voz moderado.</p>
-            </div>
           </div>
 
-          {/* Card 4: Equipment & Resources inside Group Rooms */}
-          <div className="md:col-span-2 bg-white border border-brand-border p-8 rounded-sm hover:border-brand-blue transition-all duration-300">
-            <h3 className="text-xl font-bold text-brand-gray mb-2 tracking-tight">Equipamiento tecnológico de las salas grupales</h3>
-            <p className="text-sm text-gray-500 mb-6 leading-relaxed">
-              Cada sala de estudio grupal está pensada para el trabajo activo de los estudiantes, equipada con herramientas modernas de apoyo:
+          {/* Ilustración */}
+          <div className="flex items-end justify-center">
+            <img src={ilustracionLlave} alt="" className="h-56 lg:h-auto lg:w-[233px] max-w-full object-contain object-bottom" />
+          </div>
+
+          {/* ¿Cómo reservar? */}
+          <div className="bg-white border border-brand-border p-6 md:p-8 flex flex-col gap-6">
+            <h2 className="text-2xl font-bold leading-[1.3] text-black">¿Cómo reservar?</h2>
+            <ol className="flex flex-col gap-6">
+              {RESERVA_PASOS.map((paso, i) => (
+                <li key={i} className="flex items-stretch gap-4">
+                  <span className="bg-brand-yellow w-[42px] min-h-[42px] shrink-0 flex items-center justify-center text-lg font-bold text-black">
+                    {i + 1}
+                  </span>
+                  <span className="self-center text-base leading-[1.3] text-black">{paso}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Recomendaciones */}
+          <div className="bg-brand-yellow border border-brand-border p-6 md:p-8 flex flex-col gap-6">
+            <h2 className="text-2xl font-bold leading-[1.3] text-black">Recomendaciones</h2>
+            <ul className="flex flex-col gap-3 text-base leading-[1.3] text-black">
+              {RESERVA_RECOMENDACIONES.map((r) => (
+                <li key={r} className="flex gap-2"><span aria-hidden="true">•</span>{r}</li>
+              ))}
+            </ul>
+            <p className="border-t border-black/25 pt-4 text-base font-bold text-black">
+              ¿No vas a usar la sala? Cancela la reserva para que otro grupo pueda usarla.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="flex gap-3 p-4 bg-brand-light rounded-sm">
-                <Monitor className="w-5 h-5 text-brand-blue shrink-0 mt-0.5" />
-                <div>
-                  <span className="block font-bold text-xs text-brand-gray">Pantallas de visualización</span>
-                  <p className="text-xs text-gray-500 mt-1">Minitelores y pantallas Smart TV de alta resolución para proyectar tus presentaciones y códigos.</p>
-                </div>
-              </div>
-              <div className="flex gap-3 p-4 bg-brand-light rounded-sm">
-                <Globe className="w-5 h-5 text-brand-blue shrink-0 mt-0.5" />
-                <div>
-                  <span className="block font-bold text-xs text-brand-gray">Conectividad múltiple</span>
-                  <p className="text-xs text-gray-500 mt-1">Cables HDMI, adaptadores multimedia para laptops corporativas e internet Wi-Fi de alta velocidad.</p>
-                </div>
-              </div>
-              <div className="flex gap-3 p-4 bg-brand-light rounded-sm">
-                <Book className="w-5 h-5 text-brand-blue shrink-0 mt-0.5" />
-                <div>
-                  <span className="block font-bold text-xs text-brand-gray">Tableros de co-diseño</span>
-                  <p className="text-xs text-gray-500 mt-1">Tableros panorámicos de vidrio o acrílico para diagramar flujos de trabajo e ideas del equipo con marcadores incluidos.</p>
-                </div>
-              </div>
-              <div className="flex gap-3 p-4 bg-brand-light rounded-sm">
-                <Smartphone className="w-5 h-5 text-brand-blue shrink-0 mt-0.5" />
-                <div>
-                  <span className="block font-bold text-xs text-brand-gray">Tomas de carga rápida</span>
-                  <p className="text-xs text-gray-500 mt-1">Tomas eléctricas de energía normales y puertos USB de carga para dispositivos móviles en todas las mesas.</p>
-                </div>
-              </div>
-            </div>
           </div>
-
-          {/* Card 5: Duration limit */}
-          <div className="bg-white border border-brand-border p-8 rounded-sm hover:border-brand-blue transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div className="w-8 h-8 bg-brand-light text-brand-blue flex items-center justify-center mb-4 rounded-sm">
-                <Clock className="w-4 h-4" />
-              </div>
-              <h4 className="font-bold text-sm text-brand-gray mb-2">Límite de Tiempo</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">
-                Cada reserva de grupo se permite por bloques máximos de <b>2 horas</b> por sesión. La renovación de bloques contiguos depende puramente de la demanda actual y la disponibilidad de salas en el sistema académico.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 6: Tolerance margin */}
-          <div className="bg-white border border-brand-border p-8 rounded-sm hover:border-brand-blue transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div className="w-8 h-8 bg-brand-light text-brand-blue flex items-center justify-center mb-4 rounded-sm">
-                <AlertCircle className="w-4 h-4" />
-              </div>
-              <h4 className="font-bold text-sm text-brand-gray mb-2">Tolerancia de Espera</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">
-                El sistema asigna un margen de espera de máximo <b>15 minutos</b>. Si transcurrido ese tiempo el grupo asignado no reporta presencia en mostrador, la reserva expira automáticamente liberando el espacio al servicio.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 7: Location and Key point */}
-          <div className="bg-white border border-brand-border p-8 rounded-sm hover:border-brand-blue transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div className="w-8 h-8 bg-brand-light text-brand-blue flex items-center justify-center mb-4 rounded-sm">
-                <MapPin className="w-4 h-4" />
-              </div>
-              <h4 className="font-bold text-sm text-brand-gray mb-2">Punto de Entrega</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">
-                Las llaves de las salas, los marcadores y los controles remotos de los televisores deben solicitarse directamente en el <b>Puesto de préstamo y devolución del segundo piso</b> y deben retornarse exactamente en el mismo punto de atención.
-              </p>
-            </div>
-          </div>
-
         </div>
 
-        {/* SLA Information Segment */}
-        <div className="max-w-4xl mx-auto mt-16">
-          <ServiceSLA 
-            title="SLA: Reserva y Uso de Salas de Estudio Grupal"
-            items={salasSLA}
-          />
+        {/* Condiciones de uso */}
+        <div className="mt-10 md:mt-12 md:px-16">
+          <div className="bg-white border-b-[0.5px] border-brand-muted">
+            <button
+              type="button"
+              onClick={() => setCondicionesAbiertas((v) => !v)}
+              aria-expanded={condicionesAbiertas}
+              aria-controls="reserva-condiciones"
+              className="w-full flex items-center gap-4 p-4 text-left cursor-pointer"
+            >
+              <span className="flex-1 text-base font-bold leading-[1.3] text-black opacity-60">Condiciones de uso</span>
+              <img
+                src={iconoChevron}
+                alt=""
+                className={`size-4 brightness-0 opacity-60 transition-transform duration-200 ${condicionesAbiertas ? 'rotate-180' : ''}`}
+              />
+            </button>
+            {condicionesAbiertas && (
+              <ul id="reserva-condiciones" className="px-4 pb-5 flex flex-col gap-3 text-sm leading-[1.3] text-brand-gray-400">
+                {RESERVA_CONDICIONES.map((c) => (
+                  <li key={c} className="flex gap-2"><span aria-hidden="true">•</span>{c}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       </section>
     </div>

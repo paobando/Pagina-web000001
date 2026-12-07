@@ -211,7 +211,11 @@ function GrupoFiltro({ title, children }: { title: string; children: ReactNode }
 }
 
 function Chip({ children }: { children: ReactNode }) {
-  return <span className="bg-[#f4f4f5] px-2 py-1 text-xs leading-[1.3] text-[#666]">{children}</span>;
+  return (
+    <span className="border border-brand-border/80 bg-white px-2 py-0.5 text-xs leading-[1.35] text-brand-gray">
+      {children}
+    </span>
+  );
 }
 
 function FichaBase({ db }: { db: BaseDeDatos }) {
@@ -222,50 +226,68 @@ function FichaBase({ db }: { db: BaseDeDatos }) {
     { label: 'Tipo de recurso', items: db.recurso },
   ];
   return (
-    <article className="shadow-[0px_2px_15.1px_rgba(0,0,0,0.12)]">
-      <div className="flex flex-col gap-6 border border-brand-border bg-white p-5 md:flex-row md:items-center md:gap-8 md:p-8 xl:gap-10">
+    <article className="relative border border-brand-border bg-white shadow-[0px_2px_15.1px_rgba(0,0,0,0.08)] transition-colors hover:border-brand-gray">
+      <span
+        aria-hidden="true"
+        className={`absolute inset-x-0 top-0 h-[3px] ${db.abierta ? 'bg-tierra' : 'bg-brand-blue'}`}
+      />
+      <div className="flex flex-col gap-5 p-5 md:flex-row md:items-start md:gap-6 md:p-6">
         <div className="flex items-center gap-4 md:contents">
-          <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden border border-brand-border bg-white md:size-40 xl:size-[248px]">
+          <div
+            className={`relative flex size-16 shrink-0 items-center justify-center overflow-hidden border md:size-32 xl:size-36 ${
+              db.logo
+                ? 'border-brand-border bg-white'
+                : db.abierta
+                  ? 'border-tierra/30 bg-tierra/10 text-tierra-ink'
+                  : 'border-brand-blue/20 bg-brand-blue/5 text-brand-blue'
+            }`}
+          >
             {db.logo ? (
               <img src={db.logo} alt={`Logo de ${db.title}`} className="size-full object-cover" />
             ) : (
-              <span aria-hidden="true" className="text-2xl font-bold text-brand-gray-200 md:text-4xl xl:text-5xl">
+              <span aria-hidden="true" className="text-xl font-bold tracking-tight md:text-3xl xl:text-4xl">
                 {monograma(db.title)}
               </span>
             )}
           </div>
-          <h3 className="text-xl font-bold leading-[1.3] text-black md:hidden">{db.title}</h3>
+          <h3 className="text-xl font-bold leading-snug text-black md:hidden">{db.title}</h3>
         </div>
-        <div className="flex min-w-0 flex-1 flex-col justify-center gap-6">
-          <div className="flex flex-col gap-[18px]">
-            <div className="hidden flex-col items-start gap-[11px] md:flex">
-              <h3 className="text-2xl font-bold leading-[1.3] text-black">{db.title}</h3>
-              <span aria-hidden="true" className="h-0.5 w-full max-w-[140px] bg-black" />
+
+        <div className="flex min-w-0 flex-1 flex-col justify-between gap-4">
+          <div className="flex flex-col gap-2.5">
+            <div className="hidden flex-col items-start gap-2 md:flex">
+              <h3 className="text-xl font-bold leading-snug text-black md:text-2xl">{db.title}</h3>
+              <span aria-hidden="true" className="h-0.5 w-14 bg-black" />
             </div>
-            <p className="text-xs leading-[1.3] text-brand-gray-400">{db.description}</p>
+            <p className="text-sm leading-relaxed text-brand-gray-400">{db.description}</p>
           </div>
-          <hr className="border-brand-border" />
-          <div className="flex items-center justify-between gap-4">
-            <span className="flex items-center gap-2 text-xs leading-[1.3] text-brand-gray">
-              <img src={db.abierta ? globalIcon : candadoIcon} alt="" width={14} height={14} />
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-border pt-3.5">
+            <span
+              className={`flex items-center gap-2 text-xs font-semibold leading-[1.3] md:text-sm ${
+                db.abierta ? 'text-tierra-ink' : 'text-brand-gray'
+              }`}
+            >
+              <img src={db.abierta ? globalIcon : candadoIcon} alt="" width={15} height={15} />
               {db.abierta ? 'Acceso abierto' : 'Con usuario institucional'}
             </span>
             <Link
               to="/login"
-              className="flex h-10 shrink-0 items-center justify-center bg-black px-4 text-base font-bold leading-[1.3] text-white transition-opacity hover:opacity-80"
+              className="flex h-10 shrink-0 items-center justify-center bg-black px-5 text-sm font-bold leading-[1.3] text-white transition-colors hover:bg-brand-blue"
             >
               Acceder
             </Link>
           </div>
         </div>
       </div>
-      <div className="flex flex-col gap-3.5 border-x border-b border-brand-border bg-white px-5 py-4 md:px-8">
-        <p className="text-base font-bold leading-[1.3] text-[#525252]">Convenciones</p>
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-4 lg:grid-cols-4 lg:gap-x-0">
+
+      <div className="border-t border-brand-border bg-brand-light/70 px-5 py-3.5 md:px-6">
+        <p className="mb-2.5 text-xs font-bold leading-[1.3] text-[#525252]">Convenciones</p>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-4">
           {convenciones.map((c) => (
-            <div key={c.label} className="flex flex-col gap-2">
-              <dt className="text-[11px] leading-[1.3] text-brand-gray-200">{c.label}</dt>
-              <dd className="flex flex-wrap gap-2.5">
+            <div key={c.label} className="flex flex-col gap-1.5">
+              <dt className="text-[11px] font-semibold leading-[1.3] text-[#525252]">{c.label}</dt>
+              <dd className="flex flex-wrap gap-1.5">
                 {c.items.map((item) => (
                   <Fragment key={item}>
                     <Chip>{item}</Chip>
@@ -491,7 +513,7 @@ export function BasesDeDatos() {
           </div>
 
           {visibles.length > 0 ? (
-            <div className="flex flex-col gap-8 lg:gap-[42px]">
+            <div className="flex flex-col gap-5 lg:gap-6">
               {visibles.map((db) => (
                 <Fragment key={db.title}>
                   <FichaBase db={db} />

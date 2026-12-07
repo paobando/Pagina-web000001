@@ -1,12 +1,19 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Search, Menu, X, User, Globe, Mail, Phone, ChevronDown, ArrowRight, Video, Sparkles, HelpCircle, ExternalLink } from 'lucide-react';
-import { useState, useRef } from 'react';
+import { Menu, X } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SearchModal } from './SearchModal';
-import simboloTierraBlanco from '../assets/territorio/simbolo-tierra-blanco.svg';
-import simboloFuegoBlanco from '../assets/territorio/simbolo-fuego-blanco.svg';
-import simboloAguaBlanco from '../assets/territorio/simbolo-agua-blanco.svg';
-import simboloAireBlanco from '../assets/territorio/simbolo-aire-blanco.svg';
+// Marca e íconos exportados del Figma "Bib UX · Página web" (componentes Menú y Footer)
+import logoIcesi from '../assets/marca/logo-icesi.svg';
+import logoBiblioteca from '../assets/marca/logo-biblioteca.svg';
+import iconoChevron from '../assets/iconos/chevron-down.svg';
+import iconoBuscar from '../assets/iconos/search.svg';
+import iconoFacebook from '../assets/iconos/facebook.svg';
+import iconoInstagram from '../assets/iconos/instagram.svg';
+import iconoYoutube from '../assets/iconos/youtube.svg';
+import iconoTelefono from '../assets/iconos/phone.svg';
+import iconoCorreo from '../assets/iconos/mail.svg';
+import iconoUbicacion from '../assets/iconos/map-pin.svg';
 
 interface SubNavItem {
   label: string;
@@ -29,7 +36,7 @@ const mainNav: NavItem[] = [
     label: 'Recursos de información', 
     path: '/recursos-de-informacion',
     children: [
-      { label: 'Catálogo público (EDS)', path: '/catalogo-publico', externalUrl: 'https://biblioteca2.icesi.edu.co/cgi-olib/', desc: 'Encuentra libros físicos y colecciones mediante el descubridor EDS' },
+      { label: 'Catálogo público', path: '/catalogo-publico', externalUrl: 'https://research.ebsco.com/c/umfcdn/search/results?limiters=&q=&type=0', desc: 'Encuentra libros físicos y colecciones mediante el descubridor EDS' },
       { label: 'Bases de datos', path: '/bases-de-datos', desc: 'Contenidos digitales y revistas científicas indexadas por área' },
       { label: 'Repositorio académico', path: '/repositorio-academico', desc: 'Tesis, producción científica y memoria intelectual de Icesi' },
       { label: 'Repositorio audiovisual', path: '/repositorio-audiovisual', externalUrl: 'https://audiovisuales.icesi.edu.co', desc: 'Conferencias magistrales, lecciones académicas y podcasts' },
@@ -60,7 +67,7 @@ const mainNav: NavItem[] = [
     ]
   },
   { 
-    label: 'La biblioteca', 
+    label: 'La Biblioteca', 
     path: '/la-biblioteca',
     children: [
       { label: 'Quiénes somos', path: '/quienes-somos', desc: 'Conoce nuestro equipo de trabajo, misión y pilares institucionales' },
@@ -81,448 +88,348 @@ const mainNav: NavItem[] = [
   },
 ];
 
+
+/** Ítem de submenú: enlace externo (pestaña nueva) o ruta interna. */
+function SubLink({ sub, onNavigate, className }: { key?: string; sub: SubNavItem; onNavigate: () => void; className: string }) {
+  return sub.externalUrl ? (
+    <a href={sub.externalUrl} target="_blank" rel="noopener noreferrer" onClick={onNavigate} className={className}>
+      {sub.label}
+    </a>
+  ) : (
+    <Link to={sub.path} onClick={onNavigate} className={className}>
+      {sub.label}
+    </Link>
+  );
+}
+
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
-  const [mobileExpanded, setMobileExpanded] = useState<string | null>('/recursos-de-informacion');
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [openNav, setOpenNav] = useState<string | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const location = useLocation();
 
-  const handleMouseEnter = (path: string) => {
+  // Al cambiar de página se cierran los menús
+  useEffect(() => {
+    setOpenNav(null);
+    setIsOpen(false);
+  }, [location.pathname]);
+
+  const openMenu = (path: string) => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
     }
-    setHoveredNav(path);
+    setOpenNav(path);
   };
 
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => {
-      setHoveredNav(null);
-    }, 180);
+  const closeMenuSoon = () => {
+    timeoutRef.current = setTimeout(() => setOpenNav(null), 180);
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-black text-white shadow-lg">
-      <SearchModal 
-        isOpen={isSearchOpen} 
-        onClose={() => setIsSearchOpen(false)} 
-      />
-      
-      {/* Main Header */}
-      <div className="bg-[#5454E9] max-w-[1600px] mx-auto px-4 md:px-12 flex items-center justify-between h-20 md:h-24">
-        {/* Logo Section */}
-        <Link to="/inicio" className="flex items-center gap-4 group shrink-0">
-          <div className="relative w-10 h-10 md:w-12 md:h-12 flex items-center justify-center">
-            <div className="absolute inset-0 border-2 border-white rounded-full opacity-20 group-hover:opacity-40 transition-opacity"></div>
-            <div className="w-6 h-6 border-t-2 border-r-2 border-white rounded-full animate-pulse"></div>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-1 h-1 bg-white rounded-full"></div>
-            </div>
-          </div>
-          <div className="flex flex-col leading-tight">
-            <span className="text-xs md:text-xs font-medium uppercase tracking-widest text-white/60">Universidad</span>
-            <span className="text-xl md:text-3xl font-black tracking-tighter text-white">ICESI</span>
-          </div>
-        </Link>
+    <header className="sticky top-0 z-50 w-full bg-brand-blue text-white">
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
 
-        {/* Desktop Nav */}
-        <nav className="hidden xl:flex items-center space-x-8 lg:space-x-10 ml-auto pr-10">
-          {mainNav.map((item) => {
-            const isActive = location.pathname.startsWith(item.path);
-            const isMenuOpen = hoveredNav === item.path;
+      {/* Figma: Menú=Navbar · azul #5454E9, 100px de alto, padding lateral 64px */}
+      <div className="mx-auto flex h-20 items-center justify-between px-6 xl:h-[100px] xl:px-8 2xl:px-16">
+        <a
+          href="https://www.icesi.edu.co"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0"
+          aria-label="Universidad Icesi (abre en una pestaña nueva)"
+        >
+          <img src={logoIcesi} alt="" className="block h-10 w-auto xl:h-[52px]" />
+        </a>
 
-            return (
-              <div
-                key={item.path}
-                className="relative py-6"
-                onMouseEnter={() => handleMouseEnter(item.path)}
-                onMouseLeave={handleMouseLeave}
-              >
-                <div className="flex items-center gap-1.5 cursor-pointer">
-                  <Link
-                    to={item.path}
-                    className="text-sm font-bold tracking-tight text-white hover:text-white/80 transition-colors"
+        {/* Escritorio */}
+        <div className="hidden h-full items-center gap-7 xl:flex">
+          <nav aria-label="Principal" className="flex h-full items-center gap-3.5">
+            {mainNav.map((item) => {
+              const isMenuOpen = openNav === item.path;
+              const isActive = location.pathname.startsWith(item.path);
+
+              return (
+                <div
+                  key={item.path}
+                  className="relative flex h-full items-center"
+                  onMouseEnter={() => openMenu(item.path)}
+                  onMouseLeave={closeMenuSoon}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isMenuOpen}
+                    aria-haspopup="true"
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => setOpenNav(isMenuOpen ? null : item.path)}
+                    onKeyDown={(e) => e.key === 'Escape' && setOpenNav(null)}
+                    className={`flex h-full cursor-pointer items-center justify-center gap-1 px-4 text-base font-bold leading-[1.3] whitespace-nowrap text-white transition-colors ${
+                      isMenuOpen ? 'bg-black' : 'hover:bg-black/20'
+                    }`}
                   >
                     {item.label}
-                  </Link>
-                  {item.children && (
-                    <ChevronDown className={`w-3.5 h-3.5 text-white/80 transition-transform duration-200 ${isMenuOpen ? 'rotate-180' : ''}`} />
-                  )}
+                    <img
+                      src={iconoChevron}
+                      alt=""
+                      className={`size-5 transition-transform duration-200 ${isMenuOpen ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+
+                  {/* Figma: Dropdown · fondo negro, opciones de 16px separadas por línea gris */}
+                  <AnimatePresence>
+                    {isMenuOpen && item.children && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.15, ease: 'easeOut' }}
+                        className="absolute left-0 top-full z-50 flex w-[351px] min-w-full flex-col gap-1 bg-black p-4"
+                      >
+                        {item.children.map((sub, i) => (
+                          <SubLink
+                            key={sub.path}
+                            sub={sub}
+                            onNavigate={() => setOpenNav(null)}
+                            className={`flex items-center px-3 py-4 text-base leading-normal text-white transition-colors hover:bg-white/10 ${
+                              i < item.children!.length - 1 ? 'border-b-[0.5px] border-brand-muted' : ''
+                            }`}
+                          />
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
+              );
+            })}
+          </nav>
 
-                {/* Underline indicator */}
-                {isActive ? (
-                  <motion.div 
-                    layoutId="nav-underline"
-                    className="absolute bottom-4 left-0 w-full h-0.5 bg-brand-yellow" 
-                  />
-                ) : (
-                  <div className="absolute bottom-4 left-0 w-0 h-0.5 bg-white/40 group-hover:w-full transition-all duration-300" />
-                )}
-
-                {/* Dropdown Menu Popover */}
-                <AnimatePresence>
-                  {isMenuOpen && item.children && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                      transition={{ duration: 0.18, ease: 'easeOut' }}
-                      className="absolute top-full left-0 mt-0 w-80 md:w-96 bg-white text-brand-gray border border-gray-200 rounded-2xl shadow-2xl p-4 z-50 overflow-hidden"
-                    >
-                      <div className="space-y-1">
-                        {item.children.map((sub) => {
-                          const content = (
-                            <>
-                              <div className="pr-2">
-                                <div className="flex items-center gap-2">
-                                  {sub.isDivider && (
-                                    <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                                  )}
-                                  <span className={`text-xs font-bold transition-colors ${sub.isDivider ? 'text-gray-900 font-extrabold' : 'text-gray-800 group-hover/sub:text-brand-blue'}`}>
-                                    {sub.label}
-                                  </span>
-                                  {sub.badge && (
-                                    <span className="px-1.5 py-0.5 bg-brand-yellow text-brand-gray text-xs font-black rounded uppercase tracking-wider">
-                                      {sub.badge}
-                                    </span>
-                                  )}
-                                </div>
-                                {sub.desc && (
-                                  <p className="text-xs text-gray-500 group-hover/sub:text-gray-500 transition-colors line-clamp-1 mt-0.5">
-                                    {sub.desc}
-                                  </p>
-                                )}
-                              </div>
-                              {sub.externalUrl ? (
-                                <ExternalLink className="w-3.5 h-3.5 text-gray-300 group-hover/sub:text-brand-blue transition-all shrink-0 mt-1" />
-                              ) : (
-                                <ArrowRight className="w-3.5 h-3.5 text-gray-300 group-hover/sub:text-brand-blue group-hover/sub:translate-x-1 transition-all shrink-0 mt-1" />
-                              )}
-                            </>
-                          );
-
-                          return (
-                            <div key={sub.path}>
-                              {sub.isDivider && (
-                                <div className="my-2 border-t border-gray-100" />
-                              )}
-                              {sub.externalUrl ? (
-                                <a
-                                  href={sub.externalUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  onClick={() => setHoveredNav(null)}
-                                  className="group/sub flex items-start justify-between p-2.5 rounded-xl hover:bg-slate-50 transition-colors"
-                                >
-                                  {content}
-                                </a>
-                              ) : (
-                                <Link
-                                  to={sub.path}
-                                  onClick={() => setHoveredNav(null)}
-                                  className="group/sub flex items-start justify-between p-2.5 rounded-xl hover:bg-slate-50 transition-colors"
-                                >
-                                  {content}
-                                </Link>
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-
-          <motion.button 
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
+          <button
+            type="button"
             onClick={() => setIsSearchOpen(true)}
-            className="p-2 text-white hover:text-brand-yellow transition-colors cursor-pointer"
+            className="flex h-10 cursor-pointer items-center justify-center px-4 transition-opacity hover:opacity-80"
             aria-label="Buscar en la biblioteca"
           >
-            <Search className="w-5 h-5" />
-          </motion.button>
-        </nav>
-
-        {/* Mobile Toggle */}
-        <div className="flex items-center gap-4 xl:hidden">
-          <button 
-            onClick={() => setIsSearchOpen(true)}
-            className="p-2 text-white hover:text-white/70 transition-colors"
-            aria-label="Abrir buscador"
-          >
-            <Search className="w-6 h-6" />
+            <img src={iconoBuscar} alt="" className="size-5" />
           </button>
-          <button 
-            className="p-2 text-white cursor-pointer" 
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Abrir menú móvil"
+
+          <Link to="/inicio" aria-label="Biblioteca, ir al inicio" className="shrink-0">
+            <img src={logoBiblioteca} alt="" className="block h-[15px] w-[90px]" />
+          </Link>
+        </div>
+
+        {/* Móvil y tableta */}
+        <div className="flex items-center gap-1 xl:hidden">
+          <button
+            type="button"
+            onClick={() => setIsSearchOpen(true)}
+            className="flex size-11 items-center justify-center"
+            aria-label="Buscar en la biblioteca"
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <img src={iconoBuscar} alt="" className="size-6" />
+          </button>
+          <button
+            type="button"
+            className="flex size-11 cursor-pointer items-center justify-center text-white"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+          >
+            {isOpen ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Menú móvil: mismo lenguaje del dropdown de escritorio (negro, líneas grises) */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
+          <motion.nav
+            aria-label="Principal"
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="xl:hidden absolute top-full left-0 w-full bg-slate-950 border-t border-white/10 shadow-2xl px-6 py-8 z-40 overflow-y-auto max-h-[85vh]"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="absolute left-0 top-full z-40 max-h-[calc(100vh-5rem)] w-full overflow-y-auto bg-black px-6 pb-8 pt-2 xl:hidden"
           >
-            <div className="flex flex-col space-y-4">
+            <ul>
               {mainNav.map((item) => {
                 const isExpanded = mobileExpanded === item.path;
-
                 return (
-                  <div key={item.path} className="border-b border-white/10 pb-4">
-                    <div className="flex items-center justify-between">
-                      <Link
-                        to={item.path}
-                        onClick={() => setIsOpen(false)}
-                        className="text-lg font-black text-white hover:text-brand-yellow tracking-tight"
-                      >
-                        {item.label}
-                      </Link>
-                      {item.children && (
-                        <button
-                          type="button"
-                          onClick={() => setMobileExpanded(isExpanded ? null : item.path)}
-                          className="p-2 text-white/70 hover:text-white"
-                          aria-label="Alternar submenú"
-                        >
-                          <ChevronDown className={`w-5 h-5 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
-                        </button>
-                      )}
-                    </div>
-
-                    {/* Submenu in Mobile */}
-                    {item.children && isExpanded && (
-                      <div className="mt-3 pl-3 space-y-2.5 border-l-2 border-brand-blue/50">
-                        {item.children.map((sub) =>
-                          sub.externalUrl ? (
-                            <a
-                              key={sub.path}
-                              href={sub.externalUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => setIsOpen(false)}
-                              className="flex items-center justify-between py-1.5 text-sm font-semibold text-white/80 hover:text-white"
-                            >
-                              <span className="flex items-center gap-2">
-                                {sub.label}
-                                {sub.badge && (
-                                  <span className="px-1.5 py-0.2 bg-brand-yellow text-slate-900 text-xs font-black rounded uppercase">
-                                    {sub.badge}
-                                  </span>
-                                )}
-                              </span>
-                              <ExternalLink className="w-3.5 h-3.5 text-white/40" />
-                            </a>
-                          ) : (
-                            <Link
-                              key={sub.path}
-                              to={sub.path}
-                              onClick={() => setIsOpen(false)}
-                              className="flex items-center justify-between py-1.5 text-sm font-semibold text-white/80 hover:text-white"
-                            >
-                              <span className="flex items-center gap-2">
-                                {sub.label}
-                                {sub.badge && (
-                                  <span className="px-1.5 py-0.2 bg-brand-yellow text-slate-900 text-xs font-black rounded uppercase">
-                                    {sub.badge}
-                                  </span>
-                                )}
-                              </span>
-                              <ArrowRight className="w-3.5 h-3.5 text-white/40" />
-                            </Link>
-                          )
-                        )}
+                  <li key={item.path} className="border-b-[0.5px] border-brand-muted">
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => setMobileExpanded(isExpanded ? null : item.path)}
+                      className="flex w-full items-center justify-between py-4 text-left text-base font-bold leading-[1.3] text-white"
+                    >
+                      {item.label}
+                      <img
+                        src={iconoChevron}
+                        alt=""
+                        className={`size-5 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                    {isExpanded && item.children && (
+                      <div className="flex flex-col pb-3 pl-3">
+                        {item.children.map((sub) => (
+                          <SubLink
+                            key={sub.path}
+                            sub={sub}
+                            onNavigate={() => setIsOpen(false)}
+                            className="py-3 text-base leading-normal text-white/90 hover:text-white"
+                          />
+                        ))}
                       </div>
                     )}
-                  </div>
+                  </li>
                 );
               })}
-
-              <div className="pt-4 grid grid-cols-2 gap-4 border-t border-white/10">
-                <Link
-                  to="/contacto"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-3 text-xs font-bold text-white/70 hover:text-white transition-colors"
-                >
-                  <span className="p-2 bg-white/5 rounded-sm"><Phone className="w-4 h-4" /></span>
-                  Contacto
-                </Link>
-                <Link
-                  to="/preguntas-frecuentes"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-3 text-xs font-bold text-white/70 hover:text-white transition-colors"
-                >
-                  <span className="p-2 bg-white/5 rounded-sm"><HelpCircle className="w-4 h-4" /></span>
-                  Preguntas frecuentes
-                </Link>
-              </div>
-
-              <div className="pt-6 text-center">
-                 <span className="text-2xl font-black italic tracking-tighter uppercase opacity-20">Biblioteca Icesi</span>
-              </div>
-            </div>
-          </motion.div>
+            </ul>
+            <Link to="/inicio" onClick={() => setIsOpen(false)} aria-label="Biblioteca, ir al inicio" className="mt-8 inline-block">
+              <img src={logoBiblioteca} alt="" className="block h-[15px] w-[90px]" />
+            </Link>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>
   );
 }
 
-export function Footer() {
-  const [openSection, setOpenSection] = useState<string | null>(null);
+/** Título de columna del footer: 18px bold con línea blanca de 1.5px que cubre la mitad del título (Figma). */
+function FooterTitle({ children }: { children: string }) {
+  return (
+    <div className="flex w-fit flex-col gap-[11px]">
+      <h2 className="text-lg font-bold leading-[1.3] text-white">{children}</h2>
+      <span className="h-[1.5px] w-1/2 bg-white" aria-hidden="true" />
+    </div>
+  );
+}
 
-  const toggleSection = (sec: string) => {
-    setOpenSection(openSection === sec ? null : sec);
-  };
+const footerLinks: { label: string; to?: string; href?: string }[] = [
+  { label: 'Catálogo público', href: 'https://research.ebsco.com/c/umfcdn/search/results?limiters=&q=&type=0' },
+  { label: 'Reserva de salas', href: 'https://banner9.icesi.edu.co/ic_reservas/login?expired=true' },
+  { label: 'Préstamo de equipos', to: '/prestamo-de-recursos-moviles' },
+  { label: 'Formación y asesoría', to: '/formacion-y-asesoria' },
+  { label: 'Preguntas frecuentes', to: '/preguntas-frecuentes' },
+];
+
+const socialLinks = [
+  { label: 'Facebook', href: 'https://www.facebook.com', icon: iconoFacebook },
+  { label: 'Instagram', href: 'https://www.instagram.com', icon: iconoInstagram },
+  { label: 'YouTube', href: 'https://www.youtube.com', icon: iconoYoutube },
+];
+
+const horario = [
+  { dias: 'Lunes - viernes:', horas: '7:00 a. m. - 9:00 p. m.' },
+  { dias: 'Sábados:', horas: '7:00 a. m. - 5:00 p. m.' },
+  { dias: 'Domingos y festivos:', horas: 'Cerrado' },
+];
+
+export function Footer() {
+  const linkClass = 'text-base leading-normal text-white hover:underline underline-offset-4';
 
   return (
-    <footer className="bg-[#5454E9] text-white pt-12 pb-8 border-t border-white/20">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        
-        {/* Desktop Grid / Mobile Accordions */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 pb-12 border-b border-white/20">
-          
-          {/* Col 1: Identity & Description */}
-          <div className="space-y-4">
-            {/* Firma "Biblioteca · Territorio de saberes" */}
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-2.5">
-                <span className="text-white font-bold text-lg leading-none">Biblioteca</span>
-                <span className="flex items-center gap-1" aria-hidden="true">
-                  {[simboloTierraBlanco, simboloFuegoBlanco, simboloAguaBlanco, simboloAireBlanco].map((src, i) => (
-                    <img key={i} src={src} alt="" className="h-4 w-auto" />
-                  ))}
-                </span>
-              </div>
-              <span className="text-white text-xl font-extralight leading-tight">Territorio de saberes</span>
-            </div>
-            <p className="text-white/90 text-xs sm:text-sm leading-relaxed max-w-sm">
-              Un territorio de saberes para el conocimiento, la cultura y la creatividad, abierto a la comunidad Icesi y a quien nos visite.
+    // Figma: Footer (Property 1=Bib) · azul #5454E9, padding 64px / 48px
+    <footer className="bg-brand-blue px-6 py-12 text-white md:px-10 xl:px-16">
+      <div className="flex flex-col gap-[34px]">
+        <div className="flex flex-col gap-10 md:flex-row md:flex-wrap md:justify-between md:gap-x-10 md:gap-y-12">
+          {/* Marca */}
+          <div className="flex w-full flex-col gap-8 md:w-[328px]">
+            <Link to="/inicio" aria-label="Biblioteca, ir al inicio" className="self-start">
+              <img src={logoBiblioteca} alt="" className="block h-[30.4px] w-[176.6px]" />
+            </Link>
+            <p className="text-base leading-[1.3] text-white">
+              Conocimiento, creatividad y cultura en un solo lugar. Te acompañamos a estudiar, investigar y crear, con
+              recursos confiables y espacios para encontrarte con otros.
             </p>
-            <div className="flex items-center gap-3 pt-1">
-              <span className="text-xs font-bold uppercase tracking-widest text-white/70">Síguenos:</span>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-7 h-7 bg-white/10 hover:bg-white hover:text-[#5454E9] flex items-center justify-center text-xs font-bold transition-colors">ig</a>
-              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-7 h-7 bg-white/10 hover:bg-white hover:text-[#5454E9] flex items-center justify-center text-xs font-bold transition-colors">fb</a>
-              <a href="https://x.com" target="_blank" rel="noreferrer" className="w-7 h-7 bg-white/10 hover:bg-white hover:text-[#5454E9] flex items-center justify-center text-xs font-bold transition-colors">x</a>
+            <div className="flex items-center gap-6">
+              {socialLinks.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="flex size-8 items-center justify-center rounded-full border border-white transition-colors hover:bg-white/15"
+                >
+                  <img src={s.icon} alt="" className="size-4" />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Col 2: Enlaces rápidos (exact menu names) */}
-          <div className="border-t md:border-t-0 border-white/20 pt-4 md:pt-0">
-            <button 
-              onClick={() => toggleSection('links')}
-              className="w-full flex items-center justify-between md:cursor-default font-black text-sm md:text-base tracking-tight mb-3 md:mb-4 border-l-4 border-brand-yellow pl-2 text-left"
-            >
-              <span>Enlaces rápidos</span>
-              <ChevronDown className={`w-4 h-4 md:hidden transition-transform ${openSection === 'links' ? 'rotate-180' : ''}`} />
-            </button>
-            <ul className={`space-y-2.5 text-xs md:text-sm text-white/90 font-medium ${openSection === 'links' ? 'block' : 'hidden md:block'}`}>
-              <li>
-                <Link to="/recursos-de-informacion" className="hover:text-brand-yellow transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-white/40" /> Recursos de información
-                </Link>
+          {/* Enlaces rápidos */}
+          <div className="flex flex-col gap-6 self-start">
+            <FooterTitle>Enlaces rápidos</FooterTitle>
+            <ul className="flex w-[199px] flex-col gap-4">
+              {footerLinks.map((l) => (
+                <li key={l.label}>
+                  {l.href ? (
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link to={l.to!} className={linkClass}>
+                      {l.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contacto */}
+          <div className="flex flex-col gap-6 self-start">
+            <FooterTitle>Contacto</FooterTitle>
+            <ul className="flex flex-col gap-4 text-base leading-[1.3]">
+              <li className="flex items-center gap-3">
+                <img src={iconoTelefono} alt="" className="size-6 shrink-0" />
+                <a href="tel:+576025552334,4157" className="hover:underline underline-offset-4">
+                  (602) 555 2334 ext. 4157
+                </a>
               </li>
-              <li>
-                <Link to="/servicios" className="hover:text-brand-yellow transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-white/40" /> Servicios
-                </Link>
+              <li className="flex items-center gap-3">
+                <img src={iconoCorreo} alt="" className="size-6 shrink-0" />
+                <a href="mailto:servicios-biblioteca@listas.icesi.edu.co" className="break-all hover:underline underline-offset-4">
+                  servicios-biblioteca@listas.icesi.edu.co
+                </a>
               </li>
-              <li>
-                <Link to="/formacion-e-investigacion" className="hover:text-brand-yellow transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-white/40" /> Formación e investigación
-                </Link>
-              </li>
-              <li>
-                <Link to="/la-biblioteca" className="hover:text-brand-yellow transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-white/40" /> La biblioteca
-                </Link>
-              </li>
-              <li>
-                <Link to="/yo-soy" className="hover:text-brand-yellow transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-white/40" /> Yo soy
-                </Link>
+              <li className="flex items-center gap-3">
+                <img src={iconoUbicacion} alt="" className="size-6 shrink-0" />
+                <span>Calle 18 No. 122-135, Cali, Colombia</span>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Contacto */}
-          <div className="border-t md:border-t-0 border-white/20 pt-4 md:pt-0">
-            <button 
-              onClick={() => toggleSection('contact')}
-              className="w-full flex items-center justify-between md:cursor-default font-black text-sm md:text-base tracking-tight mb-3 md:mb-4 border-l-4 border-brand-yellow pl-2 text-left"
-            >
-              <span>Contacto</span>
-              <ChevronDown className={`w-4 h-4 md:hidden transition-transform ${openSection === 'contact' ? 'rotate-180' : ''}`} />
-            </button>
-            <ul className={`space-y-3 text-xs md:text-sm text-white/90 ${openSection === 'contact' ? 'block' : 'hidden md:block'}`}>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-brand-yellow shrink-0" />
-                <span>(602) 555 2334 ext. 4120</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-brand-yellow shrink-0" />
-                <span>biblioteca@icesi.edu.co</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Globe className="w-4 h-4 text-brand-yellow shrink-0 mt-0.5" />
-                <span>Calle 18 No. 122-135, Pance, Cali</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Horario (Jornada continua) */}
-          <div className="border-t md:border-t-0 border-white/20 pt-4 md:pt-0">
-            <button 
-              onClick={() => toggleSection('hours')}
-              className="w-full flex items-center justify-between md:cursor-default font-black text-sm md:text-base tracking-tight mb-3 md:mb-4 border-l-4 border-brand-yellow pl-2 text-left"
-            >
-              <span>Horario de atención</span>
-              <ChevronDown className={`w-4 h-4 md:hidden transition-transform ${openSection === 'hours' ? 'rotate-180' : ''}`} />
-            </button>
-            <div className={`space-y-2 text-xs md:text-sm ${openSection === 'hours' ? 'block' : 'hidden md:block'}`}>
-              <div className="bg-white/10 p-3 rounded-lg border border-white/20 space-y-2">
-                <div className="flex flex-col">
-                  <span className="font-bold text-white">Lunes a viernes:</span>
-                  <span className="text-white/90 font-medium">7:00 am - 9:00 pm</span>
+          {/* Horario */}
+          <div className="flex w-full flex-col gap-6 self-start md:w-[300px]">
+            <FooterTitle>Horario de atención</FooterTitle>
+            <div className="flex flex-col gap-[13px] text-base text-white">
+              {horario.map((h) => (
+                <div key={h.dias} className="flex flex-col gap-1.5 leading-[1.3]">
+                  <span>{h.dias}</span>
+                  <span className="font-semibold">{h.horas}</span>
                 </div>
-                <div className="flex flex-col border-t border-white/10 pt-1.5">
-                  <span className="font-bold text-white">Sábados:</span>
-                  <span className="text-white/90 font-medium">8:00 am - 5:00 pm</span>
-                </div>
-                <div className="flex flex-col border-t border-white/10 pt-1.5">
-                  <span className="font-bold text-white">Domingos y festivos:</span>
-                  <span className="text-white/70 italic">Cerrado</span>
-                </div>
-              </div>
+              ))}
+              <p className="font-extralight leading-normal">Jornada continua de lunes a sábado</p>
             </div>
           </div>
-
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/80 font-bold uppercase tracking-wider">
-          <span>© 2026 Universidad Icesi · Biblioteca</span>
-          <div className="flex items-center gap-5">
-            <Link to="/quienes-somos" className="hover:text-brand-yellow transition-colors">Quiénes somos</Link>
-            <Link to="/preguntas-frecuentes" className="hover:text-brand-yellow transition-colors">Preguntas frecuentes</Link>
-            <Link to="/contacto" className="hover:text-brand-yellow transition-colors">PQRS</Link>
-          </div>
-        </div>
+        <hr className="border-0 border-t border-white" />
 
+        <div className="flex flex-col gap-4 text-sm leading-[1.3] sm:flex-row sm:items-start sm:justify-between">
+          <p>Universidad Icesi - Biblioteca</p>
+          <a
+            href="https://www.icesi.edu.co/politica-de-privacidad-de-los-sitios-web/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline underline-offset-4"
+          >
+            Políticas de privacidad
+          </a>
+        </div>
       </div>
     </footer>
   );

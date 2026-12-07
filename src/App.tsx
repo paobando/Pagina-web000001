@@ -2,7 +2,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import React, { useEffect } from 'react';
 import { Header, Footer } from './components/Layout';
 import Inicio from './pages/Inicio';
-import { RecursosInformacion, BuscarTodo, BasesDeDatos } from './pages/RecursosInformacion';
+import { RecursosInformacion, BuscarTodo } from './pages/RecursosInformacion';
+import { BasesDeDatos } from './pages/BasesDeDatos';
 import { CatalogoPublico, RepositorioAcademico, RepositorioAudiovisual, Datover, GuiasTutoriales } from './pages/RecursosEspecializados';
 import { ServiciosPrestamos, ReservaSalas, PrestamoMaterial, PrestamoRecursosMoviles, ExtensionCultural, CulturaCreatividad, Tocadiscos } from './pages/ServiciosPrestamos';
 import { ApoyoAcademico, FormacionInvestigacion, FormacionAsesoria, CheckBit, VigilanciaEstrategica, CompraMaterial } from './pages/ApoyoAcademico';

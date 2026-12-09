@@ -601,20 +601,20 @@ export default function BookSlider({ eyebrow, title, description, className, com
                   <div className="bg-brand-light border-b border-brand-border px-4 py-3 flex items-center justify-between gap-2 flex-nowrap">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <MapPin className="w-4 h-4 text-brand-blue shrink-0" />
-                      <span className="text-[11px] font-black text-brand-gray uppercase tracking-wide whitespace-nowrap truncate">Localización en Biblioteca</span>
+                      <span className="text-xs font-black text-brand-gray uppercase tracking-wide whitespace-nowrap truncate">Localización en Biblioteca</span>
                     </div>
-                    <span className="text-[11px] font-mono font-bold bg-white border border-brand-border px-2 py-1 text-brand-gray rounded-sm shadow-2xs whitespace-nowrap shrink-0">
+                    <span className="text-xs font-mono font-bold bg-white border border-brand-border px-2 py-1 text-brand-gray rounded-sm shadow-2xs whitespace-nowrap shrink-0">
                       Código: {selectedBook.callNumber}
                     </span>
                   </div>
                   
                   <div className="px-4 py-4 flex flex-row justify-between items-center gap-3 flex-nowrap">
                     <div className="min-w-0">
-                      <h5 className="text-[11px] font-black uppercase text-gray-500 tracking-wide mb-0.5 whitespace-nowrap">Ubicación de Colección</h5>
+                      <h5 className="text-xs font-black uppercase text-gray-500 tracking-wide mb-0.5 whitespace-nowrap">Ubicación de Colección</h5>
                       <p className="text-sm font-black text-brand-gray whitespace-nowrap truncate">{selectedBook.location}</p>
                     </div>
                     <div className="text-right shrink-0">
-                      <span className={`inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide px-2.5 py-1 whitespace-nowrap ${
+                      <span className={`inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wide px-2.5 py-1 whitespace-nowrap ${
                         selectedBook.available 
                           ? 'bg-green-50 text-green-700 border border-green-200' 
                           : 'bg-amber-50 text-amber-700 border border-amber-200'

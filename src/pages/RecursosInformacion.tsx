@@ -1,6 +1,6 @@
 import { useState, useMemo, FormEvent, useEffect } from 'react';
 import { Search, Database, Book, FileText, Globe, ArrowRight, Info, Filter, Video } from 'lucide-react';
-import { PageHeader, WireframeCard, HubHighlights } from '../components/UI';
+import { PageHeader, WireframeCard, HubDirectory } from '../components/UI';
 import { Link, useSearchParams } from 'react-router-dom';
 
 export function RecursosInformacion() {
@@ -20,17 +20,7 @@ export function RecursosInformacion() {
         breadcrumbs={[{ label: 'Recursos de información' }]}
       />
 
-      <HubHighlights popular={{ title: 'Bases de datos', note: 'Scopus, JSTOR y más de 100 plataformas, también desde casa.', path: '/bases-de-datos' }} pillar="investigacion" />
-      
-      <section className="wireframe-section">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {resources.map((res) => (
-            <div key={res.path}>
-              <WireframeCard {...res} />
-            </div>
-          ))}
-        </div>
-      </section>
+      <HubDirectory items={resources} popular={{ path: '/bases-de-datos', note: 'Scopus, JSTOR y más de 100 plataformas, también desde casa.' }} pillar="investigacion" />
 
       <section className="bg-brand-light py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-8">

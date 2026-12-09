@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { SectionReveal } from '../components/UI';
 import BookSlider, { BookCover, findBook } from '../components/BookSlider';
 import PisosExplorer from '../components/PisosExplorer';
-import { type Pillar, WEEKDAYS, MONTHS, cap, daysFromNow, WEEK_EVENTS, WEEK_COUNT } from '../constants/agenda';
+import { type Pillar, WEEKDAYS, MONTHS, cap, daysFromNow, WEEK_EVENTS, WEEK_COUNT, openStatus } from '../constants/agenda';
 
 // Identidad "Biblioteca · Territorio de saberes" (trazos extraídos del documento de marca)
 import ilustracionTerritorio from '../assets/territorio/territorio.svg';
@@ -20,6 +20,17 @@ import simboloAire from '../assets/territorio/simbolo-aire.svg';
 /* Regla: máximo 3 ítems por bloque curado para no saturar.           */
 /* ------------------------------------------------------------------ */
 
+
+/** Foto del edificio que ya usa el sitio al aire (icesi.edu.co/biblioteca). Si no carga, se ve la ilustración. */
+const FOTO_EDIFICIO = 'https://www.icesi.edu.co/biblioteca/wp-content/themes/biblioteca-icesi/assets/images/hero-bg.jpg';
+
+/** "Búsquedas más frecuentes" del sitio al aire (dic 2026). */
+const BUSQUEDAS_FRECUENTES: { label: string; path: string }[] = [
+  { label: 'Reservar sala', path: '/reserva-de-salas' },
+  { label: 'Euromonitor', path: '/bases-de-datos?q=Euromonitor' },
+  { label: 'Academic Search', path: '/bases-de-datos?q=Academic%20Search' },
+  { label: 'Mi usuario', path: '/login' },
+];
 
 /* Recomendados de la semana: se mezclan con la agenda para que siempre haya algo que hacer,
    aunque no puedas ir a un evento. Máximo uno por tipo. Contenido de ejemplo con títulos reales. */
@@ -149,12 +160,14 @@ export default function Inicio() {
   const [recoFilter, setRecoFilter] = React.useState<RecoKind | 'todo'>('todo');
   const show = (k: RecoKind) => recoFilter === 'todo' || recoFilter === k;
   const featuredDate = daysFromNow(featured.offset);
+  const [fotoOk, setFotoOk] = React.useState(true);
+  const estado = openStatus(new Date());
 
   return (
     <div className="flex flex-col">
       {/* 01 · Portada — Biblioteca · Territorio de saberes */}
       <section className="relative bg-white border-b border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 relative z-10">
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm md:text-base text-brand-gray mb-4">
               <span className="font-bold text-agua">Biblioteca</span>
@@ -242,10 +255,42 @@ export default function Inicio() {
                 <Search className="w-5 h-5" />
               </button>
             </form>
+            {/* Búsquedas frecuentes reales del sitio al aire: un atajo, no una sección más */}
+            <div className="flex flex-wrap items-center gap-2 mt-4 text-sm">
+              <span className="text-brand-muted mr-1">Lo más buscado:</span>
+              {BUSQUEDAS_FRECUENTES.map((b) => (
+                <Link key={b.label} to={b.path} className="h-8 px-3 inline-flex items-center border border-brand-border bg-white text-brand-gray hover:border-black transition-colors">
+                  {b.label}
+                </Link>
+              ))}
+            </div>
           </motion.div>
           </div>
-          <div className="hidden lg:block lg:col-span-5" aria-hidden="true">
-            <img src={ilustracionTerritorio} alt="" className="w-full max-w-[440px] ml-auto opacity-35" />
+          {/* El lugar real + la identidad: la foto del edificio (la misma del sitio al aire) con el territorio encima */}
+          <div className="lg:col-span-5">
+            <figure className="relative">
+              <div className="relative aspect-[16/10] lg:aspect-[4/3] overflow-hidden bg-brand-light">
+                {fotoOk ? (
+                  <img
+                    src={FOTO_EDIFICIO}
+                    alt="Edificio de la Biblioteca de la Universidad Icesi"
+                    onError={() => setFotoOk(false)}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  <img src={ilustracionTerritorio} alt="" className="absolute inset-0 m-auto w-3/4 opacity-40" />
+                )}
+                <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" aria-hidden="true" />
+                <figcaption className="absolute left-4 right-4 bottom-4 md:left-6 md:bottom-6 text-white">
+                  <Link to="/contacto" className="inline-flex items-center gap-2 bg-white text-brand-gray px-3 py-1.5 text-sm font-bold hover:bg-brand-yellow transition-colors">
+                    <span className={`w-2 h-2 rounded-full ${estado.open ? 'bg-tierra' : 'bg-fuego'}`} aria-hidden="true" />
+                    {estado.text}
+                  </Link>
+                  <p className="mt-2 text-sm text-white/90">Edificio L · tres pisos, tres elementos</p>
+                </figcaption>
+              </div>
+              <img src={ilustracionTerritorio} alt="" aria-hidden="true" className="hidden lg:block absolute -left-12 -top-12 w-32 pointer-events-none" />
+            </figure>
           </div>
         </div>
       </section>
@@ -313,7 +358,7 @@ export default function Inicio() {
                 <span className="text-base leading-tight text-white/90 pb-1.5">{cap(WEEKDAYS[featuredDate.getDay()])}<br />{featured.time}</span>
               </span>
               <span className="flex flex-col gap-3">
-                <span className="text-2xl md:text-[32px] font-bold leading-[1.2] group-hover:text-brand-yellow transition-colors">{featured.title}</span>
+                <span className="text-2xl md:text-[32px] font-bold leading-[1.2] group-hover:text-brand-yellow transition-colors">{featured.fullTitle}</span>
                 <span className="text-base leading-[1.4] text-white/90 max-w-xl">{FEATURED_STORY.description}</span>
               </span>
               <span className="flex gap-3 border-l-2 border-tierra pl-4 max-w-xl">
@@ -346,7 +391,7 @@ export default function Inicio() {
               <ul className="flex flex-col gap-3">
                 {show('ir') && (
                   <li>
-                    <RecoRow to={`/agenda/evento/${nextEvent.id}`} kind="ir" title={nextEvent.title} meta={`${cap(WEEKDAYS[nextDate.getDay()])} ${nextDate.getDate()} · ${nextEvent.time}`} note={nextEvent.place} bar={FLOOR_BAR_ON_BLUE[nextEvent.pillar]}>
+                    <RecoRow to={`/agenda/evento/${nextEvent.id}`} kind="ir" title={nextEvent.fullTitle} meta={`${cap(WEEKDAYS[nextDate.getDay()])} ${nextDate.getDate()} · ${nextEvent.time}`} note={nextEvent.place} bar={FLOOR_BAR_ON_BLUE[nextEvent.pillar]}>
                       <span className="w-14 h-14 flex flex-col items-center justify-center border border-white/25">
                         <span className="text-2xl font-bold leading-none tabular-nums">{nextDate.getDate()}</span>
                         <span className="text-xs text-white/85">{MONTHS[nextDate.getMonth()]}</span>

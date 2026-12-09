@@ -139,22 +139,22 @@ export function TerritorioRecorrido() {
   }[] = [
     {
       key: 'aire',
-      title: 'Conocimiento e investigación',
-      subtitle: `Piso ${ELEMENTOS.aire.piso} · Recursos e información`,
+      title: ELEMENTOS.aire.pillar,
+      subtitle: `Piso ${ELEMENTOS.aire.piso} · ${ELEMENTOS.aire.label} · Recursos e investigación`,
       description: 'Catálogo, bases de datos, repositorios y asesorías académicas.',
       path: '/recursos-de-informacion',
     },
     {
       key: 'agua',
-      title: 'Creatividad y espacios',
-      subtitle: `Piso ${ELEMENTOS.agua.piso} · Salas y tecnología`,
+      title: ELEMENTOS.agua.pillar,
+      subtitle: `Piso ${ELEMENTOS.agua.piso} · ${ELEMENTOS.agua.label} · Salas y tecnología`,
       description: 'Reserva de salas grupales, préstamo de libros y portátiles.',
       path: '/servicios-y-prestamos',
     },
     {
       key: 'tierra',
-      title: 'Cultura y comunidad',
-      subtitle: `Piso ${ELEMENTOS.tierra.piso} · Clubes y agenda`,
+      title: ELEMENTOS.tierra.pillar,
+      subtitle: `Piso ${ELEMENTOS.tierra.piso} · ${ELEMENTOS.tierra.label} · Clubes y exposiciones`,
       description: 'Clubes permanentes, exposiciones, cineforos y tocadiscos.',
       path: '/cultura-y-creatividad',
     },
@@ -303,11 +303,108 @@ export function HubHighlights({ popular, pillar }: { popular: { title: string; n
             <span className="w-10 h-10 shrink-0 flex items-center justify-center text-white" style={{ background: 'var(--el-ink, #3F3F46)' }}><CalendarDays className="w-5 h-5" /></span>
             <span className="min-w-0">
               <span className="block text-xs font-bold mb-1" style={{ color: 'var(--el-ink, #3F3F46)' }}>Esta semana aquí</span>
-              <span className="block font-bold text-brand-gray group-hover:text-brand-blue transition-colors">{event.title}</span>
+              <span className="block font-bold text-brand-gray group-hover:text-brand-blue transition-colors">{event.fullTitle}</span>
               <span className="block text-sm text-gray-600 mt-0.5">{whenLabel(event)} · {event.place}</span>
             </span>
           </Link>
         )}
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Portada de un hub (Servicios, Recursos, Formación, La biblioteca):  */
+/* una tarjeta grande para lo más usado y el resto como lista corta.  */
+/* Antes: dos cajitas + 5-6 tarjetas iguales, donde nada destacaba.    */
+/* ------------------------------------------------------------------ */
+export interface HubItem {
+  title: string;
+  description: string;
+  path: string;
+  icon?: React.ReactNode;
+  externalUrl?: string;
+}
+
+export function HubDirectory({ items, popular, pillar }: { items: HubItem[]; popular: { path: string; note: string }; pillar: Pillar }) {
+  const featured = items.find((i) => i.path === popular.path) ?? items[0];
+  const rest = items.filter((i) => i !== featured);
+  const event = nextEventFor(pillar);
+
+  return (
+    <section className="wireframe-section">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+        <div className="lg:col-span-5 flex flex-col gap-4">
+          <motion.article
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            className="group relative flex flex-col gap-5 bg-black text-white p-7 md:p-9 overflow-hidden"
+          >
+            <span className="absolute top-0 inset-x-0 h-1 bg-[var(--el,var(--color-brand-blue))]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-brand-yellow">
+              <TrendingUp className="w-4 h-4" /> Lo más usado
+            </span>
+            <span className="w-12 h-12 flex items-center justify-center bg-white/10 text-white [&>svg]:w-6 [&>svg]:h-6">{featured.icon}</span>
+            <h2 className="text-3xl md:text-[38px] font-bold leading-[1.15]">{featured.title}</h2>
+            <p className="text-base md:text-lg text-white/85 leading-relaxed">{popular.note}</p>
+            <p className="text-sm text-white/70 leading-relaxed">{featured.description}</p>
+            <div className="mt-2 flex flex-wrap items-center gap-4">
+              <Link to={featured.path} className="h-11 px-5 inline-flex items-center gap-2 bg-white text-black text-sm font-bold hover:bg-brand-yellow transition-colors">
+                Ir a {featured.title.toLowerCase()} <ArrowRight className="w-4 h-4" />
+              </Link>
+              {featured.externalUrl && (
+                <a href={featured.externalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-white/85 hover:text-white underline underline-offset-4">
+                  Abrir servicio <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
+          </motion.article>
+
+          {event && (
+            <Link to={`/agenda/evento/${event.id}`} className="group relative flex items-start gap-4 p-5 pl-6 border border-brand-border bg-white hover:border-brand-gray transition-colors">
+              <span className="absolute left-0 inset-y-0 w-1 bg-[var(--el,var(--color-brand-blue))]" aria-hidden="true" />
+              <CalendarDays className="w-5 h-5 mt-0.5 shrink-0 text-[var(--el-ink,var(--color-brand-blue))]" />
+              <span className="min-w-0">
+                <span className="block text-xs font-bold text-[var(--el-ink,var(--color-brand-blue))] mb-1">Esta semana aquí</span>
+                <span className="block font-bold text-brand-gray group-hover:text-brand-blue transition-colors">{event.fullTitle}</span>
+                <span className="block text-sm text-brand-muted mt-0.5">{whenLabel(event)} · {event.place}</span>
+              </span>
+            </Link>
+          )}
+        </div>
+
+        <ul className="lg:col-span-7 border-t border-brand-border self-start w-full">
+          {rest.map((item, i) => (
+            <motion.li
+              key={item.path}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.05, duration: 0.3 }}
+              className="relative border-b border-brand-border"
+            >
+              <div className="group flex items-center gap-4 md:gap-5 py-5 pr-2">
+                <span className="w-11 h-11 shrink-0 flex items-center justify-center bg-brand-light text-brand-gray group-hover:bg-[var(--el-ink,var(--color-brand-blue))] group-hover:text-white transition-colors [&>svg]:w-5 [&>svg]:h-5">
+                  {item.icon}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <Link to={item.path} className="block text-lg font-bold text-brand-gray group-hover:text-brand-blue transition-colors after:absolute after:inset-0">
+                    {item.title}
+                  </Link>
+                  <span className="block text-sm text-gray-600 leading-snug mt-0.5">{item.description}</span>
+                </span>
+                {item.externalUrl && (
+                  <a href={item.externalUrl} target="_blank" rel="noopener noreferrer" aria-label={`Abrir ${item.title} en otra pestaña`} className="relative z-10 hidden sm:inline-flex w-9 h-9 items-center justify-center text-brand-muted hover:text-brand-blue">
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+                <ArrowRight className="w-5 h-5 shrink-0 text-brand-gray group-hover:translate-x-1 transition-transform" />
+              </div>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   );

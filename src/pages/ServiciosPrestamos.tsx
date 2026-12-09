@@ -1,8 +1,8 @@
 import { useState, useRef, FormEvent, type ReactNode } from 'react';
 import { Calendar, Book, Smartphone, Globe, Music, Info, ArrowRight, CheckCircle, Clock, Users, UserCheck, Laptop, MapPin, Headphones, Monitor, Check, AlertCircle, Plus, Trash2, ShoppingCart, Sparkles, ShieldCheck, Film, Palette, Scissors, Gamepad2, BookOpen, CalendarDays, X, ChevronLeft, ChevronRight, Tag, Heart } from 'lucide-react';
-import { PageHeader, WireframeCard, ServiceSLA, HubHighlights } from '../components/UI';
+import { PageHeader, WireframeCard, ServiceSLA, HubDirectory } from '../components/UI';
 import { Link } from 'react-router-dom';
-import { daysFromNow, WEEKDAYS, MONTHS, cap } from '../constants/agenda';
+import { daysFromNow, WEEKDAYS, MONTHS, cap, ALL_AGENDA, eventById } from '../constants/agenda';
 import CulturaInteractiva from '../components/CulturaInteractiva';
 import iconoCalendario from '../assets/iconos/calendar-check.svg';
 import iconoGrupo from '../assets/iconos/group.svg';
@@ -59,17 +59,7 @@ export function ServiciosPrestamos() {
         breadcrumbs={[{ label: 'Servicios' }]}
       />
 
-      <HubHighlights popular={{ title: 'Préstamo de recursos móviles', note: 'Portátiles y audífonos para usar en la biblioteca.', path: '/prestamo-de-recursos-moviles' }} pillar="creatividad" />
-      
-      <section className="wireframe-section">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service) => (
-            <div key={service.path}>
-              <WireframeCard {...service} />
-            </div>
-          ))}
-        </div>
-      </section>
+      <HubDirectory items={services} popular={{ path: '/prestamo-de-recursos-moviles', note: 'Portátiles y audífonos para usar en la biblioteca.' }} pillar="creatividad" />
 
       {/* Términos y condiciones generales de los servicios */}
       <section className="bg-brand-light py-20 border-t border-brand-border">
@@ -498,9 +488,11 @@ export function CulturaCreatividad() {
       bar: 'bg-tierra',
       tint: 'bg-tierra/15 text-tierra-ink',
       weekday: 4,
+      /** Su próxima sesión es un evento de la agenda única: misma fecha y sala que Inicio y Agenda */
+      eventId: 2,
       now: 'Estamos leyendo "Distancia de rescate", de Samanta Schweblin',
-      schedule: 'Jueves cada 15 días · 4:00 p.m.',
-      location: 'Piso 1 · Hall de biblioteca',
+      schedule: 'Cada 15 días · 4:00 p.m.',
+      location: 'Piso 1 · Terraza cultural',
       coordinator: 'Juanita Osorio · Fomento Lector',
       currentCycle: 'Voces latinoamericanas: Schweblin, Enríquez y Ospina',
       description: 'Encuentros para leer, debatir y compartir perspectivas sobre narrativa, poesía, cómic y ensayo.',
@@ -580,63 +572,18 @@ export function CulturaCreatividad() {
     },
   ];
 
-  const events = [
-    {
-      id: 1,
-      offset: 0,
-      title: 'Exposición patrimonial: "Cartografías y memoria visual de Cali y el Valle"',
-      category: 'Exposiciones',
-      time: 'Todo el mes, en horario de biblioteca',
-      location: 'Piso 1 · Hall de biblioteca',
-      desc: 'Muestra cartográfica, documentos históricos y archivo fotográfico sobre la transformación de nuestra región.',
-      spots: 'Acceso libre',
-      highlight: true,
-    },
-    {
-      id: 2,
-      offset: 2,
-      title: 'Audición analógica guiada: 50 años de "The Dark Side of the Moon"',
-      category: 'Música',
-      time: '5:00 p.m. - 6:30 p.m.',
-      location: 'Piso 3 · Sala de música',
-      desc: 'Escucha completa en tornamesas de alta fidelidad con comentarios sobre innovación sonora y masterización.',
-      spots: '22 cupos',
-      highlight: false,
-    },
-    {
-      id: 3,
-      offset: 3,
-      title: 'Taller práctico de encuadernación artesanal japonesa (Watoji)',
-      category: 'Talleres',
-      time: '3:00 p.m. - 5:30 p.m.',
-      location: 'Piso 1 · Sala Patrimonial',
-      desc: 'Aprende las 4 costuras tradicionales japonesas para armar tus propias bitácoras. Materiales incluidos.',
-      spots: '18 cupos',
-      highlight: false,
-    },
-    {
-      id: 4,
-      offset: 5,
-      title: 'Cineforo especial: "El abrazo de la serpiente" + Conversatorio',
-      category: 'Cineforo',
-      time: '4:00 p.m. - 7:00 p.m.',
-      location: 'Piso 3 · Salas de video',
-      desc: 'Proyección de la cinta colombiana seguida de un panel con docentes de Antropología y Humanidades.',
-      spots: '90 cupos',
-      highlight: true,
-    },
-    {
-      id: 5,
-      offset: 8,
-      title: 'Conversatorio: "El libro en la era de los algoritmos: ¿cómo leemos hoy?"',
-      category: 'Conversatorios',
-      time: '10:30 a.m. - 12:00 m.',
-      location: 'Piso 2 · Colección de libros',
-      desc: 'Diálogo abierto sobre el libro impreso, el audiolibro y la lectura actual con editores independientes.',
-      spots: 'Entrada libre',
-      highlight: false,
-    },
-  ];
+  // Agenda única: lo cultural de la semana sale de constants/agenda.ts (lo mismo que ve Agenda e Inicio)
+  const events = ALL_AGENDA.filter((e) => e.pillar === 'cultura').map((e) => ({
+    id: e.id,
+    offset: e.offset,
+    title: e.fullTitle,
+    category: e.category,
+    time: e.ongoing ?? e.time,
+    location: e.place,
+    desc: e.desc,
+    spots: e.spots ?? 'Entrada libre',
+    ongoing: e.ongoing,
+  }));
 
   const filteredEvents = eventFilter === 'todos' 
     ? events 
@@ -702,7 +649,7 @@ export function CulturaCreatividad() {
                   <span className="absolute top-0 inset-x-0 h-1 bg-tierra" aria-hidden="true" />
                   <div className="flex items-baseline gap-3">
                     <span className="text-4xl font-bold leading-none tabular-nums text-brand-gray">{d.getDate()}</span>
-                    <span className="text-sm text-brand-muted">{evt.offset === 0 ? 'Ya abierta' : `${cap(WEEKDAYS[d.getDay()])} · ${MONTHS[d.getMonth()]}`}</span>
+                    <span className="text-sm text-brand-muted">{evt.ongoing ? `Ya abierta · ${evt.ongoing.toLowerCase()}` : `${cap(WEEKDAYS[d.getDay()])} · ${MONTHS[d.getMonth()]}`}</span>
                     <span className="ml-auto chip bg-tierra/15 text-tierra-ink font-bold">{evt.category}</span>
                   </div>
                   <h3 className="text-lg font-bold text-brand-gray leading-snug">{evt.title}</h3>
@@ -736,7 +683,9 @@ export function CulturaCreatividad() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {clubs.map((club) => {
-              const next = nextWeekday(club.weekday);
+              const ev = 'eventId' in club && club.eventId ? eventById(club.eventId) : undefined;
+              const next = ev ? daysFromNow(ev.offset) : nextWeekday(club.weekday);
+              const where = ev?.place ?? club.location;
               return (
                 <article key={club.id} className="relative flex flex-col gap-4 bg-white border border-brand-border p-6">
                   <span className={`absolute top-0 inset-x-0 h-1 ${club.bar}`} aria-hidden="true" />
@@ -757,11 +706,11 @@ export function CulturaCreatividad() {
                   <div className="mt-auto pt-4 border-t border-brand-border flex items-center justify-between gap-3">
                     <span className="text-xs text-brand-gray">
                       <span className="block font-bold">Próxima: {cap(WEEKDAYS[next.getDay()])} {next.getDate()}</span>
-                      <span className="text-brand-muted">{club.location}</span>
+                      <span className="text-brand-muted">{where}</span>
                     </span>
                     <button
                       type="button"
-                      onClick={() => handleOpenRegistration(`${club.title} · ${club.subtitle}`, 'club', club.schedule, club.location)}
+                      onClick={() => handleOpenRegistration(`${club.title} · ${club.subtitle}`, 'club', club.schedule, where)}
                       className="shrink-0 h-9 px-4 bg-black text-white text-sm font-bold hover:bg-tierra-ink transition-colors cursor-pointer"
                     >
                       Unirme

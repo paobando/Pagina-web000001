@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { GraduationCap, FileSearch, ShieldCheck, ShoppingCart, FileText, Globe, ArrowRight, Mail, Phone, Clock, CheckCircle, Calendar, User, Search, BookOpen, Video, MapPin, Award, Filter, HelpCircle, Check, ArrowLeft, Users, ExternalLink, X } from 'lucide-react';
-import { PageHeader, WireframeCard, ServiceSLA, HubHighlights } from '../components/UI';
+import { PageHeader, WireframeCard, ServiceSLA, HubDirectory } from '../components/UI';
 import { Link } from 'react-router-dom';
 
 export function FormacionInvestigacion() {
@@ -40,17 +40,7 @@ export function FormacionInvestigacion() {
         breadcrumbs={[{ label: 'Formación e investigación' }]}
       />
 
-      <HubHighlights popular={{ title: 'Asesoría en normas APA', note: 'Agenda 30 minutos con un bibliotecólogo.', path: '/formacion-y-asesoria' }} pillar="investigacion" />
-      
-      <section className="wireframe-section">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {services.map((service) => (
-            <div key={service.path}>
-              <WireframeCard {...service} />
-            </div>
-          ))}
-        </div>
-      </section>
+      <HubDirectory items={services} popular={{ path: '/formacion-y-asesoria', note: 'Agenda 30 minutos con un bibliotecólogo.' }} pillar="investigacion" />
 
       <section className="bg-brand-light py-20 border-t border-brand-border">
         <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">

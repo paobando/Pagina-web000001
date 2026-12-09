@@ -24,14 +24,6 @@ import simboloAire from '../assets/territorio/simbolo-aire.svg';
 /** Foto del edificio que ya usa el sitio al aire (icesi.edu.co/biblioteca). Si no carga, se ve la ilustración. */
 const FOTO_EDIFICIO = 'https://www.icesi.edu.co/biblioteca/wp-content/themes/biblioteca-icesi/assets/images/hero-bg.jpg';
 
-/** "Búsquedas más frecuentes" del sitio al aire (dic 2026). */
-const BUSQUEDAS_FRECUENTES: { label: string; path: string }[] = [
-  { label: 'Reservar sala', path: '/reserva-de-salas' },
-  { label: 'Euromonitor', path: '/bases-de-datos?q=Euromonitor' },
-  { label: 'Academic Search', path: '/bases-de-datos?q=Academic%20Search' },
-  { label: 'Mi usuario', path: '/login' },
-];
-
 /* Recomendados de la semana: se mezclan con la agenda para que siempre haya algo que hacer,
    aunque no puedas ir a un evento. Máximo uno por tipo. Contenido de ejemplo con títulos reales. */
 type RecoKind = 'ir' | 'leer' | 'escuchar' | 'articulo';
@@ -255,15 +247,6 @@ export default function Inicio() {
                 <Search className="w-5 h-5" />
               </button>
             </form>
-            {/* Búsquedas frecuentes reales del sitio al aire: un atajo, no una sección más */}
-            <div className="flex flex-wrap items-center gap-2 mt-4 text-sm">
-              <span className="text-brand-muted mr-1">Lo más buscado:</span>
-              {BUSQUEDAS_FRECUENTES.map((b) => (
-                <Link key={b.label} to={b.path} className="h-8 px-3 inline-flex items-center border border-brand-border bg-white text-brand-gray hover:border-black transition-colors">
-                  {b.label}
-                </Link>
-              ))}
-            </div>
           </motion.div>
           </div>
           {/* El lugar real + la identidad: la foto del edificio (la misma del sitio al aire) con el territorio encima */}

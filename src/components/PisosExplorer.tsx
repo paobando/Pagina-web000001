@@ -158,20 +158,14 @@ export default function PisosExplorer({ today, eyebrow }: { today?: string | nul
           </p>
         </div>
 
-        <div className="shrink-0 flex flex-wrap items-center gap-5">
-          {today !== undefined && (
+        {today !== undefined && (
+          <div className="shrink-0 flex flex-wrap items-center gap-5">
             <span className="inline-flex items-center gap-2 text-sm text-brand-gray">
               <Clock className="w-4 h-4 text-brand-muted" />
               {today ? <>Abierto hoy, {today}</> : 'Hoy cerrado'}
             </span>
-          )}
-          <Link
-            to="/la-biblioteca"
-            className="inline-flex items-center gap-1 text-base text-black hover:text-brand-blue transition-colors"
-          >
-            Conoce la biblioteca <ArrowRight className="w-[18px] h-[18px]" />
-          </Link>
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Slider horizontal de una sola línea para intenciones */}

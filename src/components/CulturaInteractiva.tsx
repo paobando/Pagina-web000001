@@ -409,7 +409,7 @@ export default function CulturaInteractiva() {
             <div className="relative bg-white border border-brand-border p-5 mb-5">
               <span className={`absolute top-0 inset-x-0 h-1 ${challenge.barClass}`} aria-hidden="true" />
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span className={`px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider ${challenge.chipClass}`}>
+                <span className={`px-2 py-0.5 text-xs font-bold uppercase tracking-wider ${challenge.chipClass}`}>
                   {challenge.label}
                 </span>
                 <span className="text-xs text-brand-muted">{challenge.place}</span>
@@ -525,7 +525,7 @@ export default function CulturaInteractiva() {
             </div>
 
             {/* Pestañas de votación */}
-            <div className="flex gap-1.5 mb-5" role="tablist" aria-label="Categorías de votación">
+            <div className="flex flex-wrap gap-1.5 mb-5" role="tablist" aria-label="Categorías de votación">
               {POLLS.map((p) => {
                 const on = p.id === activePoll;
                 return (
@@ -535,7 +535,7 @@ export default function CulturaInteractiva() {
                     role="tab"
                     aria-selected={on}
                     onClick={() => setActivePoll(p.id)}
-                    className={`flex-1 h-9 px-2.5 text-xs font-bold border inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                    className={`flex-auto min-w-0 h-9 px-2.5 text-xs font-bold border inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
                       on
                         ? 'bg-black text-white border-black'
                         : 'bg-brand-light text-brand-gray border-brand-border hover:border-black'
@@ -581,7 +581,7 @@ export default function CulturaInteractiva() {
                             {opt.title}
                           </span>
                           {isSelected && (
-                            <span className="inline-flex items-center gap-1 bg-black text-white px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0">
+                            <span className="inline-flex items-center gap-1 bg-black text-white px-1.5 py-0.5 text-xs font-bold uppercase tracking-wider shrink-0">
                               <Check className="w-3 h-3" /> Tu voto
                             </span>
                           )}

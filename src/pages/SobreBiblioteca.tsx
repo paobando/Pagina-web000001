@@ -1,6 +1,6 @@
 import ilustracionTerritorio from '../assets/territorio/territorio.svg';
 import { Info, Newspaper, HelpCircle, Mail, Phone, Globe, ArrowRight, ChevronDown, Send, Calendar, BookOpen, Cpu, Compass, GraduationCap, MapPin, Plus, Minus, Check } from 'lucide-react';
-import { PageHeader, WireframeCard, HubHighlights } from '../components/UI';
+import { PageHeader, WireframeCard, HubDirectory } from '../components/UI';
 import { etiquetaDePilar, ELEMENTOS } from '../constants/territorio';
 import { OPEN_HOURS } from '../constants/agenda';
 import { Link } from 'react-router-dom';
@@ -29,17 +29,7 @@ export function SobreBiblioteca() {
         breadcrumbs={[{ label: 'La biblioteca' }]}
       />
 
-      <HubHighlights popular={{ title: 'Agenda de eventos', note: 'Talleres, clubes de lectura y exposiciones de este mes.', path: '/agenda' }} pillar="cultura" />
-      
-      <section className="wireframe-section">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-          {links.map((link) => (
-            <div key={link.path}>
-              <WireframeCard {...link} />
-            </div>
-          ))}
-        </div>
-      </section>
+      <HubDirectory items={links} popular={{ path: '/agenda', note: 'Talleres, clubes de lectura y exposiciones de este mes.' }} pillar="cultura" />
 
       <section className="bg-brand-light py-20 border-t border-brand-border">
         <div className="max-w-7xl mx-auto px-4 md:px-8">

@@ -10,6 +10,7 @@ import {
 import simboloAire from '../assets/territorio/simbolo-aire.svg';
 import simboloAgua from '../assets/territorio/simbolo-agua.svg';
 import simboloTierra from '../assets/territorio/simbolo-tierra.svg';
+import simboloFuego from '../assets/territorio/simbolo-fuego.svg';
 import colibri from '../assets/territorio/colibri.svg';
 import ballena from '../assets/territorio/ballena.svg';
 import arbol from '../assets/territorio/arbol.svg';
@@ -37,6 +38,8 @@ type Floor = {
   illus: string;
   /** Ilustración recoloreada (blanco o azul) para contrastar sobre el color pleno del piso. */
   art: string;
+  /** Foto real del piso (opcional). Si existe, va de fondo y el animal queda encima como sello. */
+  foto?: string;
   chip: string;
   ink: string;
   ambience: { level: 1 | 2 | 3; label: string; short: string };
@@ -282,6 +285,11 @@ export default function PisosExplorer({ today, eyebrow }: { today?: string | nul
               })}
             </div>
           </div>
+          {/* La línea naranja necesita nombre: es el cuarto elemento, el que cruza los tres pisos */}
+          <p className="flex items-start gap-2 mt-3 pl-4 text-sm text-brand-gray/80 leading-snug">
+            <img src={simboloFuego} alt="" className="w-4 h-4 mt-0.5 shrink-0" />
+            <span><span className="font-bold text-brand-gray">Encuentros · Fuego</span> recorre los tres pisos: la agenda, los clubes y la gente que hace la biblioteca.</span>
+          </p>
         </div>
 
         {/* Columna derecha: ficha del piso activo */}
@@ -305,6 +313,12 @@ export default function PisosExplorer({ today, eyebrow }: { today?: string | nul
                 <div
                   className={`relative md:col-span-4 min-h-[220px] md:min-h-full p-5 flex flex-col justify-between overflow-hidden ${floor.illus}`}
                 >
+                  {floor.foto && (
+                    <>
+                      <img src={floor.foto} alt={`${floor.room}, piso ${floor.n}`} className="absolute inset-0 w-full h-full object-cover" />
+                      <span className={`absolute inset-0 ${floor.illus} opacity-40 mix-blend-multiply`} aria-hidden="true" />
+                    </>
+                  )}
                   <div className="relative z-10 flex items-center justify-end gap-2">
                     <span className="w-9 h-9 bg-white flex items-center justify-center">
                       <img src={floor.symbol} alt="" className="w-5 h-5" />
@@ -321,7 +335,7 @@ export default function PisosExplorer({ today, eyebrow }: { today?: string | nul
 
                   <div className="relative z-10 bg-white/95 px-3 py-2 flex items-center justify-between gap-2 text-xs text-brand-gray">
                     <span className="font-bold truncate">{floor.room}</span>
-                    <span className="font-mono uppercase tracking-wider text-[11px] text-brand-muted shrink-0">
+                    <span className="font-mono uppercase tracking-wider text-xs text-brand-muted shrink-0">
                       {floor.element}
                     </span>
                   </div>
@@ -332,7 +346,7 @@ export default function PisosExplorer({ today, eyebrow }: { today?: string | nul
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
-                        className={`px-2.5 py-1 ${floor.chip} font-mono text-[11px] font-bold uppercase tracking-[0.18em]`}
+                        className={`px-2.5 py-1 ${floor.chip} font-mono text-xs font-bold uppercase tracking-[0.18em]`}
                       >
                         Piso {floor.n}
                       </span>
@@ -355,7 +369,7 @@ export default function PisosExplorer({ today, eyebrow }: { today?: string | nul
                           Para «{intent.label.toLowerCase()}»: {intent.space}.
                         </p>
                       )}
-                      <p className={`font-mono text-[11px] font-bold uppercase tracking-[0.2em] mb-2 ${floor.ink}`}>
+                      <p className={`font-mono text-xs font-bold uppercase tracking-[0.2em] mb-2 ${floor.ink}`}>
                         Lo que encontrarás
                       </p>
                       <ul>

@@ -3,7 +3,7 @@ import { Calendar as CalendarIcon, Clock, MapPin, ArrowLeft, Share2, Printer, Be
 import { PageHeader } from '../components/UI';
 import { Link, useParams } from 'react-router-dom';
 import RelatedForYou from '../components/RelatedForYou';
-import { daysFromNow, WEEKDAYS, MONTHS_LONG, cap, type Pillar } from '../constants/agenda';
+import { daysFromNow, WEEKDAYS, MONTHS_LONG, cap, type Pillar, ALL_AGENDA } from '../constants/agenda';
 
 /** Fecha relativa a hoy, para que la agenda nunca se vea vieja. */
 function at(offset: number) {
@@ -38,100 +38,24 @@ export interface EventType {
   desc: string;
   bullets?: string[];
   detailsExtra?: string;
+  ongoing?: string;
 }
 
-export const ALL_EVENTS: EventType[] = [
-  {
-    id: 1,
-    title: 'Taller: APA 7ma',
-    fullTitle: 'Taller: cita en APA, 7.ª edición',
-    ...at(1),
-    pillar: 'investigacion',
-    time: '10:00 AM - 12:00 PM',
-    type: 'Formación',
-    location: 'Piso 3 · Sala de co-creación',
-    desc: 'Aprende a realizar citas y referencias bibliográficas según los últimos lineamientos de la American Psychological Association.',
-    bullets: [
-      'Principios éticos de la investigación y prevención del plagio.',
-      'Tipos de citas: directas (cortas y largas) e indirectas (parafraseo).',
-      'Estructura general y orden de la lista de referencias final.',
-      'Uso de gestores bibliográficos básicos (Mendeley, Zotero) para automatización.'
-    ],
-    detailsExtra: 'Se recomienda a los asistentes traer sus propios equipos portátiles para realizar ejercicios prácticos durante la sesión. Al finalizar se entregará una guía rápida de bolsillo con los ejemplos más comunes de citación.'
-  },
-  {
-    id: 2,
-    title: 'Club lectura',
-    fullTitle: 'Club de lectura: Voces latinoamericanas',
-    ...at(2),
-    pillar: 'cultura',
-    time: '04:00 PM - 05:30 PM',
-    type: 'Cultura',
-    location: 'Piso 1 · Terraza cultural',
-    desc: 'Conversatorio amigable sobre la obra "Distancia de Rescate" de Samanta Schweblin.',
-    bullets: [
-      'Introducción al realismo mágico contemporáneo y literatura de tensión.',
-      'Análisis de la atmósfera psicológica y las voces narradoras del texto.',
-      'Discusión abierta grupal sobre los temas de maternidad y advertencias ecológicas.',
-      'Espacio para café, té y networking casual entre apasionados de la lectura.'
-    ],
-    detailsExtra: 'La lectura previa del libro es opcional pero recomendada para enriquecer la dinámica de debate. Contamos con ejemplares físicos listos para préstamo y acceso digital.'
-  },
-  {
-    id: 3,
-    title: 'Webinar: Búsqueda',
-    fullTitle: 'Webinar: búsqueda avanzada en bases de datos',
-    ...at(6),
-    pillar: 'investigacion',
-    time: '02:00 PM - 03:30 PM',
-    type: 'Virtual',
-    location: 'En línea (Zoom)',
-    desc: 'Optimiza tus búsquedas en bases de datos científicas mediante el uso de operadores booleanos y tesauros avanzados.',
-    bullets: [
-      'Construcción lógica de ecuaciones de búsqueda científica de alta precisión.',
-      'Búsqueda avanzada en repertorios de prestigio como Scopus, WoS y IEEE.',
-      'Uso eficiente de filtros avanzados por país, área temática y año de publicación.',
-      'Configuración autónoma de alertas periódicas automatizadas e indexación.'
-    ],
-    detailsExtra: 'Este seminario se realizará de manera 100% online con moderadores en vivo. El enlace de conexión vía Zoom será compartido por correo una hora antes de dar inicio.'
-  },
-  {
-    id: 4,
-    title: 'Exposición',
-    fullTitle: 'Exposición: Patrimonio del Valle',
-    ...at(4),
-    pillar: 'cultura',
-    time: '08:00 AM - 08:00 PM',
-    type: 'Exposición',
-    location: 'Piso 1 · Hall central',
-    desc: 'Muestra fotográfica histórica de alta definición sobre la evolución arquitectónica de nuestra región.',
-    bullets: [
-      'Exploración detallada de la arquitectura colonial en el centro de Cali.',
-      'Visuales recuperados de archivos municipales históricos del Valle del Cauca.',
-      'Visita guiada por el curador de la exhibición (en horarios programados del mediodía).',
-      'Acceso libre y abierto para toda la comunidad académica de la Universidad.'
-    ],
-    detailsExtra: 'La exhibición estará abierta para interacción colectiva durante la jornada diaria general de la biblioteca, ubicada en todo el pasillo del primer piso.'
-  },
-  {
-    id: 5,
-    title: 'Prototipado',
-    fullTitle: 'Taller: prototipa tu idea en papel',
-    ...at(3),
-    pillar: 'creatividad',
-    time: '02:00 PM - 04:00 PM',
-    type: 'Formación',
-    location: 'Piso 2 · Taller de diseño',
-    desc: 'Convierte una idea en algo que se pueda tocar: bocetos, maquetas rápidas y prueba con usuarios en dos horas.',
-    bullets: [
-      'Del problema al boceto en 15 minutos.',
-      'Maquetas en papel y cartón para probar antes de construir.',
-      'Cómo pedir retroalimentación útil a tus compañeros.',
-      'Materiales incluidos; solo trae tu idea.'
-    ],
-    detailsExtra: 'Cupo para 20 personas. No necesitas experiencia previa en diseño.'
-  }
-];
+/** Viene de la agenda única (constants/agenda.ts): las mismas fechas y salas que Inicio y Cultura. */
+export const ALL_EVENTS: EventType[] = ALL_AGENDA.map((e) => ({
+  id: e.id,
+  title: e.title,
+  fullTitle: e.fullTitle,
+  ...at(e.offset),
+  pillar: e.pillar,
+  time: e.range,
+  type: e.category,
+  location: e.place,
+  desc: e.desc,
+  bullets: e.bullets,
+  detailsExtra: e.detailsExtra,
+  ongoing: e.ongoing,
+}));
 
 export function AddToCalendarButton({ event }: { event: EventType }) {
   const [isOpen, setIsOpen] = useState(false);

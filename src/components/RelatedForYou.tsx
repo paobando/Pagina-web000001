@@ -32,7 +32,7 @@ export default function RelatedForYou({ pillar, excludeEventId }: { pillar: Pill
           <span className="w-10 h-10 shrink-0 flex items-center justify-center bg-brand-gray text-white"><CalendarDays className="w-5 h-5" /></span>
           <span className="min-w-0">
             <span className="block text-xs font-bold text-brand-blue mb-1">Para ir</span>
-            <span className="block font-bold text-brand-gray leading-snug group-hover:text-brand-blue transition-colors">{event.title}</span>
+            <span className="block font-bold text-brand-gray leading-snug group-hover:text-brand-blue transition-colors">{event.fullTitle}</span>
             <span className="block text-sm text-gray-600">{whenLabel(event)}</span>
             <span className="block text-xs text-gray-500">{event.place}</span>
           </span>

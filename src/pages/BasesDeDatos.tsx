@@ -1,8 +1,8 @@
+import { PageHeader } from '../components/UI';
 import { Fragment, useMemo, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Search } from 'lucide-react';
 
-import chevronRightIcon from '../assets/iconos/bd/chevron-right-s.svg';
 import checkIcon from '../assets/iconos/bd/check.svg';
 import arrowUpIcon from '../assets/iconos/bd/arrow-up-simple.svg';
 import arrowDownIcon from '../assets/iconos/bd/arrow-down-simple.svg';
@@ -286,7 +286,7 @@ function FichaBase({ db }: { db: BaseDeDatos }) {
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-4">
           {convenciones.map((c) => (
             <div key={c.label} className="flex flex-col gap-1.5">
-              <dt className="text-[11px] font-semibold leading-[1.3] text-[#525252]">{c.label}</dt>
+              <dt className="text-xs font-semibold leading-[1.3] text-[#525252]">{c.label}</dt>
               <dd className="flex flex-wrap gap-1.5">
                 {c.items.map((item) => (
                   <Fragment key={item}>
@@ -303,7 +303,9 @@ function FichaBase({ db }: { db: BaseDeDatos }) {
 }
 
 export function BasesDeDatos() {
-  const [busqueda, setBusqueda] = useState('');
+  const { search } = useLocation();
+  // Llega con ?q= desde "Lo más buscado" en Inicio
+  const [busqueda, setBusqueda] = useState(() => new URLSearchParams(search).get('q') ?? '');
   const [letra, setLetra] = useState<string | null>(null);
   const [filtros, setFiltros] = useState<Record<Grupo, string[]>>(SIN_FILTROS);
   const [orden, setOrden] = useState<'relevancia' | 'az' | 'za'>('relevancia');
@@ -357,30 +359,14 @@ export function BasesDeDatos() {
 
   return (
     <div>
-      {/* Encabezado (Main Container del Figma) */}
-      <section className="bg-brand-light px-5 py-10 md:px-10 md:py-16 xl:px-16 2xl:px-[120px]">
-        <nav aria-label="Ruta de navegación" className="-ml-4 mb-6 flex flex-wrap items-center md:mb-8">
-          <Link to="/inicio" className="flex h-10 items-center px-4 text-sm font-bold leading-[1.3] text-brand-muted hover:text-brand-gray">
-            Inicio
-          </Link>
-          <img src={chevronRightIcon} alt="" width={12} height={12} />
-          <Link to="/recursos-de-informacion" className="flex h-10 items-center px-4 text-sm font-bold leading-[1.3] text-brand-muted hover:text-brand-gray">
-            Recursos de información
-          </Link>
-          <img src={chevronRightIcon} alt="" width={12} height={12} />
-          <span aria-current="page" className="flex h-10 items-center px-4 text-sm font-bold leading-[1.3] text-black">
-            Bases de datos
-          </span>
-        </nav>
-        <div className="flex flex-col gap-4 text-black">
-          <h1 className="text-4xl font-bold leading-[1.3] md:text-[52px]">Bases de datos</h1>
-          <p className="text-lg font-extralight leading-[1.3] md:text-2xl">
-            Explora nuestra colección de recursos digitales especializados, artículos científicos y libros electrónicos.
-          </p>
-        </div>
-      </section>
+      {/* Encabezado: el mismo de todas las páginas internas (antes uno propio, más ancho) */}
+      <PageHeader
+        title="Bases de datos"
+        description="Explora nuestra colección de recursos digitales especializados, artículos científicos y libros electrónicos."
+        breadcrumbs={[{ label: 'Recursos de información', path: '/recursos-de-informacion' }, { label: 'Bases de datos' }]}
+      />
 
-      <section className="flex flex-col gap-8 px-5 py-10 md:px-10 lg:flex-row lg:items-start lg:gap-10 lg:py-20 xl:px-16 2xl:px-[120px]">
+      <section className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 md:px-8 lg:flex-row lg:items-start lg:gap-10 lg:py-20">
         {/* Búsqueda de recursos */}
         <aside className="w-full shrink-0 lg:sticky lg:top-28 lg:w-[300px] xl:w-[342px]">
           <button

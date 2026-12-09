@@ -13,7 +13,7 @@
   --color-brand-gray: #27272A;     /* Neutrales/Gray 500 — texto principal */
   --color-brand-gray-400: #404040; /* Neutrales/Gray 400 — bordes sobre negro */
   --color-brand-gray-200: #ABACAE; /* Neutrales/Gray 200 */
-  --color-brand-muted: #88898C;    /* Colores/Gris — metadatos */
+  --color-brand-muted: #6B6C70;    /* Colores/Gris — metadatos (oscurecido: 5,3:1 sobre blanco, antes #88898C 3,5:1) */
   --color-brand-light: #F7F9FB;    /* BG */
   --color-brand-border: #CECFD4;   /* Colores/Gris claro */
 

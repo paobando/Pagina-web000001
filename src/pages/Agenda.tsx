@@ -231,24 +231,10 @@ export function AddToCalendarButton({ event }: { event: EventType }) {
   );
 }
 
-const FILTERS = ['Todos', 'Conocimiento', 'Creatividad', 'Cultura', 'Virtual'] as const;
-type Filter = (typeof FILTERS)[number];
-const PILLAR_BAR: Record<Pillar, string> = { investigacion: 'bg-aire', creatividad: 'bg-agua', cultura: 'bg-tierra' };
-const PILLAR_CHIP: Record<Pillar, string> = {
-  investigacion: 'bg-aire/20 text-aire-ink',
-  creatividad: 'bg-agua/10 text-agua',
-  cultura: 'bg-tierra/15 text-tierra-ink',
-};
-
 export default function Agenda() {
   const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list');
-  const [filter, setFilter] = useState<Filter>('Todos');
-
-  const events = [...ALL_EVENTS]
-    .sort((a, b) => a.offset - b.offset)
-    .filter((e) =>
-      filter === 'Todos' ? true : filter === 'Virtual' ? e.type === 'Virtual' : PILLAR_LABEL[e.pillar] === filter,
-    );
+  
+  const events = [...ALL_EVENTS].sort((a, b) => a.offset - b.offset);
 
   return (
     <div>
@@ -259,92 +245,82 @@ export default function Agenda() {
       />
       
       <section className="wireframe-section">
-        {/* Filtros (chips, como en Inicio) + cambio de vista */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar eventos">
-            {FILTERS.map((f) => (
-              <button
-                key={f}
-                type="button"
-                aria-pressed={filter === f}
-                onClick={() => setFilter(f)}
-                className={`h-9 px-4 text-sm font-bold border transition-colors cursor-pointer ${
-                  filter === f ? 'bg-black text-white border-black' : 'bg-white text-brand-gray border-brand-border hover:border-black'
-                }`}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
-          <div className="flex border border-brand-border self-start" role="group" aria-label="Vista">
-            {([['list', 'Lista', LayoutGrid], ['calendar', 'Calendario', CalendarIcon]] as const).map(([mode, label, Icon]) => (
-              <button
-                key={mode}
-                type="button"
-                aria-pressed={viewMode === mode}
-                onClick={() => setViewMode(mode)}
-                className={`h-9 px-4 inline-flex items-center gap-2 text-sm font-bold transition-colors cursor-pointer ${
-                  viewMode === mode ? 'bg-brand-light text-brand-gray' : 'text-brand-muted hover:text-brand-gray'
-                }`}
-              >
-                <Icon className="w-4 h-4" /> {label}
-              </button>
-            ))}
-          </div>
+        {/* Tabs for View Mode */}
+        <div className="flex items-center gap-1 mb-8 border-b border-brand-border pb-px">
+          <button 
+            onClick={() => setViewMode('list')}
+            className={`flex items-center gap-2 px-4 py-2 text-xs font-black uppercase tracking-widest transition-all ${viewMode === 'list' ? 'text-brand-gray border-b-2 border-brand-blue bg-brand-light' : 'text-gray-400 hover:text-brand-gray hover:bg-brand-light'}`}
+          >
+            <LayoutGrid className="w-4 h-4" />
+            Vista lista
+          </button>
+          <button 
+            onClick={() => setViewMode('calendar')}
+            className={`flex items-center gap-2 px-4 py-2 text-xs font-black uppercase tracking-widest transition-all ${viewMode === 'calendar' ? 'text-brand-gray border-b-2 border-brand-blue bg-brand-light' : 'text-gray-400 hover:text-brand-gray hover:bg-brand-light'}`}
+          >
+            <CalendarIcon className="w-4 h-4" />
+            Vista calendario
+          </button>
         </div>
 
-        {viewMode === 'list' ? (
-          events.length === 0 ? (
-            /* Estado vacío: el sitio al aire hoy dice solo "Próximamente nuevos eventos" */
-            <div className="border border-dashed border-brand-border bg-brand-light p-10 md:p-16 text-center">
-              <CalendarIcon className="w-8 h-8 text-brand-blue mx-auto mb-4" />
-              <h2 className="text-xl md:text-2xl font-bold text-brand-gray mb-2">Estamos armando la próxima programación</h2>
-              <p className="text-gray-600 max-w-md mx-auto mb-6">Mientras tanto, los clubes siguen cada semana y la colección está abierta. Te avisamos cuando haya fechas nuevas.</p>
-              <div className="flex flex-wrap justify-center gap-3">
-                <Link to="/cultura-y-creatividad" className="h-10 px-5 inline-flex items-center bg-black text-white text-sm font-bold hover:bg-brand-blue transition-colors">Ver clubes</Link>
-                <button type="button" onClick={() => setFilter('Todos')} className="h-10 px-5 border border-black text-sm font-bold hover:bg-black hover:text-white transition-colors cursor-pointer">Ver toda la agenda</button>
-              </div>
-            </div>
-          ) : (
-            <ol className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {events.map((event) => (
-                <li key={event.id}>
-                  <Link
-                    to={`/agenda/evento/${event.id}`}
-                    className="group relative flex h-full flex-col gap-3 bg-white border border-brand-border hover:border-brand-gray hover:shadow-card p-6 transition-all"
-                  >
-                    <span className={`absolute top-0 inset-x-0 h-1 ${PILLAR_BAR[event.pillar]}`} aria-hidden="true" />
-                    <div className="flex items-baseline gap-3">
-                      <span className="text-4xl font-bold leading-none tabular-nums text-brand-gray">{event.date}</span>
-                      <span className="text-sm text-brand-muted">
-                        {event.ongoing ? `Ya abierta · ${event.ongoing.toLowerCase()}` : `${relativeDay(event.offset)} · ${event.dayName}`}
-                      </span>
-                      <span className={`ml-auto chip font-bold ${PILLAR_CHIP[event.pillar]}`}>{event.type}</span>
-                    </div>
-                    <h3 className="text-lg md:text-xl font-bold text-brand-gray leading-snug group-hover:text-brand-blue transition-colors">{event.fullTitle}</h3>
-                    <p className="text-sm text-gray-600 leading-relaxed line-clamp-2">{event.desc}</p>
-                    <div className="mt-auto pt-3 border-t border-brand-border flex items-center justify-between gap-3 text-sm">
-                      <span className="flex flex-col text-brand-muted">
-                        <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> {event.time.replace(/^0/, '').replace(' - 0', ' - ')}</span>
-                        <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> {event.location}</span>
-                      </span>
-                      <ChevronRight className="w-5 h-5 text-brand-gray group-hover:translate-x-1 transition-transform shrink-0" />
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          )
-        ) : (
-          <CalendarView events={events} />
-        )}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
+          {/* Filters Sidebar - Hide on Calendar scroll if needed, but keeping for now */}
+          <div className="lg:col-span-1 space-y-8">
+             <div className="p-8 border border-brand-border bg-brand-light">
+               <h3 className="text-xs font-black uppercase tracking-widest text-gray-500 mb-6 font-sans">Filtrar eventos</h3>
+               <div className="space-y-3">
+                 {['Todos', 'Conocimiento', 'Creatividad', 'Cultura', 'Virtual'].map(f => (
+                   <label key={f} className="flex items-center gap-3 cursor-pointer group">
+                     <div className="w-4 h-4 border border-brand-border group-hover:border-brand-blue transition-colors"></div>
+                     <span className="text-xs font-bold text-brand-gray group-hover:text-brand-blue">{f}</span>
+                   </label>
+                 ))}
+               </div>
+             </div>
 
-        {/* Suscripción: una línea al final, no una caja más en la columna */}
-        <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-brand-border pt-6">
-          <p className="flex items-center gap-3 text-sm text-brand-gray">
-            <Bell className="w-5 h-5 text-brand-blue shrink-0" /> Recibe en tu correo los eventos nuevos y los cambios de programación.
-          </p>
-          <button type="button" className="h-10 px-5 border border-black text-sm font-bold hover:bg-black hover:text-white transition-colors cursor-pointer self-start sm:self-auto">Suscribirme a la agenda</button>
+             <div className="p-8 border border-brand-border text-center">
+               <Bell className="w-8 h-8 text-brand-blue mx-auto mb-4" />
+               <h4 className="text-sm font-bold mb-2">Notificaciones</h4>
+               <p className="text-xs text-gray-500 mb-6">Recibe alertas sobre nuevos eventos y cambios en la programación en tu correo.</p>
+               <button className="wireframe-button-secondary py-2 text-xs w-full">Suscribirme a la agenda</button>
+             </div>
+          </div>
+
+          <div className="lg:col-span-3">
+            {viewMode === 'list' ? (
+              <div className="space-y-8">
+                {events.map((event) => (
+                  <div key={event.id} className="group border border-brand-border hover:border-brand-blue transition-all bg-white flex flex-col md:flex-row overflow-hidden">
+                    <div className="w-full md:w-32 bg-brand-gray text-white flex flex-col items-center justify-center p-6 shrink-0 group-hover:bg-brand-blue transition-colors">
+                      <span className="text-4xl font-black leading-none mb-1">{event.date}</span>
+                      <span className="text-xs font-bold uppercase tracking-widest opacity-60">{event.month}</span>
+                    </div>
+                    <div className="p-8 flex-grow">
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="text-xs font-bold text-brand-gray">{relativeDay(event.offset)} · {event.dayName}</span>
+                        <span className="text-xs font-bold text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10">{PILLAR_LABEL[event.pillar]}</span>
+                        <div className="flex items-center gap-1.5 text-gray-500">
+                          <Clock className="w-3 h-3" />
+                          <span className="text-xs font-bold uppercase tracking-widest">{event.time}</span>
+                        </div>
+                      </div>
+                      <h3 className="text-2xl font-black text-brand-gray mb-4 tracking-tight group-hover:text-brand-blue transition-colors leading-tight">{event.fullTitle}</h3>
+                      <p className="text-sm text-gray-500 mb-6 leading-relaxed line-clamp-2">{event.desc}</p>
+                      <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-brand-border">
+                         <span className="flex items-center gap-2 text-xs font-bold text-gray-500 uppercase tracking-widest"><MapPin className="w-3 h-3 text-brand-yellow" /> {event.location}</span>
+                         <Link to={`/agenda/evento/${event.id}`} className="text-xs font-black uppercase tracking-widest flex items-center gap-2 text-brand-gray border-b-2 border-brand-yellow pb-1">Ver detalles</Link>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                <div className="flex justify-center pt-12">
+                  <button className="wireframe-button-secondary py-3 px-12 text-xs">Cargar más eventos</button>
+                </div>
+              </div>
+            ) : (
+              <CalendarView events={events} />
+            )}
+          </div>
         </div>
       </section>
     </div>

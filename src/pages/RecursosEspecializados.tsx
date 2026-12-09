@@ -13,9 +13,9 @@ export function CatalogoPublico() {
       />
       
       <section className="wireframe-section">
-        <div className="max-w-4xl mx-auto">
+        <div>
           {/* EDS Discovery Hero */}
-          <div className="bg-brand-blue p-8 md:p-12 text-white rounded-lg shadow-lg mb-16">
+          <div className="bg-brand-blue p-8 md:p-12 text-white shadow-card mb-16">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/15 backdrop-blur-md text-brand-yellow text-xs font-bold uppercase tracking-widest rounded-full mb-4">
               <Book className="w-3.5 h-3.5" /> Descubridor Integral EBSCO (EDS)
             </div>
@@ -384,7 +384,7 @@ export function GuiasTutoriales() {
   ];
 
   const guiasSLA = [
-    { compromiso: 'Atención a reportes de enlaces caídos o errores de guías', tiempo: '24 horas hábiles', canal: 'biblioteca@icesi.edu.co' },
+    { compromiso: 'Atención a reportes de enlaces caídos o errores de guías', tiempo: '24 horas hábiles', canal: 'servicios-biblioteca@listas.icesi.edu.co' },
     { compromiso: 'Creación de guías académicas o tutoriales a solicitud de docentes', tiempo: '5 días hábiles', canal: 'Solicitud formal por correo' },
     { compromiso: 'Actualización técnica de instructivos frente a nuevas normativas', tiempo: 'Inmediata tras cambio de norma', canal: 'Revisión interna automática' },
   ];
@@ -438,7 +438,8 @@ export function GuiasTutoriales() {
 
 export function RepositorioAudiovisual() {
   const [activeFormat, setActiveFormat] = useState<'Todos' | 'Video' | 'Audio' | 'Fotografía'>('Todos');
-  const [visible, setVisible] = useState(6);
+  // En móvil arranca con 3 (6 tarjetas apiladas eran ~2.800 px); "Ver más" suma de a 6
+  const [visible, setVisible] = useState(() => (typeof window !== 'undefined' && window.innerWidth < 768 ? 3 : 6));
   const [selectedCategory, setSelectedCategory] = useState<string>('Todas las áreas');
   const [searchFilter, setSearchFilter] = useState('');
   const [activeMedia, setActiveMedia] = useState<{
@@ -596,7 +597,7 @@ export function RepositorioAudiovisual() {
 
   const audiovisualSLA = [
     { compromiso: 'Catalogación, ingesta técnica y difusión de grabaciones de eventos institucionales', tiempo: '5 días hábiles', canal: 'Solicitud vía correo institucional / Audiovisuales' },
-    { compromiso: 'Suministro de copias máster o fragmentos en alta resolución para fines docentes', tiempo: '48 horas hábiles', canal: 'biblioteca@icesi.edu.co' },
+    { compromiso: 'Suministro de copias máster o fragmentos en alta resolución para fines docentes', tiempo: '48 horas hábiles', canal: 'servicios-biblioteca@listas.icesi.edu.co' },
     { compromiso: 'Asesoría en derechos de autor y licencias de distribución audiovisual (Creative Commons)', tiempo: '3 días hábiles', canal: 'Cita presencial o Teams' },
     { compromiso: 'Acceso y habilitación a consulta de material histórico analógico preservado', tiempo: '24 horas previas', canal: 'Punto de atención Biblioteca Piso 2' },
   ];
@@ -769,7 +770,7 @@ export function RepositorioAudiovisual() {
               {filteredItems.slice(0, visible).map((item) => (
                 <div 
                   key={item.id}
-                  className="bg-white border border-brand-border/70 rounded-xl overflow-hidden hover:border-brand-blue hover:shadow-xl transition-all duration-300 flex flex-col group"
+                  className="bg-white border border-brand-border/70 overflow-hidden hover:border-brand-blue hover:shadow-card transition-all duration-300 flex flex-col group"
                 >
                   {/* Thumbnail / Media Header with gradient */}
                   <div className={`relative aspect-video bg-gradient-to-br ${item.color} flex items-center justify-center p-6 text-white overflow-hidden`}>

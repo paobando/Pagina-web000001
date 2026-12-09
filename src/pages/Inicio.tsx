@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { SectionReveal } from '../components/UI';
 import BookSlider, { BookCover, findBook } from '../components/BookSlider';
 import PisosExplorer from '../components/PisosExplorer';
+import { NOTICIAS } from '../constants/noticias';
 import { type Pillar, WEEKDAYS, MONTHS, cap, daysFromNow, WEEK_EVENTS, WEEK_COUNT, openStatus } from '../constants/agenda';
 
 // Identidad "Biblioteca · Territorio de saberes" (trazos extraídos del documento de marca)
@@ -146,12 +147,8 @@ export default function Inicio() {
     navigate(searchQuery.trim() ? `/buscar-todo?q=${encodeURIComponent(searchQuery)}` : '/buscar-todo');
   };
 
-  // Los ids coinciden con los de NoticiaDetalle para que cada tarjeta abra su propia noticia.
-  const news = [
-    { id: 0, title: 'Nuevas bases de datos especializadas en medicina', daysAgo: 2, category: 'Recursos', excerpt: 'Cinco plataformas nuevas para la Facultad de Ciencias de la Salud.' },
-    { id: 1, title: 'Exposición fotográfica: Caminos del Valle', daysAgo: 5, category: 'Cultura', excerpt: 'El Valle del Cauca visto por estudiantes de artes y diseño.' },
-    { id: 2, title: 'Horarios especiales por temporada de exámenes', daysAgo: 9, category: 'Servicios', excerpt: 'Ampliamos el horario nocturno para el cierre de semestre.' },
-  ];
+  // Noticias: misma fuente que Noticias y novedades y el detalle (constants/noticias.ts)
+  const news = NOTICIAS.slice(0, 3);
 
   const [featured, ...rest] = WEEK_EVENTS;
   const nextEvent = rest[0];
@@ -361,7 +358,7 @@ export default function Inicio() {
                 <span className="text-2xl md:text-[32px] font-bold leading-[1.2] group-hover:text-brand-yellow transition-colors">{featured.fullTitle}</span>
                 <span className="text-base leading-[1.4] text-white/90 max-w-xl">{FEATURED_STORY.description}</span>
               </span>
-              <span className="flex gap-3 border-l-2 border-tierra pl-4 max-w-xl">
+              <span className="hidden md:flex gap-3 border-l-2 border-tierra pl-4 max-w-xl">
                 <Quote className="w-5 h-5 shrink-0 text-tierra mt-0.5" aria-hidden="true" />
                 <span className="flex flex-col gap-1">
                   <span className="text-lg font-extralight leading-[1.35]">{FEATURED_STORY.quote}</span>
@@ -407,7 +404,7 @@ export default function Inicio() {
                   </li>
                 )}
                 {show('escuchar') && (
-                  <li>
+                  <li className={recoFilter === 'todo' ? 'hidden md:block' : undefined}>
                     <RecoRow to={MUSIC.path} kind="escuchar" title={MUSIC.title} meta={MUSIC.artist} note={MUSIC.by} bar="bg-tierra">
                       <span className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: `radial-gradient(circle, ${MUSIC.color} 0 30%, #111 31% 100%)` }} aria-hidden="true">
                         <span className="w-2 h-2 rounded-full bg-black" />
@@ -416,7 +413,7 @@ export default function Inicio() {
                   </li>
                 )}
                 {show('articulo') && (
-                  <li>
+                  <li className={recoFilter === 'todo' ? 'hidden md:block' : undefined}>
                     <RecoRow to={ARTICLE.path} kind="articulo" title={ARTICLE.title} meta={ARTICLE.source} note={ARTICLE.by} bar="bg-[#B4B8F0]">
                       <span className="w-14 h-14 flex items-center justify-center bg-white text-black"><FileText className="w-6 h-6" /></span>
                     </RecoRow>

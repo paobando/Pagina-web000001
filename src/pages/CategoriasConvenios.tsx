@@ -452,19 +452,19 @@ export function ConveniosInterbibliotecarios() {
             >
               <div>
                 <div className="flex justify-between items-start mb-4">
-                  <h3 className={`text-2xl font-black uppercase tracking-tighter ${conv.id === 'directorio' ? 'text-brand-yellow' : 'text-brand-blue'}`}>
+                  <h3 className={`text-2xl font-black uppercase tracking-tighter ${conv.id === 'directorio' ? 'text-aire-ink' : 'text-brand-blue'}`}>
                     {conv.title}
                   </h3>
                   {conv.id === 'directorio' && (
-                    <Sparkles className="w-5 h-5 text-brand-yellow shrink-0 animate-pulse" />
+                    <Sparkles className="w-5 h-5 text-aire-ink shrink-0 animate-pulse" />
                   )}
                 </div>
                 <p className="text-sm text-gray-500 mb-8 leading-relaxed h-16 line-clamp-3">{conv.description}</p>
               </div>
               
               {conv.id === 'directorio' ? (
-                <button className="text-brand-yellow font-black text-xs uppercase tracking-widest flex items-center gap-2 mt-auto">
-                  Abrir directorio <Sparkles className="w-4 h-4 text-brand-yellow" />
+                <button className="text-aire-ink font-black text-xs uppercase tracking-widest flex items-center gap-2 mt-auto">
+                  Abrir directorio <Sparkles className="w-4 h-4 text-aire-ink" />
                 </button>
               ) : (
                 <button className="text-brand-blue font-black text-xs uppercase tracking-widest flex items-center gap-2 mt-auto">
@@ -692,7 +692,7 @@ export function ConveniosInterbibliotecarios() {
 
                       <div className="pt-4 border-t border-brand-border space-y-4">
                         <div>
-                          <h5 className="text-xs font-black uppercase tracking-wider text-brand-yellow mb-1.5 flex items-center gap-1">
+                          <h5 className="text-xs font-black uppercase tracking-wider text-aire-ink mb-1.5 flex items-center gap-1">
                             Cobertura y Alcance del Convenio:
                           </h5>
                           <p className="text-xs text-brand-gray leading-relaxed font-semibold bg-brand-light/40 p-3.5 border border-brand-border rounded-sm">
@@ -701,7 +701,7 @@ export function ConveniosInterbibliotecarios() {
                         </div>
 
                         <div>
-                          <h5 className="text-xs font-black uppercase tracking-wider text-brand-yellow mb-2">Requisitos para solicitar el préstamo:</h5>
+                          <h5 className="text-xs font-black uppercase tracking-wider text-aire-ink mb-2">Requisitos para solicitar el préstamo:</h5>
                           <ul className="space-y-2">
                             {selectedAliado.requisitos.map((req, i) => (
                               <li key={i} className="flex gap-2 items-start text-xs text-gray-500 leading-relaxed font-semibold">
@@ -734,7 +734,7 @@ export function ConveniosInterbibliotecarios() {
               {/* Modal Footer */}
               <div className="p-4 border-t border-brand-border bg-brand-light flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-center sm:text-left shrink-0">
                 <span className="text-xs font-black text-gray-500 uppercase tracking-widest">
-                  Convenios Oficiales de la Biblioteca Francisco de Paula Santander ({ALL_ALIADOS.length} Entidades)
+                  Convenios oficiales de la Biblioteca Icesi ({ALL_ALIADOS.length} Entidades)
                 </span>
                 <button 
                   id="close-allied-modal-footer"

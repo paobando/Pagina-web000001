@@ -4,58 +4,17 @@ import { ArrowLeft, Calendar, Share2, Printer, Tag, Clock, ChevronRight } from '
 import { PageHeader } from '../components/UI';
 import RelatedForYou from '../components/RelatedForYou';
 import type { Pillar } from '../constants/agenda';
+import { NOTICIAS, fechaNoticia } from '../constants/noticias';
 
-const PILLAR_DE_CATEGORIA: Record<string, Pillar> = { Recursos: 'investigacion', Cultura: 'cultura', Servicios: 'creatividad' };
+const PILLAR_DE_CATEGORIA: Record<string, Pillar> = { Recursos: 'investigacion', Cultura: 'cultura', Servicios: 'creatividad', Formación: 'investigacion' };
 
 export default function NoticiaDetalle() {
   const { id } = useParams();
   
-  const newsData: Record<string, any> = {
-    '0': {
-      title: 'Nuevas bases de datos especializadas en medicina',
-      category: 'Recursos',
-      date: 'Mayo 02, 2026',
-      excerpt: 'La Universidad Icesi, a través de su biblioteca, anuncia la adquisición de cinco nuevas plataformas digitales especializadas para fortalecer los procesos de investigación y docencia de la Facultad de Ciencias de la Salud.',
-      content: [
-        'Estas nuevas bases de datos incluyen acceso a revistas de alto impacto, atlas anatómicos interactivos y bases de datos de medicina basada en la evidencia. Con esta inversión, la universidad reafirma su compromiso con la excelencia académica y provee a sus estudiantes y docentes herramientas de vanguardia mundial.',
-        'Recursos destacados:',
-        'DynaMed: Herramienta clínica de próxima generación para la toma de decisiones rápidas en el punto de atención.',
-        'LWW Health Library: Acceso a textos fundamentales de medicina, videos y casos de estudio.',
-        'ClinicalKey (Ampliación): Ahora con mayor cobertura en especialidades quirúrgicas.',
-        'Acland\'s Video Atlas: Atlas de anatomía humana en videos de alta definición.'
-      ]
-    },
-    '1': {
-      title: 'Exposición fotográfica: Caminos del Valle',
-      category: 'Cultura',
-      date: 'Abril 28, 2026',
-      excerpt: 'Una mirada profunda a la geografía y arquitectura del Valle del Cauca a través del lente de nuestros estudiantes de artes y diseño.',
-      content: [
-        'La exposición "Caminos del Valle" reúne más de 50 piezas fotográficas que capturan la esencia de la región. Desde los paisajes cañeros hasta la arquitectura colonial de los pueblos del norte del departamento.',
-        'Detalles de la muestra:',
-        'Ubicación: Hall principal de la Biblioteca, Piso 1.',
-        'Duración: Hasta el 30 de Mayo.',
-        'Curaduría: Departamento de Artes y Diseño Icesi.',
-        'Entrada libre para toda la comunidad universitaria y visitantes externos con registro previo.'
-      ]
-    },
-    '2': {
-      title: 'Horarios especiales por temporada de exámenes',
-      category: 'Servicios',
-      date: 'Abril 25, 2026',
-      excerpt: 'Con el fin de apoyar el estudio intensivo durante el cierre de semestre, la biblioteca amplía sus horarios de atención nocturna.',
-      content: [
-        'Sabemos que esta es la época más exigente del año académico. Por eso, hemos decidido extender nuestra jornada para que tengas un espacio seguro y tranquilo donde estudiar.',
-        'Nuevo esquema de horarios:',
-        'Lunes a Viernes: 7:00 AM - 12:00 MIDNIGHT.',
-        'Sábados: 8:00 AM - 8:00 PM.',
-        'Domingos: 10:00 AM - 4:00 PM (Servicio solo en Piso 1 y 2).',
-        'Recuerda que el servicio de café estará disponible hasta las 10:00 PM en el área de descanso.'
-      ]
-    }
-  };
-
-  const item = newsData[id as string] || newsData['0'];
+  const item = NOTICIAS.find((n) => n.id === Number(id)) ?? NOTICIAS[0];
+  const otras = NOTICIAS.filter((n) => n.id !== item.id).slice(0, 3);
+  // Un ":" al final abre una lista con las líneas que siguen
+  const listaDesde = item.content.findIndex((p) => p.trim().endsWith(':'));
 
   return (
     <div>
@@ -67,7 +26,7 @@ export default function NoticiaDetalle() {
           
           <div className="flex items-center gap-4 mb-6">
             <span className="text-xs font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10">{item.category}</span>
-            <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Publicado: {item.date}</span>
+            <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Publicado: {fechaNoticia(item)}</span>
           </div>
           
           <h1 className="text-4xl md:text-6xl font-black text-brand-gray tracking-tighter leading-tight mb-8">{item.title}</h1>
@@ -94,17 +53,24 @@ export default function NoticiaDetalle() {
             
             <div className="prose prose-brand max-w-none">
               <p className="text-xl font-medium text-brand-gray leading-relaxed mb-8">
-                {item.excerpt}
+                {item.lead}
               </p>
               
               <div className="space-y-6 text-gray-500 leading-relaxed">
-                {item.content.map((p: string, i: number) => {
-                  if (p.includes(':')) {
-                    if (i === 1) return <h3 key={i} className="text-2xl font-black text-brand-gray mt-12 mb-6">{p}</h3>;
-                    return <li key={i} className="list-none font-bold text-brand-gray">{p}</li>;
-                  }
-                  return <p key={i}>{p}</p>;
-                })}
+                {(listaDesde === -1 ? item.content : item.content.slice(0, listaDesde)).map((p, i) => <p key={i}>{p}</p>)}
+                {listaDesde !== -1 && (
+                  <>
+                    <h3 className="text-2xl font-bold text-brand-gray mt-12 mb-2">{item.content[listaDesde].replace(/:$/, '')}</h3>
+                    <ul className="list-disc pl-5 space-y-2 text-brand-gray">
+                      {item.content.slice(listaDesde + 1).map((p, i) => <li key={i}>{p}</li>)}
+                    </ul>
+                  </>
+                )}
+                {item.link && (
+                  <Link to={item.link.path} className="inline-flex items-center gap-2 h-11 px-5 bg-black text-white text-sm font-bold hover:bg-brand-blue transition-colors">
+                    {item.link.label} <ChevronRight className="w-4 h-4" />
+                  </Link>
+                )}
               </div>
 
               <div className="mt-16 p-8 bg-brand-light border border-brand-border">
@@ -119,15 +85,11 @@ export default function NoticiaDetalle() {
             <div>
               <h4 className="text-xs font-black uppercase tracking-widest text-gray-500 mb-8 pb-3 border-b border-brand-border">Otras noticias</h4>
               <div className="space-y-8">
-                {[
-                  { title: 'Exposición fotográfica: Caminos del Valle', date: 'Abril 28', category: 'Cultura' },
-                  { title: 'Horarios especiales exámenes finales', date: 'Abril 25', category: 'Servicios' },
-                  { title: 'Taller de normalización APA 7ma', date: 'Abril 20', category: 'Apoyo' }
-                ].map((item, i) => (
-                  <Link key={i} to="/noticias-y-novedades" className="group block">
-                    <span className="text-xs font-black uppercase tracking-widest text-brand-blue mb-2 block">{item.category}</span>
-                    <h5 className="font-bold text-sm text-brand-gray group-hover:text-brand-blue transition-colors leading-tight mb-2">{item.title}</h5>
-                    <span className="text-xs text-gray-500 font-bold uppercase tracking-widest">{item.date}, 2026</span>
+                {otras.map((o) => (
+                  <Link key={o.id} to={`/noticia/${o.id}`} className="group block">
+                    <span className="text-xs font-bold text-brand-blue mb-2 block">{o.category}</span>
+                    <h5 className="font-bold text-sm text-brand-gray group-hover:text-brand-blue transition-colors leading-tight mb-2">{o.title}</h5>
+                    <span className="text-xs text-brand-muted">{fechaNoticia(o)}</span>
                   </Link>
                 ))}
               </div>

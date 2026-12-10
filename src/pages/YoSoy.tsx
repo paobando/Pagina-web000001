@@ -162,7 +162,7 @@ export function GraduadoDashboard() {
   const graduadoSLA = [
     { compromiso: 'Activación y validación de afiliación de egresado en sistema de biblioteca', tiempo: '24 horas hábiles', canal: 'Oficina de Egresados al validar estatus' },
     { compromiso: 'Préstamo físico de colecciones impresas nacionales en mostrador', tiempo: 'Menos de 5 minutos', canal: 'Puesto de préstamo y devolución (Piso 2)' },
-    { compromiso: 'Soporte de consulta en línea y localización de producción científica propia', tiempo: '48 horas hábiles', canal: 'biblioteca@icesi.edu.co' },
+    { compromiso: 'Soporte de consulta en línea y localización de producción científica propia', tiempo: '48 horas hábiles', canal: 'servicios-biblioteca@listas.icesi.edu.co' },
   ];
 
   return (
@@ -181,7 +181,7 @@ export function GraduadoDashboard() {
           <div className="lg:col-span-2 space-y-8">
             <h3 className="text-2xl font-black text-brand-gray tracking-tight">Tus beneficios como egresado Icesi</h3>
             <p className="text-gray-500 leading-relaxed">
-              La Biblioteca Francisco de Paula Santander considera a sus graduados como miembros permanentes de la comunidad del conocimiento. Al egresar, conservas acceso a herramientas especializadas que enriquecerán tu práctica profesional, investigación independiente o crecimiento cultural continuo.
+              La Biblioteca de la Universidad Icesi considera a sus graduados como miembros permanentes de la comunidad del conocimiento. Al egresar, conservas acceso a herramientas especializadas que enriquecerán tu práctica profesional, investigación independiente o crecimiento cultural continuo.
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

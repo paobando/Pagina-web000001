@@ -235,6 +235,8 @@ const WALL_LIKES_KEY = 'bib_icesi_cultura_wall_likes_v1';
 
 export default function CulturaInteractiva() {
   const [activeChallenge, setActiveChallenge] = useState<ChallengeId>('microcuento');
+  // En móvil se ve un bloque a la vez (antes, los dos apilados sumaban ~1.700 px)
+  const [vistaMovil, setVistaMovil] = useState<'reto' | 'votar'>('reto');
   const [customEntries, setCustomEntries] = useState<ChallengeEntry[]>(() => {
     try {
       const saved = localStorage.getItem(WALL_ENTRIES_KEY);
@@ -348,9 +350,24 @@ export default function CulturaInteractiva() {
         </p>
       </div>
 
+      <div className="lg:hidden grid grid-cols-2 border border-black mb-4" role="tablist" aria-label="Participa">
+        {([['reto', 'Reto creativo'], ['votar', 'Tú decides']] as const).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={vistaMovil === id}
+            onClick={() => setVistaMovil(id)}
+            className={`h-11 text-sm font-bold transition-colors cursor-pointer ${vistaMovil === id ? 'bg-black text-white' : 'bg-white text-brand-gray'}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Bloque 1: Reto creativo de la semana + Muro de aportes */}
-        <div className="lg:col-span-7 bg-brand-light border border-brand-border p-6 md:p-8 flex flex-col justify-between">
+        <div className={`${vistaMovil === 'reto' ? 'flex' : 'hidden'} lg:flex lg:col-span-7 bg-brand-light border border-brand-border p-6 md:p-8 flex-col justify-between`}>
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-gray">
@@ -512,7 +529,7 @@ export default function CulturaInteractiva() {
         </div>
 
         {/* Bloque 2: Votación abierta de la semana */}
-        <div className="lg:col-span-5 bg-white border border-brand-border p-6 md:p-8 flex flex-col justify-between">
+        <div className={`${vistaMovil === 'votar' ? 'flex' : 'hidden'} lg:flex lg:col-span-5 bg-white border border-brand-border p-6 md:p-8 flex-col justify-between`}>
           <div>
             <div className="flex items-center justify-between gap-2 mb-4">
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-gray">

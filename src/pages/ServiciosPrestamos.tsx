@@ -681,13 +681,14 @@ export function CulturaCreatividad() {
               <p className="text-sm text-gray-600 mt-1">Gratis y abiertos a toda la comunidad. No hace falta experiencia.</p>
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* En móvil, carrusel horizontal: los 6 apilados eran ~2.600 px */}
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:overflow-visible">
             {clubs.map((club) => {
               const ev = 'eventId' in club && club.eventId ? eventById(club.eventId) : undefined;
               const next = ev ? daysFromNow(ev.offset) : nextWeekday(club.weekday);
               const where = ev?.place ?? club.location;
               return (
-                <article key={club.id} className="relative flex flex-col gap-4 bg-white border border-brand-border p-6">
+                <article key={club.id} className="relative flex flex-col gap-4 bg-white border border-brand-border p-6 w-[85%] shrink-0 snap-start sm:w-auto">
                   <span className={`absolute top-0 inset-x-0 h-1 ${club.bar}`} aria-hidden="true" />
                   <div className="flex items-center gap-3">
                     <span className={`w-10 h-10 shrink-0 flex items-center justify-center ${club.tint}`}>{club.icon}</span>
@@ -720,7 +721,7 @@ export function CulturaCreatividad() {
               );
             })}
             {/* La única invitación a proponer: completa la cuadrícula */}
-            <article className="flex flex-col justify-between gap-4 border-2 border-dashed border-tierra-ink/40 bg-tierra/5 p-6">
+            <article className="flex flex-col justify-between gap-4 border-2 border-dashed border-tierra-ink/40 bg-tierra/5 p-6 w-[85%] shrink-0 snap-start sm:w-auto">
               <div className="space-y-2">
                 <Plus className="w-6 h-6 text-tierra-ink" />
                 <h3 className="text-lg font-bold text-brand-gray">¿Falta tu club?</h3>
@@ -1127,7 +1128,7 @@ export function PrestamoMaterial() {
   const prestamoMaterialSLA = [
     { compromiso: 'Entrega en mostrador de libros de estantería general', tiempo: 'Menos de 5 minutos', canal: 'Puesto de préstamo y devolución (Piso 2)' },
     { compromiso: 'Procesamiento de renovación automática de ejemplares', tiempo: 'Inmediata', canal: 'Sistema "Mi Cuenta" en línea (24/7)' },
-    { compromiso: 'Paz y salvo o levantamiento de observaciones por multas', tiempo: '24 horas hábiles tras radicar pago', canal: 'biblioteca@icesi.edu.co' },
+    { compromiso: 'Paz y salvo o levantamiento de observaciones por multas', tiempo: '24 horas hábiles tras radicar pago', canal: 'servicios-biblioteca@listas.icesi.edu.co' },
   ];
 
   return (

@@ -1,3 +1,4 @@
+import { NOTICIAS, fechaNoticia } from '../constants/noticias';
 import ilustracionTerritorio from '../assets/territorio/territorio.svg';
 import { Info, Newspaper, HelpCircle, Mail, Phone, Globe, ArrowRight, ChevronDown, Send, Calendar, BookOpen, Cpu, Compass, GraduationCap, MapPin, Plus, Minus, Check } from 'lucide-react';
 import { PageHeader, WireframeCard, HubDirectory } from '../components/UI';
@@ -524,12 +525,12 @@ export function QuienesSomos() {
           </div>
 
           {/* 3 Pilares clicables */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:overflow-visible md:gap-6">
             {pillars.map((pillar) => (
               <Link
                 key={pillar.number}
                 to={pillar.path}
-                className="group relative bg-white border border-brand-border hover:border-brand-gray p-8 flex flex-col justify-between gap-6 transition-colors"
+                className="w-[85%] shrink-0 snap-start md:w-auto group relative bg-white border border-brand-border hover:border-brand-gray p-8 flex flex-col justify-between gap-6 transition-colors"
               >
                 <span className={`absolute top-0 inset-x-0 h-1 ${pillar.barClass}`} aria-hidden="true" />
                 <div className="space-y-4">
@@ -572,9 +573,9 @@ export function QuienesSomos() {
         <div>
           <p className="eyebrow text-brand-muted mb-2">Cómo trabajamos</p>
           <h2 className="text-3xl md:text-4xl font-bold text-brand-gray tracking-tight mb-8">Lo que te prometemos</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:overflow-visible">
             {PROMISES.map((pr) => (
-              <Link key={pr.title} to={pr.path} className="group border border-brand-border p-6 hover:border-brand-gray transition-colors">
+              <Link key={pr.title} to={pr.path} className="w-[85%] shrink-0 snap-start md:w-auto group border border-brand-border p-6 hover:border-brand-gray transition-colors">
                 <h3 className="text-lg font-bold text-brand-gray group-hover:text-brand-blue transition-colors">{pr.title}</h3>
                 <p className="text-sm text-gray-600 leading-relaxed mt-2">{pr.text}</p>
                 <span className="inline-flex items-center gap-1 text-sm font-bold text-brand-blue mt-4">{pr.cta} <ArrowRight className="w-4 h-4" /></span>
@@ -588,12 +589,9 @@ export function QuienesSomos() {
 }
 
 export function NoticiasNovedades() {
-  const news = [
-    { title: 'Nuevas bases de datos especializadas en medicina', date: 'Mayo 02, 2026', category: 'Recursos', desc: 'Ampliamos nuestra colección digital para la Facultad de Ciencias de la Salud con 5 nuevos recursos de suscripción.' },
-    { title: 'Exposición fotográfica: Caminos del Valle', date: 'Abril 28, 2026', category: 'Cultura', desc: 'Visita el hall de la biblioteca y conoce la muestra artística de los estudiantes de Diseño.' },
-    { title: 'Horarios especiales por temporada de exámenes', date: 'Abril 25, 2026', category: 'Servicios', desc: 'La biblioteca extenderá su horario hasta media noche de lunes a jueves durante las próximas dos semanas.' },
-    { title: 'Taller de normalización APA Séptima Edición', date: 'Abril 20, 2026', category: 'Apoyo', desc: 'Únete a nuestra sesión virtual sobre las actualizaciones más importantes de las normas APA.' },
-  ];
+  const categorias = ['Todas', ...Array.from(new Set(NOTICIAS.map((n) => n.category)))];
+  const [cat, setCat] = useState('Todas');
+  const news = NOTICIAS.filter((n) => cat === 'Todas' || n.category === cat);
 
   return (
     <div>
@@ -604,41 +602,37 @@ export function NoticiasNovedades() {
       />
       
       <section className="wireframe-section">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          <div className="lg:col-span-1 border-r border-brand-border pr-8">
-            <h3 className="text-xs font-black uppercase tracking-widest text-gray-500 mb-6">Filtrar por categoría</h3>
-            <div className="space-y-2">
-              {['Todas', 'Servicios', 'Recursos', 'Cultura', 'Investigación', 'Apoyo Académico'].map(cat => (
-                <button key={cat} className="w-full text-left py-2 px-4 text-sm font-bold text-brand-gray hover:bg-brand-light transition-all rounded-sm flex items-center justify-between group">
-                  {cat}
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all text-brand-blue" />
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-3 space-y-12">
-            <div className="grid grid-cols-1 gap-12">
-              {news.map((item, i) => (
-                <div key={i} className="flex flex-col md:flex-row gap-8 group">
-                  <div className="w-full border-l-2 border-brand-border group-hover:border-brand-blue pl-6 transition-colors">
-                    <div className="flex items-center gap-4 mb-3">
-                      <span className="text-xs font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10">{item.category}</span>
-                      <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">{item.date}</span>
-                    </div>
-                    <h3 className="text-xl font-bold text-brand-gray mb-3 group-hover:text-brand-blue transition-colors leading-tight">{item.title}</h3>
-                    <p className="text-sm text-gray-500 mb-6 line-clamp-2">{item.desc}</p>
-                    <Link to={`/noticia/${i}`} className="text-xs font-black uppercase tracking-widest flex items-center gap-2 text-brand-gray border-b-2 border-brand-yellow pb-1 self-start w-fit">Leer más</Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex justify-center pt-12">
-               <button className="wireframe-button-secondary py-3 px-12">Cargar más noticias</button>
-            </div>
-          </div>
+        {/* Filtro que sí filtra, con los chips de todo el sitio */}
+        <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label="Filtrar por categoría">
+          {categorias.map((c) => (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={cat === c}
+              onClick={() => setCat(c)}
+              className={`h-9 px-4 text-sm font-bold border transition-colors cursor-pointer ${cat === c ? 'bg-black text-white border-black' : 'bg-white text-brand-gray border-brand-border hover:border-black'}`}
+            >
+              {c}
+            </button>
+          ))}
         </div>
+
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+          {news.map((item) => (
+            <li key={item.id}>
+              <Link to={`/noticia/${item.id}`} className="group h-full flex flex-col gap-2 py-6 border-t border-brand-border">
+                <span className="flex items-center gap-2 text-sm">
+                  <span className="w-2.5 h-2.5 bg-[var(--el,var(--color-brand-blue))]" aria-hidden="true" />
+                  <span className="font-bold text-brand-gray">{item.category}</span>
+                  <span className="text-brand-muted">· {fechaNoticia(item)}</span>
+                </span>
+                <h3 className="text-xl font-bold leading-[1.3] text-brand-gray group-hover:text-brand-blue transition-colors">{item.title}</h3>
+                <p className="text-base leading-[1.4] text-brand-gray/80">{item.excerpt}</p>
+                <span className="mt-1 inline-flex items-center gap-1 text-sm font-bold text-brand-blue">Leer noticia <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );
@@ -697,7 +691,7 @@ export function Contacto() {
                   </div>
                   <div>
                     <h4 className="font-bold mb-1">Teléfono</h4>
-                    <p className="text-sm text-gray-500">(602) 555 2334 ext. 4120</p>
+                    <p className="text-sm text-gray-500">(602) 555 2334 ext. 4157</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
@@ -706,7 +700,7 @@ export function Contacto() {
                   </div>
                   <div>
                     <h4 className="font-bold mb-1">Correo electrónico</h4>
-                    <p className="text-sm text-gray-500">biblioteca@icesi.edu.co</p>
+                    <p className="text-sm text-gray-500">servicios-biblioteca@listas.icesi.edu.co</p>
                   </div>
                 </div>
                 <div className="flex gap-4">

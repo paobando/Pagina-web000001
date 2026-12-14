@@ -20,7 +20,7 @@ export const SITE_CONTENT: SearchableItem[] = [
   // Servicios
   { id: 'salas', title: 'Reserva de salas de estudio', type: 'Servicio', source: 'Servicios', path: '/reserva-de-salas', description: 'Reserva salas colaborativas para estudio grupal y reuniones académicas (mínimo 2, máximo 10 personas).' },
   { id: 'prestamo', title: 'Préstamo de material impreso', type: 'Servicio', source: 'Servicios', path: '/prestamo-de-material-impreso', description: 'Lleva libros a casa y renueva tus préstamos fácilmente en línea.' },
-  { id: 'moviles', title: 'Préstamo de recursos móviles', type: 'Servicio', source: 'Servicios', path: '/prestamo-de-recursos-moviles', description: 'Solicita computadores portátiles y audífonos para uso dentro del campus universitario.' },
+  { id: 'moviles', title: 'Préstamo de equipos', type: 'Servicio', source: 'Servicios', path: '/prestamo-de-recursos-moviles', description: 'Solicita computadores portátiles y audífonos para uso dentro del campus universitario.' },
   { id: 'tocadiscos', title: 'Tocadiscos y audioteca', type: 'Servicio', source: 'Servicios', path: '/tocadiscos', description: 'Escucha vinilos y disfruta del espacio de audición analógica en el piso 3.' },
   { id: 'interbibliotecario', title: 'Préstamo interbibliotecario (Nacional y RUAV)', type: 'Servicio', source: 'Servicios', path: '/prestamo-interbibliotecario', description: 'Pide a otra biblioteca el libro que no tenemos a través de convenios universitarios.' },
   { id: 'compra', title: 'Compra de material bibliográfico', type: 'Servicio', source: 'Servicios', path: '/compra-de-material-bibliografico', description: 'Sugiere la adquisición de nuevos títulos y recursos para la colección de la biblioteca.' },

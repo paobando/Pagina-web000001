@@ -1,6 +1,6 @@
-import { useState, useMemo } from 'react';
-import { Search, Database, ArrowRight, Filter, ChevronDown, ExternalLink, Info, X, Building, CheckCircle, MapPin, Sparkles } from 'lucide-react';
-import { PageHeader, ServiceSLA } from '../components/UI';
+import { useState, useMemo, useEffect } from 'react';
+import { Search, Database, ArrowRight, Filter, ChevronDown, ExternalLink, X, Building, CheckCircle, MapPin } from 'lucide-react';
+import { PageHeader } from '../components/UI';
 import { Link } from 'react-router-dom';
 
 // Recursos de ejemplo por área (nombres reales de bases de datos comunes en bibliotecas universitarias).
@@ -340,60 +340,25 @@ const ALL_ALIADOS: Aliado[] = [
   }
 ];
 
-export function ConveniosInterbibliotecarios() {
-  const [selectedConvenio, setSelectedConvenio] = useState<string | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+/**
+ * Directorio de bibliotecas aliadas (RUAV, Alianza 4U y convenios nacionales), en una ventana modal.
+ * Se abre desde "Ver bibliotecas aliadas" en Préstamo interbibliotecario.
+ */
+export function DirectorioAliados({ abierto, onCerrar }: { abierto: boolean; onCerrar: () => void }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<'Todos' | 'RUAV' | '4U' | 'Nacional' | 'Especial'>('Todos');
   const [selectedAliado, setSelectedAliado] = useState<Aliado | null>(null);
 
-  const convenios = [
-    { 
-      id: 'ruav',
-      title: 'RUAV', 
-      description: 'Red Universitaria de Alta Velocidad del Valle del Cauca.', 
-      instructions: [
-        'Presentar carné institucional vigente.',
-        'Estar a paz y salvo con la Biblioteca Icesi.',
-        'El préstamo es presencial en cualquiera de las universidades de la red (Univalle, Javeriana, Autonoma, etc).',
-        'Hasta 3 libros por 8 días.',
-      ]
-    },
-    { 
-      id: '4u',
-      title: 'Alianza 4U', 
-      description: 'Convenio entre las universidades CESA, EAFIT, ICESI y del Norte.', 
-      instructions: [
-        'Permite el préstamo de material físico entre las 4 universidades.',
-        'Debes solicitar el préstamo a través de conmutación bibliográfica si requieres que el libro llegue a Icesi.',
-        'Si estás en Barranquilla, Bogotá o Medellín, puedes ir directamente con tu carné de Icesi.',
-      ]
-    },
-    { 
-      id: 'nacional',
-      title: 'Convenios nacionales', 
-      description: 'Acuerdos con bibliotecas en todo el territorio nacional (Luis Ángel Arango, Binal, etc).', 
-      instructions: [
-        'Requiere carta de presentación física o digital emitida por Icesi.',
-        'Solicita la carta con al menos 24 horas de antelación.',
-        'Consulta disponibilidad en el catálogo de la biblioteca de destino antes de viajar.',
-      ]
-    },
-    {
-      id: 'directorio',
-      title: 'Instituciones Aliadas',
-      description: 'Directorio completo e interactivo con buscador de universidades y centros de investigación con convenios vigentes.',
-      instructions: [
-        'Haz clic en la tarjeta para abrir el directorio interactivo.',
-        'Filtra por región o tipo de convenio nacional.',
-        'Revisa los requisitos específicos y plazos para cada destino.'
-      ]
-    }
-  ];
+  useEffect(() => {
+    if (!abierto) return;
+    const alEscape = (e: KeyboardEvent) => { if (e.key === 'Escape') { onCerrar(); setSelectedAliado(null); } };
+    window.addEventListener('keydown', alEscape);
+    return () => window.removeEventListener('keydown', alEscape);
+  }, [abierto, onCerrar]);
 
   const filteredAliados = useMemo(() => {
     return ALL_ALIADOS.filter(aliado => {
-      const matchesSearch = aliado.nombre.toLowerCase().includes(searchQuery.toLowerCase()) || 
+      const matchesSearch = aliado.nombre.toLowerCase().includes(searchQuery.toLowerCase()) ||
                             aliado.sigla.toLowerCase().includes(searchQuery.toLowerCase()) ||
                             aliado.ubicacion.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesFilter = activeFilter === 'Todos' || aliado.tipo === activeFilter;
@@ -401,356 +366,220 @@ export function ConveniosInterbibliotecarios() {
     });
   }, [searchQuery, activeFilter]);
 
+  if (!abierto) return null;
+
   return (
-    <div>
-      <PageHeader 
-        title="Convenios interbibliotecarios" 
-        description="Accede a las colecciones de otras instituciones a través de nuestros acuerdos de cooperación."
-        breadcrumbs={[{ label: 'Servicios', path: '/servicios' }, { label: 'Préstamo interbibliotecario' }]}
-      />
-      
-      <section className="wireframe-section">
-        {/* Button to quickly trigger Allied Institutions Directory */}
-        <div className="bg-brand-light border border-brand-border p-8 mb-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div className="space-y-1">
-            <h3 className="font-extrabold text-base text-brand-gray flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-brand-yellow shrink-0 animate-pulse" />
-              Directorio Interactivo de Instituciones y Préstamos
-            </h3>
-            <p className="text-xs text-gray-500 max-w-2xl leading-relaxed">
-              Consulta en tiempo real la red completa de las universidades y centros aliados nacionales y de la Red RUAV donde puedes retirar copias impresas.
-            </p>
-          </div>
-          <button 
-            id="view-allied-institutions-btn"
-            onClick={() => setIsModalOpen(true)}
-            className="wireframe-button-primary bg-[#5454E9] text-white hover:bg-brand-gray transition-colors shrink-0 py-3.5 px-8 text-xs font-black uppercase tracking-wider rounded-sm shadow-sm"
-          >
-            Buscar convenios vigentes
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-          {convenios.map((conv) => (
-            <div 
-              key={conv.id} 
-              id={`convenio-card-${conv.id}`}
-              className={`wireframe-card group cursor-pointer transition-all flex flex-col justify-between ${
-                selectedConvenio === conv.id 
-                  ? 'border-brand-blue ring-1 ring-brand-blue' 
-                  : conv.id === 'directorio' 
-                    ? 'border-brand-yellow/80 hover:border-brand-yellow bg-brand-light/30' 
-                    : ''
-              }`}
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 animate-opacity duration-200">
+        {/* Backdrop */}
+        <div 
+          className="absolute inset-0 bg-brand-gray/80 backdrop-blur-sm transition-opacity" 
+          onClick={() => {
+            onCerrar();
+            setSelectedAliado(null);
+          }}
+        />
+        
+        {/* Content Container */}
+        <div role="dialog" aria-modal="true" aria-labelledby="directorio-aliados-titulo" className="bg-white border-2 border-brand-border w-full max-w-5xl h-[85vh] flex flex-col relative z-20 shadow-2xl animate-in fade-in zoom-in-95 duration-250">
+          {/* Modal Header */}
+          <div className="p-4 sm:p-6 border-b border-brand-border bg-brand-light flex items-center justify-between">
+            <div>
+              <h3 id="directorio-aliados-titulo" className="text-base sm:text-xl font-black text-brand-gray flex items-center gap-2">
+                <Building className="w-5 h-5 text-brand-blue" />
+                Convenios Vigentes y Bibliotecas Aliadas
+              </h3>
+              <p className="text-xs sm:text-xs text-gray-500 mt-1">
+                Consulta el alcance, requisitos y sedes de préstamo de las universidades aliadas (RUAV, 4U, Nacionales).
+              </p>
+            </div>
+            <button 
+              id="close-allied-modal"
               onClick={() => {
-                if (conv.id === 'directorio') {
-                  setIsModalOpen(true);
-                } else {
-                  setSelectedConvenio(conv.id);
-                }
-              }}
-            >
-              <div>
-                <div className="flex justify-between items-start mb-4">
-                  <h3 className={`text-2xl font-black uppercase tracking-tighter ${conv.id === 'directorio' ? 'text-aire-ink' : 'text-brand-blue'}`}>
-                    {conv.title}
-                  </h3>
-                  {conv.id === 'directorio' && (
-                    <Sparkles className="w-5 h-5 text-aire-ink shrink-0 animate-pulse" />
-                  )}
-                </div>
-                <p className="text-sm text-gray-500 mb-8 leading-relaxed h-16 line-clamp-3">{conv.description}</p>
-              </div>
-              
-              {conv.id === 'directorio' ? (
-                <button className="text-aire-ink font-black text-xs uppercase tracking-widest flex items-center gap-2 mt-auto">
-                  Abrir directorio <Sparkles className="w-4 h-4 text-aire-ink" />
-                </button>
-              ) : (
-                <button className="text-brand-blue font-black text-xs uppercase tracking-widest flex items-center gap-2 mt-auto">
-                  {selectedConvenio === conv.id ? 'Viendo instrucciones' : 'Ver instrucciones'} 
-                  <ArrowRight className={`w-4 h-4 transition-transform ${selectedConvenio === conv.id ? 'rotate-90' : ''}`} />
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {selectedConvenio && (
-          <div className="bg-[#5454E9] text-white p-12 rounded-sm mb-16 animate-in fade-in slide-in-from-top-4 duration-500">
-            <div className="flex justify-between items-start mb-10">
-              <h2 className="text-3xl font-black tracking-tight underline decoration-brand-yellow decoration-4 underline-offset-8">
-                Instrucciones {convenios.find(c => c.id === selectedConvenio)?.title}
-              </h2>
-              <button onClick={() => setSelectedConvenio(null)} className="text-xs font-bold text-white/40 uppercase tracking-widest hover:text-white transition-colors">Cerrar</button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              <ul className="space-y-6">
-                {convenios.find(c => c.id === selectedConvenio)?.instructions.map((ins, i) => (
-                  <li key={i} className="flex gap-4 items-start">
-                    <div className="w-6 h-6 bg-brand-yellow text-brand-gray flex items-center justify-center font-black text-xs shrink-0">{i + 1}</div>
-                    <p className="text-sm text-white/80 leading-relaxed">{ins}</p>
-                  </li>
-                ))}
-              </ul>
-              <div className="bg-white/5 p-8 border border-white/10 flex flex-col justify-center">
-                 <h4 className="font-bold text-brand-yellow mb-4 text-sm uppercase tracking-widest">¿Necesitas ayuda?</h4>
-                 <p className="text-xs text-white/60 mb-6 leading-relaxed">Si tienes dudas sobre cómo aplicar a estos convenios o necesitas una carta de presentación específica, nuestro equipo de Referencia está para apoyarte.</p>
-                 <Link to="/contacto" className="wireframe-button-primary bg-white text-brand-gray border-none w-fit px-8 py-3 text-xs">Contactar a Referencia</Link>
-              </div>
-            </div>
-          </div>
-        )}
-
-        <div className="bg-brand-light p-12 border border-brand-border mb-12 animate-in fade-in duration-300">
-          <h2 className="text-2xl font-black text-brand-gray mb-10 tracking-tight text-center">Pasos para el préstamo externo</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
-            {/* Connector Line (Desktop) */}
-            <div className="absolute top-1/3 left-0 w-full h-px border-t-2 border-dashed border-brand-border hidden md:block -z-0"></div>
-            
-            {[
-              { step: '01', title: 'Consulta el catálogo', desc: 'Busca el material en el catálogo de la biblioteca de destino.' },
-              { step: '02', title: 'Solicita el formato', desc: 'Pide el formato de préstamo interbibliotecario en nuestro punto de atención.' },
-              { step: '03', title: 'Visita la biblioteca', desc: 'Presenta el formato y tu carné en la institución correspondiente.' },
-            ].map((s, idx) => (
-              <div key={idx} className="relative z-10 flex flex-col items-center text-center group">
-                <div className="w-16 h-16 bg-white border-2 border-brand-border text-brand-blue flex items-center justify-center font-black text-xl mb-6 group-hover:bg-brand-blue group-hover:text-white group-hover:border-brand-blue transition-all">
-                  {s.step}
-                </div>
-                <h4 className="font-bold mb-3 text-brand-gray">{s.title}</h4>
-                <p className="text-xs text-gray-500 leading-relaxed max-w-[200px]">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="max-w-4xl mx-auto">
-          <ServiceSLA 
-            title="SLA: Red de Convenios y Préstamo Interbibliotecario"
-            items={[
-              { compromiso: 'Expedición de cartas de presentación institucional físicas o virtuales', tiempo: '24 horas hábiles', canal: 'Mostrador de Referencia (Piso 2)' },
-              { compromiso: 'Préstamo directo en sitio (Red RUAV, Alianza 4U)', tiempo: 'Inmediata', canal: 'Presentar carné en biblioteca destino' },
-              { compromiso: 'Despacho y recepción por conmutación bibliográfica nacional', tiempo: '3 a 5 días hábiles', canal: 'Coordinador de Conmutación' }
-            ]}
-          />
-        </div>
-
-        {/* MODAL / POPUP: Allied Institutions Directory */}
-        {isModalOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 animate-opacity duration-200">
-            {/* Backdrop */}
-            <div 
-              className="absolute inset-0 bg-brand-gray/80 backdrop-blur-sm transition-opacity" 
-              onClick={() => {
-                setIsModalOpen(false);
+                onCerrar();
                 setSelectedAliado(null);
               }}
-            />
-            
-            {/* Content Container */}
-            <div className="bg-white border-2 border-brand-border w-full max-w-5xl h-[85vh] flex flex-col relative z-20 shadow-2xl animate-in fade-in zoom-in-95 duration-250">
-              {/* Modal Header */}
-              <div className="p-4 sm:p-6 border-b border-brand-border bg-brand-light flex items-center justify-between">
-                <div>
-                  <h3 className="text-base sm:text-xl font-black text-brand-gray flex items-center gap-2">
-                    <Building className="w-5 h-5 text-brand-blue" />
-                    Convenios Vigentes y Bibliotecas Aliadas
-                  </h3>
-                  <p className="text-xs sm:text-xs text-gray-500 mt-1">
-                    Consulta el alcance, requisitos y sedes de préstamo de las universidades aliadas (RUAV, 4U, Nacionales).
-                  </p>
+              className="w-10 h-10 border border-brand-border hover:border-brand-blue hover:text-brand-blue flex items-center justify-center rounded-sm transition-colors text-brand-gray bg-white shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Modal Body */}
+          <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
+            {/* Left Side: Search, Filters & Grid */}
+            <div className={`flex-1 flex flex-col p-4 sm:p-6 overflow-hidden ${selectedAliado ? 'hidden md:flex md:w-3/5 border-r border-brand-border' : 'w-full'}`}>
+              {/* Search and Filters */}
+              <div className="space-y-4 mb-4 shrink-0">
+                <div className="relative">
+                  <input 
+                    type="text" 
+                    placeholder="Busca la universidad o entidad que te interese..." 
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="wireframe-input pl-11 pr-4 py-2.5 text-sm"
+                  />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-500" />
                 </div>
-                <button 
-                  id="close-allied-modal"
-                  onClick={() => {
-                    setIsModalOpen(false);
-                    setSelectedAliado(null);
-                  }}
-                  className="w-10 h-10 border border-brand-border hover:border-brand-blue hover:text-brand-blue flex items-center justify-center rounded-sm transition-colors text-brand-gray bg-white shrink-0"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+
+                {/* Filter Tabs */}
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {(['Todos', 'RUAV', '4U', 'Nacional', 'Especial'] as const).map((filter) => (
+                    <button
+                      key={filter}
+                      onClick={() => {
+                        setActiveFilter(filter);
+                      }}
+                      className={`px-3 py-1.5 text-xs font-black uppercase tracking-wider border rounded-sm transition-all ${
+                        activeFilter === filter 
+                          ? 'bg-brand-blue text-white border-brand-blue shadow-sm' 
+                          : 'bg-white text-brand-gray border-brand-border hover:border-brand-blue'
+                      }`}
+                    >
+                      {filter === 'Todos' ? 'Todos los convenios' : filter === 'RUAV' ? 'Regionales (RUAV)' : filter === '4U' ? 'Alianza 4U' : filter === 'Nacional' ? 'Nacionales' : 'Especiales'}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              {/* Modal Body */}
-              <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
-                {/* Left Side: Search, Filters & Grid */}
-                <div className={`flex-1 flex flex-col p-4 sm:p-6 overflow-hidden ${selectedAliado ? 'hidden md:flex md:w-3/5 border-r border-brand-border' : 'w-full'}`}>
-                  {/* Search and Filters */}
-                  <div className="space-y-4 mb-4 shrink-0">
-                    <div className="relative">
-                      <input 
-                        type="text" 
-                        placeholder="Busca la universidad o entidad que te interese..." 
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="wireframe-input pl-11 pr-4 py-2.5 text-sm"
-                      />
-                      <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-500" />
-                    </div>
-
-                    {/* Filter Tabs */}
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {(['Todos', 'RUAV', '4U', 'Nacional', 'Especial'] as const).map((filter) => (
-                        <button
-                          key={filter}
-                          onClick={() => {
-                            setActiveFilter(filter);
-                          }}
-                          className={`px-3 py-1.5 text-xs font-black uppercase tracking-wider border rounded-sm transition-all ${
-                            activeFilter === filter 
-                              ? 'bg-brand-blue text-white border-brand-blue shadow-sm' 
-                              : 'bg-white text-brand-gray border-brand-border hover:border-brand-blue'
-                          }`}
-                        >
-                          {filter === 'Todos' ? 'Todos los convenios' : filter === 'RUAV' ? 'Regionales (RUAV)' : filter === '4U' ? 'Alianza 4U' : filter === 'Nacional' ? 'Nacionales' : 'Especiales'}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Grid of Allies */}
-                  <div className="flex-1 overflow-y-auto pr-1">
-                    {filteredAliados.length > 0 ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4">
-                        {filteredAliados.map((aliado) => (
-                          <div
-                            key={aliado.id}
-                            id={`aliado-item-${aliado.id}`}
-                            className={`p-3 border cursor-pointer transition-all flex items-start gap-3 hover:border-brand-blue ${
-                              selectedAliado?.id === aliado.id 
-                                ? 'border-brand-blue bg-brand-blue/5 ring-1 ring-brand-blue' 
-                                : 'border-brand-border bg-white'
-                            }`}
-                            onClick={() => setSelectedAliado(aliado)}
-                          >
-                            <div className={`w-10 h-10 shrink-0 border flex items-center justify-center font-black text-xs rounded-sm tracking-tight ${aliado.colorTheme.bg} ${aliado.colorTheme.text} ${aliado.colorTheme.border}`}>
-                              {aliado.sigla}
-                            </div>
-                            <div className="overflow-hidden">
-                              <h4 className="font-bold text-xs text-brand-gray tracking-tight leading-snug break-words">
-                                {aliado.nombre}
-                              </h4>
-                              <div className="flex items-center gap-1.5 mt-1">
-                                <span className="text-xs font-black px-1.5 py-0.5 bg-brand-light text-brand-gray border border-brand-border uppercase tracking-wide rounded-sm shrink-0">
-                                  {aliado.tipo}
-                                </span>
-                                <span className="text-xs text-gray-500 font-medium truncate flex items-center gap-0.5">
-                                  <MapPin className="w-2.5 h-2.5 shrink-0" />
-                                  {aliado.ubicacion.split(',')[0]}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="py-12 text-center text-gray-500">
-                        <div className="w-12 h-12 rounded-full bg-brand-light flex items-center justify-center mx-auto mb-3">
-                          <Building className="w-6 h-6 text-gray-300" />
-                        </div>
-                        <p className="text-xs font-bold text-brand-gray">No se encontraron instituciones aliadas</p>
-                        <p className="text-xs text-gray-500 mt-1">Intenta con otra palabra clave o selecciona otra categoría.</p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Right Side: Detailed View */}
-                <div className={`w-full md:w-2/5 bg-brand-light p-4 sm:p-6 overflow-y-auto flex flex-col justify-between border-t md:border-t-0 md:border-l border-brand-border ${!selectedAliado ? 'hidden md:flex md:items-center md:justify-center text-center text-gray-500' : 'flex bg-white'}`}>
-                  {selectedAliado ? (
-                    <div className="space-y-6">
-                      <button 
-                        onClick={() => setSelectedAliado(null)}
-                        className="md:hidden flex items-center gap-1.5 text-xs font-black text-brand-blue uppercase tracking-wider mb-2"
+              {/* Grid of Allies */}
+              <div className="flex-1 overflow-y-auto pr-1">
+                {filteredAliados.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4">
+                    {filteredAliados.map((aliado) => (
+                      <div
+                        key={aliado.id}
+                        id={`aliado-item-${aliado.id}`}
+                        className={`p-3 border cursor-pointer transition-all flex items-start gap-3 hover:border-brand-blue ${
+                          selectedAliado?.id === aliado.id 
+                            ? 'border-brand-blue bg-brand-blue/5 ring-1 ring-brand-blue' 
+                            : 'border-brand-border bg-white'
+                        }`}
+                        onClick={() => setSelectedAliado(aliado)}
                       >
-                        <ArrowRight className="w-4 h-4 rotate-180" /> Volver a la lista
-                      </button>
-
-                      <div className="space-y-4">
-                        <div>
-                          <span className="text-xs font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10 rounded-sm">
-                            {selectedAliado.tipoLabel}
-                          </span>
+                        <div className={`w-10 h-10 shrink-0 border flex items-center justify-center font-black text-xs rounded-sm tracking-tight ${aliado.colorTheme.bg} ${aliado.colorTheme.text} ${aliado.colorTheme.border}`}>
+                          {aliado.sigla}
                         </div>
-
-                        <div className="flex items-center gap-3">
-                          <div className={`w-12 h-12 border flex items-center justify-center font-black text-xs rounded-sm tracking-tight shrink-0 ${selectedAliado.colorTheme.bg} ${selectedAliado.colorTheme.text} ${selectedAliado.colorTheme.border}`}>
-                            {selectedAliado.sigla}
-                          </div>
-                          <div>
-                            <h3 className="text-sm font-black text-brand-gray tracking-tight leading-snug">
-                              {selectedAliado.nombre}
-                            </h3>
-                            <p className="text-xs text-gray-500 font-medium flex items-center gap-1 mt-0.5">
-                              <MapPin className="w-3 h-3 text-brand-blue shrink-0" />
-                              {selectedAliado.ubicacion}
-                            </p>
+                        <div className="overflow-hidden">
+                          <h4 className="font-bold text-xs text-brand-gray tracking-tight leading-snug break-words">
+                            {aliado.nombre}
+                          </h4>
+                          <div className="flex items-center gap-1.5 mt-1">
+                            <span className="text-xs font-black px-1.5 py-0.5 bg-brand-light text-brand-gray border border-brand-border uppercase tracking-wide rounded-sm shrink-0">
+                              {aliado.tipo}
+                            </span>
+                            <span className="text-xs text-gray-500 font-medium truncate flex items-center gap-0.5">
+                              <MapPin className="w-2.5 h-2.5 shrink-0" />
+                              {aliado.ubicacion.split(',')[0]}
+                            </span>
                           </div>
                         </div>
                       </div>
-
-                      <div className="pt-4 border-t border-brand-border space-y-4">
-                        <div>
-                          <h5 className="text-xs font-black uppercase tracking-wider text-aire-ink mb-1.5 flex items-center gap-1">
-                            Cobertura y Alcance del Convenio:
-                          </h5>
-                          <p className="text-xs text-brand-gray leading-relaxed font-semibold bg-brand-light/40 p-3.5 border border-brand-border rounded-sm">
-                            {selectedAliado.cobertura}
-                          </p>
-                        </div>
-
-                        <div>
-                          <h5 className="text-xs font-black uppercase tracking-wider text-aire-ink mb-2">Requisitos para solicitar el préstamo:</h5>
-                          <ul className="space-y-2">
-                            {selectedAliado.requisitos.map((req, i) => (
-                              <li key={i} className="flex gap-2 items-start text-xs text-gray-500 leading-relaxed font-semibold">
-                                <CheckCircle className="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
-                                {req}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-
-                      <div className="pt-4 border-t border-brand-border text-xs text-gray-500 font-medium leading-normal">
-                        * De conformidad con el reglamento general de conmutación de la Universidad Icesi, debes estar completamente a paz y salvo con la biblioteca Icesi al momento de presentarse.
-                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="py-12 text-center text-gray-500">
+                    <div className="w-12 h-12 rounded-full bg-brand-light flex items-center justify-center mx-auto mb-3">
+                      <Building className="w-6 h-6 text-gray-300" />
                     </div>
-                  ) : (
-                    <div className="space-y-4 max-w-xs mx-auto text-center py-12">
-                      <div className="w-14 h-14 rounded-full border border-dashed border-brand-border flex items-center justify-center mx-auto text-gray-300">
-                        <Building className="w-7 h-7" />
-                      </div>
-                      <h4 className="font-bold text-xs text-brand-gray">Elige una Entidad</h4>
-                      <p className="text-xs text-gray-500 leading-normal">
-                        Haz clic sobre cualquier institución de la lista para ver la cobertura específica, requisitos vigentes y condiciones del servicio de préstamo.
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Modal Footer */}
-              <div className="p-4 border-t border-brand-border bg-brand-light flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-center sm:text-left shrink-0">
-                <span className="text-xs font-black text-gray-500 uppercase tracking-widest">
-                  Convenios oficiales de la Biblioteca Icesi ({ALL_ALIADOS.length} Entidades)
-                </span>
-                <button 
-                  id="close-allied-modal-footer"
-                  onClick={() => {
-                    setIsModalOpen(false);
-                    setSelectedAliado(null);
-                  }}
-                  className="wireframe-button-primary bg-brand-gray text-white text-xs font-black uppercase tracking-widest py-2 px-6 self-center sm:self-auto border-none hover:bg-brand-blue rounded-sm"
-                >
-                  Cerrar Directorio
-                </button>
+                    <p className="text-xs font-bold text-brand-gray">No se encontraron instituciones aliadas</p>
+                    <p className="text-xs text-gray-500 mt-1">Intenta con otra palabra clave o selecciona otra categoría.</p>
+                  </div>
+                )}
               </div>
             </div>
+
+            {/* Right Side: Detailed View */}
+            <div className={`w-full md:w-2/5 bg-brand-light p-4 sm:p-6 overflow-y-auto flex flex-col justify-between border-t md:border-t-0 md:border-l border-brand-border ${!selectedAliado ? 'hidden md:flex md:items-center md:justify-center text-center text-gray-500' : 'flex bg-white'}`}>
+              {selectedAliado ? (
+                <div className="space-y-6">
+                  <button 
+                    onClick={() => setSelectedAliado(null)}
+                    className="md:hidden flex items-center gap-1.5 text-xs font-black text-brand-blue uppercase tracking-wider mb-2"
+                  >
+                    <ArrowRight className="w-4 h-4 rotate-180" /> Volver a la lista
+                  </button>
+
+                  <div className="space-y-4">
+                    <div>
+                      <span className="text-xs font-black uppercase tracking-widest text-brand-blue px-2 py-0.5 bg-brand-blue/5 border border-brand-blue/10 rounded-sm">
+                        {selectedAliado.tipoLabel}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <div className={`w-12 h-12 border flex items-center justify-center font-black text-xs rounded-sm tracking-tight shrink-0 ${selectedAliado.colorTheme.bg} ${selectedAliado.colorTheme.text} ${selectedAliado.colorTheme.border}`}>
+                        {selectedAliado.sigla}
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-black text-brand-gray tracking-tight leading-snug">
+                          {selectedAliado.nombre}
+                        </h3>
+                        <p className="text-xs text-gray-500 font-medium flex items-center gap-1 mt-0.5">
+                          <MapPin className="w-3 h-3 text-brand-blue shrink-0" />
+                          {selectedAliado.ubicacion}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-brand-border space-y-4">
+                    <div>
+                      <h5 className="text-xs font-black uppercase tracking-wider text-aire-ink mb-1.5 flex items-center gap-1">
+                        Cobertura y Alcance del Convenio:
+                      </h5>
+                      <p className="text-xs text-brand-gray leading-relaxed font-semibold bg-brand-light/40 p-3.5 border border-brand-border rounded-sm">
+                        {selectedAliado.cobertura}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h5 className="text-xs font-black uppercase tracking-wider text-aire-ink mb-2">Requisitos para solicitar el préstamo:</h5>
+                      <ul className="space-y-2">
+                        {selectedAliado.requisitos.map((req, i) => (
+                          <li key={i} className="flex gap-2 items-start text-xs text-gray-500 leading-relaxed font-semibold">
+                            <CheckCircle className="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+                            {req}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-brand-border text-xs text-gray-500 font-medium leading-normal">
+                    * De conformidad con el reglamento general de conmutación de la Universidad Icesi, debes estar completamente a paz y salvo con la biblioteca Icesi al momento de presentarse.
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-4 max-w-xs mx-auto text-center py-12">
+                  <div className="w-14 h-14 rounded-full border border-dashed border-brand-border flex items-center justify-center mx-auto text-gray-300">
+                    <Building className="w-7 h-7" />
+                  </div>
+                  <h4 className="font-bold text-xs text-brand-gray">Elige una Entidad</h4>
+                  <p className="text-xs text-gray-500 leading-normal">
+                    Haz clic sobre cualquier institución de la lista para ver la cobertura específica, requisitos vigentes y condiciones del servicio de préstamo.
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
-        )}
-      </section>
-    </div>
+
+          {/* Modal Footer */}
+          <div className="p-4 border-t border-brand-border bg-brand-light flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-center sm:text-left shrink-0">
+            <span className="text-xs font-black text-gray-500 uppercase tracking-widest">
+              Convenios oficiales de la Biblioteca Icesi ({ALL_ALIADOS.length} Entidades)
+            </span>
+            <button 
+              id="close-allied-modal-footer"
+              onClick={() => {
+                onCerrar();
+                setSelectedAliado(null);
+              }}
+              className="wireframe-button-primary bg-brand-gray text-white text-xs font-black uppercase tracking-widest py-2 px-6 self-center sm:self-auto border-none hover:bg-brand-blue rounded-sm"
+            >
+              Cerrar Directorio
+            </button>
+          </div>
+        </div>
+      </div>
   );
 }

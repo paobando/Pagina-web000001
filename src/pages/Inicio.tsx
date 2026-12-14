@@ -38,7 +38,7 @@ const MOVIES = [
     title: 'Los viajes del viento',
     meta: 'Ciro Guerra · 2009',
     note: 'Recomienda el Club de cine · disponible en Salas de video (Piso 3).',
-    path: '/repositorio-audiovisual',
+    path: 'https://www.youtube.com/watch?v=8vr5lVGCpj0',
     accent: '#2B5B84',
   },
   {
@@ -58,11 +58,11 @@ const MOVIES = [
 ];
 const MUSIC = {
   title: 'Cielo de tambores', artist: 'Grupo Niche · 1990', by: 'Recomienda Camila, sala de vinilos',
-  note: 'Salsa caleña para estudiar con ritmo. Pídelo en el tocadiscos del piso 3.', path: '/tocadiscos', color: '#B83A10',
+  note: 'Salsa caleña para estudiar con ritmo. Pídelo en el tocadiscos del piso 3.', path: '/https://open.spotify.com/intl-es/track/7d96r6zJJVM6eMeioysMq0?si=0597ad231df14422', color: '#B83A10',
 };
 const ARTICLE = {
   title: 'Estudios Gerenciales: el número más reciente', source: 'Revista de la Universidad Icesi · acceso abierto', by: 'Recomienda el equipo de investigación',
-  note: 'Investigación en gestión y economía hecha aquí, para leer en línea en 10 minutos.', path: '/repositorio-academico',
+  note: 'Investigación en gestión y economía hecha aquí, para leer en línea en 10 minutos.', path: 'https://www.icesi.edu.co/revistas/index.php/estudios_gerenciales/es/issue/archive',
 };
 
 /** Cada pilar vive en un piso; su color viene del elemento de ese piso. */

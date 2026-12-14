@@ -22,7 +22,7 @@ import portafolioVigilancia from '../assets/ilustraciones/vigilancia-portafolio.
 
 const BREADCRUMB_FORMACION = { label: 'Formación e investigación', path: '/formacion-e-investigacion' };
 const CORREO_SEI = 'basesdedatos@listas.icesi.edu.co';
-const FORMULARIO_TALLER_GRUPAL = 'https://forms.office.com/r/icesi-talleres-grupales';
+const SOLICITUD_TALLER_GRUPAL = 'https://www.icesi.edu.co/servicios-biblioteca/index.php';
 const PORTAFOLIO_VIGILANCIA = 'https://canva.link/portafolio-ve';
 
 /* Ancho de contenido de Similitud y Vigilancia: 1728 − 2 × 280 = 1168 px. */
@@ -444,7 +444,7 @@ export function FormacionAsesoria() {
               texto="Sesiones programadas dirigidas a grupos de estudio o clases completas. Exploramos temas específicos de interés académico solicitados por docentes o colectivos estudiantiles."
             >
               <a
-                href={FORMULARIO_TALLER_GRUPAL}
+                href={SOLICITUD_TALLER_GRUPAL}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-1 px-1 text-base leading-[1.3] text-black after:absolute after:inset-0 hover:underline"

@@ -69,7 +69,12 @@ export type AgendaEvent = {
   ongoing?: string;
   bullets?: string[];
   detailsExtra?: string;
+  /** Sesión de uno de los clubes de Cultura y creatividad (filtra la agenda cultural por club). */
+  club?: ClubId;
 };
+
+/** Los cuatro clubes de Cultura y creatividad. */
+export type ClubId = 'lectura' | 'juegos' | 'textil' | 'dibujo';
 
 export const EVENTS: AgendaEvent[] = [
   {
@@ -101,7 +106,7 @@ export const EVENTS: AgendaEvent[] = [
     detailsExtra: 'Se recomienda traer portátil para los ejercicios. Al final se entrega una guía rápida con los ejemplos más comunes de citación.',
   },
   {
-    id: 2, pillar: 'cultura', offset: 2, category: 'Clubes',
+    id: 2, pillar: 'cultura', offset: 2, category: 'Clubes', club: 'lectura',
     title: 'Club lectura', fullTitle: 'Club de lectura: Voces latinoamericanas',
     time: '4:00 p.m.', range: '04:00 PM - 05:30 PM', room: 'Terraza cultural',
     desc: 'Conversatorio amigable sobre la obra "Distancia de rescate" de Samanta Schweblin.',
@@ -167,6 +172,27 @@ export const EVENTS: AgendaEvent[] = [
     title: 'Conversatorio', fullTitle: 'Conversatorio: el libro en la era de los algoritmos',
     time: '10:30 a.m.', range: '10:30 AM - 12:00 PM', room: 'Colección de libros',
     desc: 'Diálogo sobre el libro impreso, el audiolibro y cómo leemos hoy, con editores independientes.',
+    spots: 'Entrada libre',
+  },
+  {
+    id: 10, pillar: 'cultura', offset: 1, category: 'Clubes', club: 'juegos',
+    title: 'Club juegos', fullTitle: 'Club de juegos: tarde de mesa',
+    time: '2:00 p.m.', range: '02:00 PM - 04:30 PM', room: 'Terraza cultural',
+    desc: 'Juegos de mesa y de rol para crear historias y conocer gente nueva. No necesitas saber las reglas: te enseñamos.',
+    spots: 'Entrada libre',
+  },
+  {
+    id: 11, pillar: 'cultura', offset: 4, floor: 2, category: 'Clubes', club: 'textil',
+    title: 'Club textil', fullTitle: 'Club textil: bordado libre',
+    time: '11:00 a.m.', range: '11:00 AM - 01:00 PM', room: 'Laboratorio United Way',
+    desc: 'Trae tu tela o usa la nuestra. Hay bastidores, agujas e hilos para quien llegue.',
+    spots: 'Entrada libre',
+  },
+  {
+    id: 12, pillar: 'cultura', offset: 6, category: 'Clubes', club: 'dibujo',
+    title: 'Club dibujo', fullTitle: 'Club de dibujo: aprender a dibujar ojos',
+    time: '3:00 p.m.', range: '03:00 PM - 05:00 PM', room: 'Hall central',
+    desc: 'Sesión práctica para pasar de la observación al trazo. Trae tu libreta; nosotros ponemos los lápices.',
     spots: 'Entrada libre',
   },
 ];

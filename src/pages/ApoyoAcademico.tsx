@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { GraduationCap, FileSearch, ShieldCheck, ShoppingCart, FileText, Globe, ArrowRight, Mail, Phone, Clock, CheckCircle, Calendar, User, Search, BookOpen, Video, MapPin, Award, Filter, HelpCircle, Check, ArrowLeft, Users, ExternalLink, X } from 'lucide-react';
+import { GraduationCap, FileSearch, ShieldCheck, FileText, Globe, ArrowRight, Mail, Phone, Clock, CheckCircle, Calendar, User, Search, BookOpen, Video, MapPin, Award, Filter, HelpCircle, Check, ArrowLeft, Users, ExternalLink, X } from 'lucide-react';
 import { PageHeader, WireframeCard, ServiceSLA, HubDirectory } from '../components/UI';
 import { Link } from 'react-router-dom';
 
@@ -1237,116 +1237,6 @@ export function VigilanciaEstrategica() {
               { compromiso: 'Evaluación inicial de viabilidad técnica y temática del reporte', tiempo: '3 días hábiles', canal: 'Formulario de Solicitud / Teams' },
               { compromiso: 'Entrega formal del informe de Vigilancia Tecnológica finalizado', tiempo: '10 a 15 días hábiles', canal: 'Especialista de Referencia (Correo)' },
               { compromiso: 'Asesoría remota para aclaración de resultados del estado del arte', tiempo: '48 horas de preaviso', canal: 'Agendamiento virtual Teams' }
-            ]}
-          />
-        </div>
-      </section>
-    </div>
-  );
-}
-
-export function CompraMaterial() {
-  return (
-    <div>
-      <PageHeader 
-        title="Compra de material bibliográfico" 
-        description="Participa en el crecimiento de nuestra colección sugiriendo la compra de nuevos libros y recursos para docencia e investigación."
-        breadcrumbs={[{ label: 'Servicios', path: '/servicios' }, { label: 'Compra de material' }]}
-      />
-      
-      <section className="wireframe-section">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          <div className="lg:col-span-1 space-y-8">
-            <div className="wireframe-card p-8 bg-brand-light">
-              <h3 className="text-lg font-bold mb-6 flex items-center gap-2"><ShoppingCart className="w-5 h-5 text-brand-blue" /> Criterios base de compra</h3>
-              <ul className="space-y-4 text-xs text-gray-500">
-                <li className="flex gap-3">
-                  <span className="text-emerald-600 font-black">•</span>
-                  <p>Prioridad para material solicitado en sílabos de cursos vigentes.</p>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-emerald-600 font-black">•</span>
-                  <p>Adquisición de libros electrónicos preferiblemente sobre material impreso.</p>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-emerald-600 font-black">•</span>
-                  <p>Evaluación de pertinencia académica y disponibilidad presupuestal.</p>
-                </li>
-              </ul>
-            </div>
-            
-            <div className="p-8 border-2 border-dashed border-brand-border rounded-xl">
-              <h3 className="text-lg font-bold mb-4">¿Ya revisaste el catálogo?</h3>
-              <p className="text-sm text-gray-500 mb-6">Antes de solicitar una compra, por favor verifica que el material no se encuentre ya disponible en nuestras colecciones físicas o digitales.</p>
-              <Link to="/catalogo-publico" className="bg-black text-white hover:bg-neutral-800 font-bold px-6 py-3 rounded-lg w-full text-xs text-center block transition-colors">
-                Abrir catálogo público (EDS)
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-2">
-            <div className="bg-white border border-brand-border p-10 shadow-sm rounded-xl">
-              <h2 className="text-2xl font-black text-brand-gray mb-10 tracking-tight">Formulario de sugerencia</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-                <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Título del recurso *</label>
-                  <input type="text" className="wireframe-input py-3" placeholder="Nombre completo de la obra" />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Autor(es) / Editor</label>
-                  <input type="text" className="wireframe-input py-3" placeholder="Apellidos, Nombres" />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">ISBN / ISSN</label>
-                  <input type="text" className="wireframe-input py-3" placeholder="978-..." />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Formato preferido</label>
-                  <select className="wireframe-input py-3">
-                    <option>Digital (E-book)</option>
-                    <option>Físico (Impreso)</option>
-                    <option>Cualquiera</option>
-                  </select>
-                </div>
-              </div>
-              <div className="space-y-2 mb-10">
-                <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Justificación académica o curso asociado</label>
-                <textarea className="wireframe-input py-3 h-32" placeholder="Indica el curso, programa académico o línea de investigación donde se requiere..."></textarea>
-              </div>
-              <div className="flex justify-end pt-6 border-t border-brand-border">
-                <button className="bg-black text-white hover:bg-neutral-800 font-bold px-12 py-4 rounded-lg text-sm transition-colors cursor-pointer shadow-sm">
-                  Enviar sugerencia de compra
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 pb-12">
-           {[
-             { step: '01', title: 'Solicitud', desc: 'El usuario envía el formulario con los detalles del material.' },
-             { step: '02', title: 'Evaluación', desc: 'Se revisa la pertinencia, costo y disponibilidad con proveedores.' },
-             { step: '03', title: 'Procesamiento', desc: 'Si se aprueba, se realiza la compra y se cataloga el recurso.' },
-           ].map(s => (
-             <div key={s.step} className="flex gap-4 items-center bg-white p-6 border border-brand-border rounded-xl">
-                <div className="w-8 h-8 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0">
-                  {s.step}
-                </div>
-                <div>
-                  <h4 className="font-bold text-brand-gray text-sm">{s.title}</h4>
-                  <p className="text-xs text-gray-500 leading-tight mt-0.5">{s.desc}</p>
-                </div>
-             </div>
-           ))}
-        </div>
-
-        <div className="max-w-4xl mx-auto mt-12">
-          <ServiceSLA 
-            title="SLA: Adquisición de Nuevos Recursos y Material Bibliográfico"
-            items={[
-              { compromiso: 'Evaluación de pertinencia de la sugerencia hecha por el usuario', tiempo: '3 días hábiles', canal: 'Formulario de sugerencia en línea' },
-              { compromiso: 'Adquisición y activación de recursos y libros electrónicos (E-books)', tiempo: '5 a 10 días hábiles', canal: 'Catálogo de recursos / Alerta de Correo' },
-              { compromiso: 'Compra, catalogación física y habilitación de material impreso nacional o importado', tiempo: '30 a 60 días calendario', canal: 'Alerta de disponibilidad física' }
             ]}
           />
         </div>

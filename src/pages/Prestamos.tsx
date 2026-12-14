@@ -1,6 +1,16 @@
 import { Fragment, useCallback, useState, type ReactNode } from 'react';
 import { PageHeader } from '../components/UI';
-import { CondicionesDeUso, type SeccionCondiciones } from '../components/CondicionesDeUso';
+import { type SeccionCondiciones } from '../components/CondicionesDeUso';
+import {
+  BOTON_CONTORNO,
+  BOTON_NEGRO,
+  BREADCRUMB_SERVICIOS,
+  Columna,
+  Condiciones,
+  Pasos,
+  TarjetaServicio,
+  Vinetas,
+} from '../components/PaginaServicio';
 import { DirectorioAliados } from './CategoriasConvenios';
 
 import ilustracionInterbibliotecario from '../assets/ilustraciones/interbibliotecario-libro.png';
@@ -25,89 +35,6 @@ import iconoEnlaceBlanco from '../assets/iconos/prestamo/share-box-blanco.svg';
  * El Figma solo tiene escritorio (1728, columna de contenido de 1312 px); en móvil las tarjetas se apilan
  * y la ilustración pasa debajo del bloque principal.
  */
-
-const BREADCRUMB_SERVICIOS = { label: 'Servicios', path: '/servicios' };
-
-const BOTON_NEGRO =
-  'inline-flex h-11 items-center justify-center gap-1 bg-black px-4 text-sm font-bold leading-[1.3] text-white transition-colors hover:bg-neutral-800';
-const BOTON_CONTORNO =
-  'inline-flex h-11 items-center justify-center gap-1 border border-black bg-white px-4 text-sm font-bold leading-[1.3] text-black transition-colors hover:bg-brand-light';
-
-/** Columna de contenido alineada con el encabezado (en el Figma de 1728 mide 1312 px). */
-function Columna({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-7xl px-4 md:px-8 ${className}`}>{children}</div>;
-}
-
-/** Acordeón "Condiciones de uso" con el mismo margen que en Reserva de salas y Repositorios. */
-function Condiciones({ secciones }: { secciones: SeccionCondiciones[] }) {
-  return (
-    <section className="pb-16 md:pb-20">
-      <div className="mx-auto max-w-[1488px] px-4 md:px-8 lg:px-[120px]">
-        <div className="md:px-16">
-          <CondicionesDeUso secciones={secciones} />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** Tarjeta con sombra, ícono en cuadro gris y título subrayado (componente "card" del Figma). */
-function TarjetaServicio({
-  icono,
-  titulo,
-  texto,
-  linea,
-  pie,
-}: {
-  icono: string;
-  titulo: string;
-  texto: string;
-  /** Ancho del subrayado bajo el título. */
-  linea: string;
-  pie?: ReactNode;
-}) {
-  return (
-    <div className="flex flex-1 flex-col items-start gap-4 bg-white px-6 py-6 md:px-8 drop-shadow-[0_2px_7.55px_rgba(0,0,0,0.12)]">
-      <span className="flex items-center justify-center bg-brand-border/20 p-4">
-        <img src={icono} alt="" width={20} height={20} className="size-5" />
-      </span>
-      <div className="flex w-full flex-col gap-4 opacity-60">
-        <div className="flex flex-col gap-[11px]">
-          <h3 className="text-lg font-bold leading-[1.3] text-black">{titulo}</h3>
-          <span className={`block h-[1.5px] bg-black ${linea}`} aria-hidden="true" />
-        </div>
-        <p className="text-sm leading-[1.3] text-black">{texto}</p>
-      </div>
-      {pie}
-    </div>
-  );
-}
-
-/** Lista numerada con cuadros amarillos ("Item card" del Figma). */
-function Pasos({ pasos, className = '', texto = 'text-base' }: { pasos: ReactNode[]; className?: string; texto?: string }) {
-  return (
-    <ol className={`flex flex-col gap-4 ${className}`}>
-      {pasos.map((paso, i) => (
-        <li key={i} className="flex items-stretch gap-4">
-          <span className="flex min-h-[42px] w-[42px] shrink-0 items-center justify-center bg-brand-yellow text-lg font-bold text-black">
-            {i + 1}
-          </span>
-          <span className={`self-center leading-[1.3] text-white ${texto}`}>{paso}</span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function Vinetas({ items, className = '' }: { items: ReactNode[]; className?: string }) {
-  return (
-    <ul className={`flex list-disc flex-col gap-3.5 pl-6 leading-[1.3] ${className}`}>
-      {items.map((item, i) => (
-        <li key={i}>{item}</li>
-      ))}
-    </ul>
-  );
-}
 
 /* ---------------------------------------------------------------------------------------------- */
 /* Préstamo interbibliotecario                                                                    */

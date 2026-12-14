@@ -11,7 +11,8 @@ import { CulturaCreatividad, ExtensionCultural } from './pages/CulturaCreativida
 import { Tocadiscos } from './pages/Tocadiscos';
 import { CompraMaterial } from './pages/CompraMaterial';
 import { PrestamoInterbibliotecario, PrestamoEquipos, PrestamoMaterial } from './pages/Prestamos';
-import { ApoyoAcademico, FormacionInvestigacion, FormacionAsesoria, CheckBit, VigilanciaEstrategica } from './pages/ApoyoAcademico';
+import { ApoyoAcademico, FormacionInvestigacion } from './pages/ApoyoAcademico';
+import { FormacionAsesoria, AnalisisSimilitud, VigilanciaEstrategica } from './pages/Formacion';
 import { YoSoy, EstudianteDashboard, ProfesorDashboard, GraduadoDashboard } from './pages/YoSoy';
 import { SobreBiblioteca, LaBiblioteca, PreguntasFrecuentes, Contacto, QuienesSomos, NoticiasNovedades } from './pages/SobreBiblioteca';
 import NoticiaDetalle from './pages/NoticiaDetalle';
@@ -87,7 +88,7 @@ function AnimatedRoutes() {
           <Route path="/formacion-e-investigacion" element={<FormacionInvestigacion />} />
           <Route path="/apoyo-academico-e-investigacion" element={<ApoyoAcademico />} />
           <Route path="/formacion-y-asesoria" element={<FormacionAsesoria />} />
-          <Route path="/check-bit" element={<CheckBit />} />
+          <Route path="/check-bit" element={<AnalisisSimilitud />} />
           <Route path="/vigilancia-estrategica" element={<VigilanciaEstrategica />} />
           <Route path="/compra-de-material-bibliografico" element={<CompraMaterial />} />
           

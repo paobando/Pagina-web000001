@@ -49,7 +49,7 @@ const mainNav: NavItem[] = [
     children: [
       { label: 'Reserva de salas', path: '/reserva-de-salas', desc: 'Espacios colaborativos y salas de estudio grupal equipadas' },
       { label: 'Préstamo de material impreso', path: '/prestamo-de-material-impreso', desc: 'Lleva libros y material físico a casa con renovación en línea' },
-      { label: 'Préstamo de recursos móviles', path: '/prestamo-de-recursos-moviles', desc: 'Computadores portátiles y audífonos para uso dentro del campus' },
+      { label: 'Préstamo de equipos', path: '/prestamo-de-recursos-moviles', desc: 'Computadores portátiles y audífonos para uso dentro del campus' },
       { label: 'Tocadiscos', path: '/tocadiscos', desc: 'Estaciones de escucha analógica de vinilos de alta fidelidad' },
       { label: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario', desc: 'Pide a otra biblioteca el libro que no tenemos (RUAV y nacional)' },
       { label: 'Compra de material', path: '/compra-de-material-bibliografico', desc: 'Solicita la adquisición de nuevos títulos para docencia e investigación' },

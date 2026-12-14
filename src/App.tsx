@@ -6,14 +6,15 @@ import { RecursosInformacion, BuscarTodo } from './pages/RecursosInformacion';
 import { BasesDeDatos } from './pages/BasesDeDatos';
 import { CatalogoPublico, RepositorioAudiovisual, GuiasTutoriales } from './pages/RecursosEspecializados';
 import { RepositorioAcademico, RepositorioDatos } from './pages/Repositorios';
-import { ServiciosPrestamos, ReservaSalas, PrestamoMaterial, PrestamoRecursosMoviles, ExtensionCultural, CulturaCreatividad, Tocadiscos } from './pages/ServiciosPrestamos';
+import { ServiciosPrestamos, ReservaSalas, ExtensionCultural, CulturaCreatividad, Tocadiscos } from './pages/ServiciosPrestamos';
+import { PrestamoInterbibliotecario, PrestamoEquipos, PrestamoMaterial } from './pages/Prestamos';
 import { ApoyoAcademico, FormacionInvestigacion, FormacionAsesoria, CheckBit, VigilanciaEstrategica, CompraMaterial } from './pages/ApoyoAcademico';
 import { YoSoy, EstudianteDashboard, ProfesorDashboard, GraduadoDashboard } from './pages/YoSoy';
 import { SobreBiblioteca, LaBiblioteca, PreguntasFrecuentes, Contacto, QuienesSomos, NoticiasNovedades } from './pages/SobreBiblioteca';
 import NoticiaDetalle from './pages/NoticiaDetalle';
 import Agenda, { EventoDetalle } from './pages/Agenda';
 import Login from './pages/Login';
-import { CategoriaBasesDatos, ConveniosInterbibliotecarios } from './pages/CategoriasConvenios';
+import { CategoriaBasesDatos } from './pages/CategoriasConvenios';
 import AIChatBot from './components/AIChatBot';
 import { TerritorioRecorrido } from './components/UI';
 import { elementoDeRuta, varsDeElemento } from './constants/territorio';
@@ -68,12 +69,13 @@ function AnimatedRoutes() {
           <Route path="/servicios-y-prestamos" element={<ServiciosPrestamos />} />
           <Route path="/reserva-de-salas" element={<ReservaSalas />} />
           <Route path="/prestamo-de-material-impreso" element={<PrestamoMaterial />} />
-          <Route path="/prestamo-de-recursos-moviles" element={<PrestamoRecursosMoviles />} />
-          <Route path="/prestamo-interbibliotecario" element={<ConveniosInterbibliotecarios />} />
-          <Route path="/convenios-interbibliotecarios" element={<ConveniosInterbibliotecarios />} />
-          <Route path="/ruav" element={<ConveniosInterbibliotecarios />} />
-          <Route path="/alianza-4u" element={<ConveniosInterbibliotecarios />} />
-          <Route path="/convenios-nacionales" element={<ConveniosInterbibliotecarios />} />
+          <Route path="/prestamo-de-recursos-moviles" element={<PrestamoEquipos />} />
+          <Route path="/prestamo-de-equipos" element={<Navigate to="/prestamo-de-recursos-moviles" replace />} />
+          <Route path="/prestamo-interbibliotecario" element={<PrestamoInterbibliotecario />} />
+          <Route path="/convenios-interbibliotecarios" element={<PrestamoInterbibliotecario />} />
+          <Route path="/ruav" element={<PrestamoInterbibliotecario />} />
+          <Route path="/alianza-4u" element={<PrestamoInterbibliotecario />} />
+          <Route path="/convenios-nacionales" element={<PrestamoInterbibliotecario />} />
           <Route path="/cultura-y-creatividad" element={<CulturaCreatividad />} />
           <Route path="/extension-cultural" element={<ExtensionCultural />} />
           <Route path="/tocadiscos" element={<Tocadiscos />} />

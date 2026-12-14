@@ -87,7 +87,7 @@ export function EstudianteDashboard() {
     { label: 'Cultura y creatividad', path: '/cultura-y-creatividad', icon: <Users />, desc: 'Participa en los 5 clubes, cine foro, vinilos y agenda cultural.' },
     { label: 'Formación y asesoría', path: '/formacion-y-asesoria', icon: <GraduationCap />, desc: 'Talleres en normas APA, gestores y asesorías individuales.' },
     { label: 'Préstamo de material impreso', path: '/prestamo-de-material-impreso', icon: <Bookmark />, desc: 'Lleva libros físicos a casa con opción de renovación en línea.' },
-    { label: 'Préstamo de recursos móviles', path: '/prestamo-de-recursos-moviles', icon: <Smartphone />, desc: 'Préstamo de computadores portátiles y audífonos en campus.' },
+    { label: 'Préstamo de equipos', path: '/prestamo-de-recursos-moviles', icon: <Smartphone />, desc: 'Préstamo de computadores portátiles y audífonos en campus.' },
     { label: 'Repositorio académico', path: '/repositorio-academico', icon: <FileText />, desc: 'Consulta tesis de grado, proyectos y memorias de Icesi.' },
     { label: 'Reserva de salas', path: '/reserva-de-salas', icon: <Calendar />, desc: 'Cubículos de trabajo grupal equipados para co-creación.' },
     { label: 'Tocadiscos', path: '/tocadiscos', icon: <Music />, desc: 'Disfruta colecciones en vinilo con sonido de alta fidelidad.' },
@@ -120,7 +120,7 @@ export function ProfesorDashboard() {
     { label: 'Repositorio académico', path: '/repositorio-academico', icon: <FileText />, desc: 'Visibilidad e indexación de artículos y tesis que diriges.' },
     { label: 'Formación y asesoría docente', path: '/formacion-y-asesoria', icon: <GraduationCap />, desc: 'Capacitaciones grupales para tus cursos y gestores de citas.' },
     { label: 'Préstamo de material impreso', path: '/prestamo-de-material-impreso', icon: <Bookmark />, desc: 'Plazos y cupos preferenciales en colección física para docentes.' },
-    { label: 'Préstamo de recursos móviles', path: '/prestamo-de-recursos-moviles', icon: <Smartphone />, desc: 'Laptops y accesorios para apoyo en docencia e investigación.' },
+    { label: 'Préstamo de equipos', path: '/prestamo-de-recursos-moviles', icon: <Smartphone />, desc: 'Laptops y accesorios para apoyo en docencia e investigación.' },
     { label: 'Cultura y creatividad', path: '/cultura-y-creatividad', icon: <Users />, desc: 'Participa en clubes, exposiciones y espacios de co-creación.' },
   ];
 

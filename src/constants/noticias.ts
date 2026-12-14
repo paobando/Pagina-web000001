@@ -4,11 +4,18 @@
 /* prototipo nunca muestre noticias de hace meses.                     */
 /* ------------------------------------------------------------------ */
 import { daysFromNow, MONTHS } from './agenda';
+import fotoSalud from '../assets/images/cultura/salud.jpg';
+import fotoExposicion from '../assets/images/cultura/exposicion.jpg';
+import fotoHall from '../assets/images/noticias/hall-edificio.jpg';
+import fotoSala from '../assets/images/noticias/sala-lectura.jpg';
+import ilustracionDatos from '../assets/ilustraciones/datos-investigadora.png';
+import ilustracionTocadiscos from '../assets/ilustraciones/tocadiscos.png';
+import ilustracionInterbibliotecario from '../assets/ilustraciones/interbibliotecario-libro.png';
 
 export type Noticia = {
   id: number;
   title: string;
-  category: 'Recursos' | 'Cultura' | 'Servicios' | 'Formación';
+  category: 'Recursos' | 'Cultura' | 'Servicios' | 'Formación' | 'Investigación';
   daysAgo: number;
   /** Una línea para listados */
   excerpt: string;
@@ -18,6 +25,8 @@ export type Noticia = {
   content: string[];
   /** Enlace al evento o página relacionada */
   link?: { label: string; path: string };
+  /** Foto (se muestra en blanco y negro, como en el Figma) o ilustración (a color, sobre fondo claro) */
+  imagen: { src: string; tipo: 'foto' | 'ilustracion' };
 };
 
 export const NOTICIAS: Noticia[] = [
@@ -35,6 +44,7 @@ export const NOTICIAS: Noticia[] = [
       "Acland's Video Atlas: anatomía humana en videos de alta definición.",
     ],
     link: { label: 'Ver bases de datos de Ciencias de la salud', path: '/ciencias-de-la-salud' },
+    imagen: { src: fotoSalud, tipo: 'foto' },
   },
   {
     id: 1, category: 'Cultura', daysAgo: 5,
@@ -50,6 +60,7 @@ export const NOTICIAS: Noticia[] = [
       'Entrada libre para toda la comunidad.',
     ],
     link: { label: 'Ver en la agenda', path: '/agenda/evento/4' },
+    imagen: { src: fotoExposicion, tipo: 'foto' },
   },
   {
     id: 2, category: 'Servicios', daysAgo: 9,
@@ -64,6 +75,7 @@ export const NOTICIAS: Noticia[] = [
       'Si necesitas un libro con urgencia, escríbenos y lo dejamos separado.',
     ],
     link: { label: 'Reservar una sala', path: '/reserva-de-salas' },
+    imagen: { src: fotoHall, tipo: 'foto' },
   },
   {
     id: 3, category: 'Formación', daysAgo: 12,
@@ -78,6 +90,53 @@ export const NOTICIAS: Noticia[] = [
       'Mendeley y Zotero para automatizar las citas.',
     ],
     link: { label: 'Ver fecha en la agenda', path: '/agenda/evento/1' },
+    imagen: { src: fotoSala, tipo: 'foto' },
+  },
+  /* Noticias 4 a 6: redactadas por Claude para llenar "Otras noticias" del Figma (pendiente de validar). */
+  {
+    id: 4, category: 'Investigación', daysAgo: 16,
+    title: 'Publica tus datos de investigación en Datover',
+    excerpt: 'El repositorio de datos de la Universidad recibe conjuntos de datos de profesores y estudiantes.',
+    lead: 'Datover, el repositorio de datos de investigación de Icesi, te ayuda a guardar, citar y compartir los datos de tus proyectos.',
+    content: [
+      'Cada conjunto de datos recibe un identificador persistente para que otros investigadores puedan citarlo, y queda disponible con la licencia que tú elijas.',
+      'Antes de publicar:',
+      'Revisa que los datos no incluyan información personal sin anonimizar.',
+      'Prepara un archivo que explique las variables y cómo se recogieron.',
+      'Si tienes dudas, pide una asesoría en el tercer piso.',
+    ],
+    link: { label: 'Ir a Datover', path: '/datover' },
+    imagen: { src: ilustracionDatos, tipo: 'ilustracion' },
+  },
+  {
+    id: 5, category: 'Cultura', daysAgo: 20,
+    title: 'Llegan nuevos discos al Tocadiscos',
+    excerpt: 'Jazz, salsa y música colombiana se suman a la colección de LPs del tercer piso.',
+    lead: 'La colección de vinilos que escuchas en el Tocadiscos crece con nuevos títulos de jazz, salsa y música colombiana.',
+    content: [
+      'Los discos se consultan en el catálogo público y se escuchan con audífonos en el módulo de atención del tercer piso.',
+      'Para escuchar:',
+      'Lleva tu carnet o tu documento de identidad.',
+      'Pide el LP y los audífonos en el módulo de atención.',
+      'Toma los discos por los bordes y cuida la aguja.',
+    ],
+    link: { label: 'Conoce el Tocadiscos', path: '/tocadiscos' },
+    imagen: { src: ilustracionTocadiscos, tipo: 'ilustracion' },
+  },
+  {
+    id: 6, category: 'Servicios', daysAgo: 26,
+    title: 'Pide libros a otras bibliotecas sin costo',
+    excerpt: 'Si no tenemos el libro que necesitas, lo traemos de una biblioteca aliada.',
+    lead: 'Con el préstamo interbibliotecario puedes pedir libros a las bibliotecas con las que tenemos convenio, en Cali y en el resto del país.',
+    content: [
+      'La biblioteca gestiona la solicitud por ti y te avisa cuando el libro está listo para recoger.',
+      'Ten en cuenta:',
+      'No debes tener multas ni sanciones vigentes.',
+      'Los préstamos nacionales tardan cerca de 10 días hábiles.',
+      'Aplican las condiciones de la biblioteca que presta el libro.',
+    ],
+    link: { label: 'Ver préstamo interbibliotecario', path: '/prestamo-interbibliotecario' },
+    imagen: { src: ilustracionInterbibliotecario, tipo: 'ilustracion' },
   },
 ];
 
@@ -85,4 +144,12 @@ export const NOTICIAS: Noticia[] = [
 export function fechaNoticia(n: Noticia) {
   const d = daysFromNow(-n.daysAgo);
   return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+const MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+/** "7 de diciembre de 2026", como en el Figma de Noticias */
+export function fechaNoticiaLarga(n: Noticia) {
+  const d = daysFromNow(-n.daysAgo);
+  return `${d.getDate()} de ${MESES_LARGOS[d.getMonth()]} de ${d.getFullYear()}`;
 }

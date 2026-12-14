@@ -6,7 +6,7 @@ import RelatedForYou from '../components/RelatedForYou';
 import type { Pillar } from '../constants/agenda';
 import { NOTICIAS, fechaNoticia } from '../constants/noticias';
 
-const PILLAR_DE_CATEGORIA: Record<string, Pillar> = { Recursos: 'investigacion', Cultura: 'cultura', Servicios: 'creatividad', Formación: 'investigacion' };
+const PILLAR_DE_CATEGORIA: Record<string, Pillar> = { Recursos: 'investigacion', Cultura: 'cultura', Servicios: 'creatividad', Formación: 'investigacion', Investigación: 'investigacion' };
 
 export default function NoticiaDetalle() {
   const { id } = useParams();

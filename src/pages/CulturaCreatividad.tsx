@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { BookOpen, Film } from 'lucide-react';
 import { PageHeader } from '../components/UI';
 import CulturaInteractiva from '../components/CulturaInteractiva';
+import TriviaLibros from '../components/TriviaLibros';
 import { BOTON_CONTORNO, BOTON_NEGRO, BREADCRUMB_SERVICIOS, Campo, Dialogo, ENTRADA } from '../components/PaginaServicio';
 import { ALL_AGENDA, MONTHS_LONG, WEEKDAYS, daysFromNow, type ClubId, type WeekEvent } from '../constants/agenda';
 
@@ -461,8 +462,11 @@ export function CulturaCreatividad() {
         </div>
       </section>
 
-      {/* 4 · De la colección (de la versión anterior): lo que recomiendan los clubes */}
-      <section className="pb-12 md:pb-16">
+      {/* 4 · Trivia: ¿Qué leo ahora? (recomendación de libros según cinco preguntas) */}
+      <TriviaLibros />
+
+      {/* 4b · De la colección (de la versión anterior): lo que recomiendan los clubes */}
+      <section className="py-12 md:py-16">
         <div className={`${PADDING} flex flex-col gap-6`}>
           <div className="flex flex-col gap-2">
             <h2 className="text-2xl font-bold leading-[1.3] text-black md:text-[32px]">Para llevarte a casa</h2>

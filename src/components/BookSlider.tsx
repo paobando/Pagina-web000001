@@ -21,7 +21,7 @@ interface Book {
 
 /*
  * Novedades bibliográficas publicadas en www.icesi.edu.co/biblioteca (diciembre de 2026).
- * El sitio no publica los autores: se completaron a partir del título y la signatura.
+ * El sitio no publica los autores: los confirmó Pao (28 dic 2026).
  */
 const BOOKS_DATA: Book[] = [
   { id: 1, title: 'El arte del color', author: 'Johannes Itten', category: 'diseno', categoryLabel: 'Diseño y arte', accentColor: '#F59E0B', coverUrl: `${MEDIOS}/2026/11/11-678x1024.png` },

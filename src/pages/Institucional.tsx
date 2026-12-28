@@ -97,7 +97,7 @@ const EJES = [
   },
 ];
 
-/* Equipo publicado en el sitio al aire, en el mismo orden. Maryory y Marcela Fajardo no tienen foto publicada. */
+/* Equipo publicado en el sitio al aire, en el mismo orden y sin Andrés Felipe Velez (pedido de Pao, 28 dic 2026). Maryory y Marcela Fajardo no tienen foto publicada. */
 const FOTOS_EQUIPO = `${MEDIOS}/2026/11`;
 const EQUIPO: { nombre: string; cargo: string; usuario: string; foto?: string }[] = [
   { nombre: 'John Forero Pinzón', cargo: 'Coordinador de gestión de información', usuario: 'jforero', foto: `${FOTOS_EQUIPO}/John-729x1024.png` },
@@ -105,7 +105,6 @@ const EQUIPO: { nombre: string; cargo: string; usuario: string; foto?: string }[
   { nombre: 'Adriana Carvajal', cargo: 'Auxiliar de servicios de información', usuario: 'acarvajal', foto: fotoAdriana },
   { nombre: 'Maryory Diosa', cargo: 'Auxiliar de servicios de información', usuario: 'madiosa' },
   { nombre: 'Vanessa Lasso', cargo: 'Auxiliar de servicios de información', usuario: 'fvlasso', foto: `${FOTOS_EQUIPO}/Vane-728x1024.png` },
-  { nombre: 'Andrés Felipe Velez', cargo: 'Auxiliar de gestión de información', usuario: 'afvelez', foto: `${FOTOS_EQUIPO}/Felipe-728x1024.png` },
   { nombre: 'Marcela Marín', cargo: 'Asistente de gestión de recursos de información', usuario: 'mmarin', foto: fotoMarcela },
   { nombre: 'Lady Hernández', cargo: 'Asistente de gestión de recursos de información', usuario: 'lahernan', foto: `${FOTOS_EQUIPO}/Lady-768x1080.png` },
   { nombre: 'Marly Barrera Castro', cargo: 'Asistente de adquisiciones', usuario: 'mdbarrera', foto: `${FOTOS_EQUIPO}/Marly-729x1024.png` },
@@ -509,7 +508,7 @@ const PREGUNTAS: GrupoPreguntas[] = [
         ),
       },
       {
-        /* El sitio al aire dice 8 días aquí y 7 en Préstamo de material impreso: se deja 7 hasta que Pao confirme. */
+        /* El sitio al aire dice 8 días aquí y 7 en Préstamo de material impreso: son 7, confirmado por Pao (28 dic 2026). */
         p: '¿Por cuánto tiempo se prestan los libros de la Biblioteca?',
         r: (
           <>

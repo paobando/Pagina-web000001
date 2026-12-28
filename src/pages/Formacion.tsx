@@ -1,6 +1,7 @@
 import { Fragment, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { PageHeader } from '../components/UI';
-import { type SeccionCondiciones } from '../components/CondicionesDeUso';
+import { CONDICIONES_FORMACION, CONDICIONES_SIMILITUD } from '../constants/condiciones';
+import { FORMULARIO_SERVICIOS } from '../constants/enlaces';
 import { BOTON_NEGRO, Campo, Columna, Condiciones, Dialogo, ENTRADA } from '../components/PaginaServicio';
 
 import iconoUsuario from '../assets/iconos/formacion/user.svg';
@@ -22,7 +23,6 @@ import portafolioVigilancia from '../assets/ilustraciones/vigilancia-portafolio.
 
 const BREADCRUMB_FORMACION = { label: 'Formación e investigación', path: '/formacion-e-investigacion' };
 const CORREO_SEI = 'basesdedatos@listas.icesi.edu.co';
-const SOLICITUD_TALLER_GRUPAL = 'https://www.icesi.edu.co/servicios-biblioteca/index.php';
 const PORTAFOLIO_VIGILANCIA = 'https://canva.link/portafolio-ve';
 
 /* Ancho de contenido de Similitud y Vigilancia: 1728 − 2 × 280 = 1168 px. */
@@ -69,90 +69,8 @@ type Taller = {
   dicta: string;
 };
 
-const TALLERES: Taller[] = [
-  {
-    id: 1,
-    organiza: 'Biblioteca',
-    tono: 'azul',
-    fecha: '15 de mayo, 2026',
-    titulo: 'Taller: Citación y Referencias con Normas APA 7ma',
-    texto: 'Aprende a estructurar tus trabajos académicos y citas bibliográficas bajo los lineamientos de APA 7ma, evitando el plagio de forma práctica.',
-    hora: '10:00 a. m. - 12:00 p. m.',
-    lugar: 'Salón 303D',
-    dicta: 'Sandra López',
-  },
-  {
-    id: 2,
-    organiza: 'Elsevier',
-    tono: 'morado',
-    fecha: '26 de junio, 2026',
-    titulo: 'Estrategias de Investigación con Scopus y ScienceDirect',
-    texto: 'Optimiza la búsqueda de fuentes de alto impacto, analiza co-citaciones, mide métricas de autor e identifica revistas de prestigio para publicar.',
-    hora: '9:00 a. m. - 11:00 a. m.',
-    lugar: 'Teams',
-    dicta: 'Maria Clara Silva (Trainer Elsevier)',
-  },
-  {
-    id: 3,
-    organiza: 'IEEE',
-    tono: 'morado',
-    fecha: '01 de julio, 2026',
-    titulo: 'Búsqueda científica eficiente en IEEE Xplore',
-    texto: 'Uso avanzado de términos de búsqueda, operadores booleanos y descarga de papers científicos en la plataforma IEEE para ingeniería.',
-    hora: '3:00 p. m. - 4:30 p. m.',
-    lugar: 'Zoom',
-    dicta: 'Pepito Peréz',
-  },
-  {
-    id: 4,
-    organiza: 'Biblioteca',
-    tono: 'azul',
-    fecha: '07 de julio, 2026',
-    titulo: 'Gestión de Bibliografía con Mendeley',
-    texto: 'Sincroniza tus referencias, organiza colecciones, crea grupos de colaboración y genera citas automáticas en tus documentos de texto.',
-    hora: '2:00 p. m.',
-    lugar: 'Salón 407A',
-    dicta: 'Vivian Quintero',
-  },
-  {
-    id: 5,
-    organiza: 'DynaMedex',
-    tono: 'morado',
-    fecha: '11 de agosto, 2026',
-    titulo: 'Búsqueda para Ciencias de la Salud (DynaMedex y Scopus)',
-    texto: 'Taller especializado en la formulación de búsquedas médicas estructuradas con términos MeSH en bases de datos clínicas.',
-    hora: '1:00 p. m.',
-    lugar: 'Sala general',
-    dicta: 'Pepito Peréz',
-  },
-];
-
-/* En el Figma el acordeón trae texto de relleno: este contenido lo redactó Claude (pendiente de validar). */
-const CONDICIONES_FORMACION: SeccionCondiciones[] = [
-  {
-    titulo: 'Asesorías personalizadas',
-    puntos: [
-      'Pueden agendarlas estudiantes, profesores, investigadores y colaboradores activos de la Universidad Icesi.',
-      'Cada sesión dura hasta 45 minutos y puede ser presencial en la biblioteca o virtual por Teams.',
-      'Si no puedes asistir, cancela con al menos 24 horas de anticipación para liberar el espacio.',
-    ],
-  },
-  {
-    titulo: 'Talleres grupales',
-    puntos: [
-      'Los solicitan profesores, semilleros o colectivos estudiantiles con al menos una semana de anticipación.',
-      'El equipo acuerda contigo el tema, la fecha y si la sesión es en el aula, en la biblioteca o virtual.',
-    ],
-  },
-  {
-    titulo: 'Talleres abiertos',
-    puntos: [
-      'La inscripción es gratuita y se cierra cuando se completan los cupos.',
-      'Los talleres de proveedores (Elsevier, IEEE, DynaMedex) los dicta personal de cada plataforma.',
-      'Recibirás el enlace o el salón en tu correo institucional antes de la sesión.',
-    ],
-  },
-];
+/* Talleres abiertos. Hoy no hay ninguno programado en el sitio al aire: al agregar uno aquí vuelven las tarjetas y las flechas. */
+const TALLERES: Taller[] = [];
 
 /** Tarjeta del Figma ("Card · Asesorías" y "Card · Talleres"): sombra, ícono en cuadro gris y enlace al pie. */
 function TarjetaFormacion({
@@ -444,7 +362,7 @@ export function FormacionAsesoria() {
               texto="Sesiones programadas dirigidas a grupos de estudio o clases completas. Exploramos temas específicos de interés académico solicitados por docentes o colectivos estudiantiles."
             >
               <a
-                href={SOLICITUD_TALLER_GRUPAL}
+                href={FORMULARIO_SERVICIOS}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-1 px-1 text-base leading-[1.3] text-black after:absolute after:inset-0 hover:underline"
@@ -468,6 +386,7 @@ export function FormacionAsesoria() {
               <h2 className="text-2xl md:text-[32px] font-bold leading-[1.25] text-brand-gray">Próximas capacitaciones y talleres</h2>
               <p className="text-base leading-6 text-brand-gray-400">Únete a nuestras sesiones grupales abiertas.</p>
             </div>
+            {TALLERES.length > 0 && (
             <div className="hidden shrink-0 gap-2 md:flex">
               {([-1, 1] as const).map((s) => (
                 <button
@@ -481,7 +400,9 @@ export function FormacionAsesoria() {
                 </button>
               ))}
             </div>
+            )}
           </div>
+          {TALLERES.length > 0 ? (
           <div
             ref={carrusel}
             tabIndex={0}
@@ -495,6 +416,18 @@ export function FormacionAsesoria() {
               </Fragment>
             ))}
           </div>
+          ) : (
+            <div className="flex flex-col items-start gap-5 bg-white p-6 md:flex-row md:items-center md:justify-between md:p-8">
+              <div className="flex flex-col gap-2 leading-[1.3]">
+                <p className="text-lg font-bold text-black">Por ahora no hay talleres abiertos programados</p>
+                <p className="text-base text-brand-gray-400">Si son un grupo o una clase, pide una sesión sobre el tema que necesitan.</p>
+              </div>
+              <a href={FORMULARIO_SERVICIOS} target="_blank" rel="noreferrer" className={`${BOTON_NEGRO} shrink-0`}>
+                Solicitar taller grupal
+                <span className="sr-only"> (abre en otra pestaña)</span>
+              </a>
+            </div>
+          )}
         </Columna>
       </section>
 
@@ -548,32 +481,7 @@ const PASOS_SIMILITUD: { titulo: string; texto: ReactNode }[] = [
   {
     titulo: 'Respuesta del equipo',
     texto:
-      'Te enviamos el reporte por correo. Atendemos las solicitudes en orden de llegada y suele ser un proceso rápido. Si lo necesitas, puedes pedir acompañamiento para interpretarlo.',
-  },
-];
-
-/* En el Figma el acordeón trae texto de relleno: este contenido lo redactó Claude (pendiente de validar). */
-const CONDICIONES_SIMILITUD: SeccionCondiciones[] = [
-  {
-    titulo: 'Quién puede usarlo',
-    puntos: [
-      'Estudiantes, profesores, investigadores y colaboradores activos de la Universidad Icesi.',
-      'Envía la solicitud desde tu correo institucional para que podamos verificar tu vínculo.',
-    ],
-  },
-  {
-    titulo: 'Documentos',
-    puntos: [
-      'Se reciben archivos en PDF o Word, con el texto seleccionable (no imágenes escaneadas).',
-      'Envía un documento por solicitud e indica si es primera revisión o revisión final.',
-    ],
-  },
-  {
-    titulo: 'Uso del reporte',
-    puntos: [
-      'El porcentaje de coincidencias es una guía: revísalo junto con tus citas, no es un dictamen de plagio.',
-      'La revisión final queda guardada en la base de datos de Turnitin y no se puede retirar.',
-    ],
+      'Te enviamos el reporte por correo. Atendemos las solicitudes en orden de llegada y el plazo es de 48 horas. Si lo necesitas, puedes pedir acompañamiento para interpretarlo.',
   },
 ];
 
@@ -666,31 +574,6 @@ export function AnalisisSimilitud() {
 }
 
 /* ───────────────────────────── Vigilancia estratégica ───────────────────────────── */
-
-/* En el Figma el acordeón trae texto de relleno: este contenido lo redactó Claude (pendiente de validar). */
-const CONDICIONES_VIGILANCIA: SeccionCondiciones[] = [
-  {
-    titulo: 'Quién puede solicitarlo',
-    puntos: [
-      'Profesores, investigadores, grupos y semilleros de investigación de la Universidad Icesi.',
-      'La solicitud se hace con el correo institucional de quien lidera el proyecto.',
-    ],
-  },
-  {
-    titulo: 'Alcance y tiempos',
-    puntos: [
-      'El equipo revisa cada solicitud y te confirma si es posible atenderla antes de empezar.',
-      'El tiempo de entrega se acuerda contigo según el alcance del reporte.',
-    ],
-  },
-  {
-    titulo: 'Uso de los reportes',
-    puntos: [
-      'Los reportes son para uso académico e institucional y citan las fuentes consultadas.',
-      'Si publicas resultados basados en el reporte, menciona el servicio de Vigilancia estratégica de la Biblioteca.',
-    ],
-  },
-];
 
 const ENTRADA_AZUL =
   'w-full border-[0.5px] border-brand-gray-200 bg-white p-2 text-sm md:text-xs leading-[1.3] text-black placeholder:text-brand-gray-200 focus:border-black focus:outline-none';
@@ -801,8 +684,6 @@ export function VigilanciaEstrategica() {
           </div>
         </ColumnaAngosta>
       </section>
-
-      <Condiciones secciones={CONDICIONES_VIGILANCIA} />
     </div>
   );
 }

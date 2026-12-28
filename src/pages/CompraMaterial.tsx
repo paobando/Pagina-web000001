@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useState, type FormEvent } from 'react';
 import { PageHeader } from '../components/UI';
-import { type SeccionCondiciones } from '../components/CondicionesDeUso';
+import { CONDICIONES_COMPRA } from '../constants/condiciones';
 import {
   BOTON_CONTORNO,
   BOTON_NEGRO,
@@ -57,28 +57,6 @@ const CRITERIOS = [
   'Se prioriza el material citado en programas activos de la Universidad.',
   'Verificaremos cuál es el formato más accesible para que todos puedan acceder 24/7 desde cualquier dispositivo.',
   'El costo se carga al centro de costos (CENCO) del área que lo requiere.',
-];
-
-/* En el Figma el acordeón no tiene contenido: este texto lo redactó Claude (pendiente de validar). */
-const CONDICIONES: SeccionCondiciones[] = [
-  {
-    titulo: 'Solicitudes',
-    puntos: [
-      'Profesores y colaboradores hacen la solicitud de compra; los estudiantes sugieren títulos.',
-      'Cada solicitud se evalúa según su pertinencia académica, su costo y la disponibilidad con los proveedores.',
-    ],
-  },
-  {
-    titulo: 'Tiempos',
-    puntos: [
-      'Te respondemos en 3 días hábiles si tu solicitud fue aprobada.',
-      'Un libro electrónico queda disponible en 5 a 10 días hábiles; uno impreso, en 30 a 60 días calendario.',
-    ],
-  },
-  {
-    titulo: 'Costos',
-    puntos: ['El costo de las compras aprobadas se carga al centro de costos (CENCO) del área que las solicita.'],
-  },
 ];
 
 type Perfil = 'profesor' | 'estudiante';
@@ -255,7 +233,7 @@ export function CompraMaterial() {
         </Columna>
       </section>
 
-      <Condiciones secciones={CONDICIONES} />
+      <Condiciones secciones={CONDICIONES_COMPRA} />
 
       <Dialogo
         abierto={perfil !== null}

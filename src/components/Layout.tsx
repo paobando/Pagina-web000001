@@ -1,3 +1,4 @@
+import { REDES } from '../constants/enlaces';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
@@ -315,9 +316,9 @@ const footerLinks: { label: string; to?: string; href?: string }[] = [
 ];
 
 const socialLinks = [
-  { label: 'Facebook', href: 'https://www.facebook.com', icon: iconoFacebook },
-  { label: 'Instagram', href: 'https://www.instagram.com', icon: iconoInstagram },
-  { label: 'YouTube', href: 'https://www.youtube.com', icon: iconoYoutube },
+  { label: 'Facebook', href: REDES.facebook, icon: iconoFacebook },
+  { label: 'Instagram', href: REDES.instagram, icon: iconoInstagram },
+  { label: 'YouTube', href: REDES.youtube, icon: iconoYoutube },
 ];
 
 const horario = [

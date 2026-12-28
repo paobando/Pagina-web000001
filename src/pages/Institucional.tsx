@@ -2,9 +2,10 @@ import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode }
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/UI';
 import { BOTON_CONTORNO, BOTON_NEGRO, Columna } from '../components/PaginaServicio';
+import FotoRemota from '../components/FotoRemota';
+import { FORMULARIO_SERVICIOS, FORMULARIO_SUGERENCIA, MEDIOS, RESOLUCION_MULTAS, REDES as URL_REDES } from '../constants/enlaces';
 import { NOTICIAS, fechaNoticiaLarga, type Noticia } from '../constants/noticias';
 
-import fotoAndres from '../assets/images/equipo/andres-londono.jpg';
 import fotoAdriana from '../assets/images/equipo/adriana-carvajal.jpg';
 import fotoMarcela from '../assets/images/equipo/marcela-marin.jpg';
 import iconoTelefono from '../assets/iconos/contacto/phone.svg';
@@ -96,12 +97,26 @@ const EJES = [
   },
 ];
 
-/* En el Figma las demás tarjetas repiten a Andrés con "xxxxx": se muestran solo las tres personas con datos reales. */
-const EQUIPO = [
-  { nombre: 'Andrés Santiago Londoño', cargo: 'Jefe de biblioteca', correo: 'aslondono@icesi.edu.co', foto: fotoAndres },
-  { nombre: 'Adriana Carvajal', cargo: 'Auxiliar de servicios de información', correo: 'acarvajal@icesi.edu.co', foto: fotoAdriana },
-  { nombre: 'Marcela Marín', cargo: 'Asistente de gestión de recursos de información', correo: 'mmarin@icesi.edu.co', foto: fotoMarcela },
+/* Equipo publicado en el sitio al aire, en el mismo orden. Maryory y Marcela Fajardo no tienen foto publicada. */
+const FOTOS_EQUIPO = `${MEDIOS}/2026/11`;
+const EQUIPO: { nombre: string; cargo: string; usuario: string; foto?: string }[] = [
+  { nombre: 'John Forero Pinzón', cargo: 'Coordinador de gestión de información', usuario: 'jforero', foto: `${FOTOS_EQUIPO}/John-729x1024.png` },
+  { nombre: 'Bibián Cárdenas', cargo: 'Coordinadora de servicios de información', usuario: 'bacardenas', foto: `${FOTOS_EQUIPO}/Bibi-729x1024.png` },
+  { nombre: 'Adriana Carvajal', cargo: 'Auxiliar de servicios de información', usuario: 'acarvajal', foto: fotoAdriana },
+  { nombre: 'Maryory Diosa', cargo: 'Auxiliar de servicios de información', usuario: 'madiosa' },
+  { nombre: 'Vanessa Lasso', cargo: 'Auxiliar de servicios de información', usuario: 'fvlasso', foto: `${FOTOS_EQUIPO}/Vane-728x1024.png` },
+  { nombre: 'Andrés Felipe Velez', cargo: 'Auxiliar de gestión de información', usuario: 'afvelez', foto: `${FOTOS_EQUIPO}/Felipe-728x1024.png` },
+  { nombre: 'Marcela Marín', cargo: 'Asistente de gestión de recursos de información', usuario: 'mmarin', foto: fotoMarcela },
+  { nombre: 'Lady Hernández', cargo: 'Asistente de gestión de recursos de información', usuario: 'lahernan', foto: `${FOTOS_EQUIPO}/Lady-768x1080.png` },
+  { nombre: 'Marly Barrera Castro', cargo: 'Asistente de adquisiciones', usuario: 'mdbarrera', foto: `${FOTOS_EQUIPO}/Marly-729x1024.png` },
+  { nombre: 'Sandra Paola López Vargas', cargo: 'Asistente de servicios especializados de información', usuario: 'slopez', foto: `${FOTOS_EQUIPO}/Sandra-Pao-728x1024.png` },
+  { nombre: 'Vivian Quintero Barrera', cargo: 'Asistente de servicios especializados de información', usuario: 'vyquintero', foto: `${FOTOS_EQUIPO}/Vivi-728x1024.png` },
+  { nombre: 'Marcela Fajardo Bermúdez', cargo: 'Asistente de cienciometría y vigilancia tecnológica', usuario: 'emfajardo' },
+  { nombre: 'Paola Obando', cargo: 'Asistente de servicios y formación cultural', usuario: 'paobando', foto: `${FOTOS_EQUIPO}/Pao-728x1024.png` },
 ];
+
+const correoDe = (usuario: string) => `${usuario}@icesi.edu.co`;
+const iniciales = (nombre: string) => nombre.split(' ').slice(0, 2).map((p) => p[0]).join('');
 
 function IconoTeams() {
   return (
@@ -228,7 +243,7 @@ export function QuienesSomos() {
               )}
             </div>
             <p className="text-lg md:text-2xl font-extralight leading-[1.3] text-brand-gray">
-              Conoce al equipo que te acompaña en la biblioteca.
+              Conoce a los trainers de información, líderes de investigación y equipo de soporte que guían tu camino.
             </p>
           </div>
 
@@ -237,19 +252,24 @@ export function QuienesSomos() {
             className="flex gap-6 md:gap-12 lg:gap-20 overflow-x-auto snap-x snap-mandatory scroll-px-4 md:scroll-px-0 -mx-4 px-4 md:mx-0 md:px-0 pb-2 [scrollbar-width:none]"
           >
             {EQUIPO.map((p) => (
-              <li key={p.correo} className="relative flex w-[220px] md:w-[260px] shrink-0 snap-start flex-col gap-3">
-                <img src={p.foto} alt={`Foto de ${p.nombre}`} width={650} height={761} className="aspect-[216/253] w-full object-cover" />
+              <li key={p.usuario} className="relative flex w-[220px] md:w-[260px] shrink-0 snap-start flex-col gap-3">
+                <FotoRemota
+                  src={p.foto}
+                  alt={p.foto ? `Foto de ${p.nombre}` : ''}
+                  className="aspect-[216/253] w-full object-top"
+                  respaldo={<span aria-hidden="true" className="text-5xl font-bold text-brand-gray-200">{iniciales(p.nombre)}</span>}
+                />
                 <div className="flex flex-col gap-1.5">
                   <h3 className="text-base font-bold leading-[1.3] text-black">{p.nombre}</h3>
                   <p className="text-sm leading-[1.3] text-brand-gray-400">
                     <span className="sr-only">Cargo: </span>
                     {p.cargo}
                   </p>
-                  <a href={`mailto:${p.correo}`} className="text-sm leading-[1.3] text-brand-gray-400 hover:text-brand-blue break-all">
-                    {p.correo}
+                  <a href={`mailto:${correoDe(p.usuario)}`} className="text-sm leading-[1.3] text-brand-gray-400 hover:text-brand-blue break-all">
+                    {correoDe(p.usuario)}
                   </a>
                   <a
-                    href={`https://teams.microsoft.com/l/chat/0/0?users=${p.correo}`}
+                    href={`https://teams.microsoft.com/l/chat/0/0?users=${correoDe(p.usuario)}`}
                     target="_blank"
                     rel="noreferrer"
                     className="mt-0.5 inline-flex items-center gap-1 self-start text-sm text-brand-blue underline underline-offset-2 hover:no-underline"
@@ -269,13 +289,13 @@ export function QuienesSomos() {
 /* ───────────────────────────── Noticias y novedades ───────────────────────────── */
 
 function ImagenNoticia({ noticia, className = '' }: { noticia: Noticia; className?: string }) {
-  const { src, tipo } = noticia.imagen;
-  return tipo === 'foto' ? (
-    <img src={src} alt="" loading="lazy" className={`object-cover grayscale ${className}`} />
-  ) : (
-    <span className={`flex items-center justify-center bg-brand-light ${className}`}>
-      <img src={src} alt="" loading="lazy" className="h-[80%] w-[80%] object-contain" />
-    </span>
+  return (
+    <FotoRemota
+      src={noticia.imagen}
+      alt=""
+      className={className}
+      respaldo={<span aria-hidden="true" className="p-2 text-center text-xs font-bold text-brand-gray-400">{noticia.category}</span>}
+    />
   );
 }
 
@@ -293,7 +313,7 @@ function MetaNoticia({ noticia, punto = false }: { noticia: Noticia; punto?: boo
 function FilaNoticia({ noticia, boton }: { noticia: Noticia; boton: boolean }) {
   return (
     <article className="group relative flex flex-row items-start sm:items-stretch gap-4 sm:gap-6 lg:gap-9 sm:p-4">
-      <ImagenNoticia noticia={noticia} className="aspect-square sm:aspect-[350/192] w-24 sm:w-[220px] lg:w-[350px] shrink-0" />
+      <ImagenNoticia noticia={noticia} className="aspect-square sm:aspect-[1024/451] w-24 sm:w-[220px] lg:w-[350px] shrink-0" />
       <div className="flex flex-1 flex-col justify-between gap-4">
         <div className="flex flex-col gap-2.5 md:gap-3.5">
           <MetaNoticia noticia={noticia} />
@@ -347,7 +367,7 @@ export function NoticiasNovedades() {
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,557fr)_minmax(0,883fr)] lg:gap-12 lg:items-center">
             <article className="group relative flex flex-col gap-6 md:gap-8">
-              <ImagenNoticia noticia={destacada} className="aspect-[557/417] w-full" />
+              <ImagenNoticia noticia={destacada} className="aspect-[1024/451] w-full" />
               <div className="flex flex-col gap-3.5">
                 <MetaNoticia noticia={destacada} punto />
                 <h3 className="text-2xl md:text-[32px] font-bold leading-[1.3] text-brand-gray">
@@ -442,11 +462,15 @@ type GrupoPreguntas = { id: string; titulo: string; preguntas: Pregunta[] };
 
 const ENLACE = 'font-bold text-brand-blue underline underline-offset-2 hover:no-underline';
 
-/*
- * Respuestas del Figma. Las de "encontrar un libro", "equipos de cómputo" (2), "graduados" y
- * "entregar tarde" no venían en el diseño: las redactó Claude con los datos de las páginas de
- * Préstamos y Yo soy (pendiente de validar).
- */
+/* Preguntas y respuestas publicadas en el sitio al aire (diciembre de 2026), en el mismo orden. */
+const LISTA = 'my-3 flex flex-col gap-2 pl-5';
+const CorreoSei = () => (
+  <a href="mailto:basesdedatos@listas.icesi.edu.co" className={`${ENLACE} break-all`}>basesdedatos@listas.icesi.edu.co</a>
+);
+const Externo = ({ href, children }: { href: string; children: ReactNode }) => (
+  <a href={href} target="_blank" rel="noreferrer" className={ENLACE}>{children}</a>
+);
+
 const PREGUNTAS: GrupoPreguntas[] = [
   {
     id: 'general',
@@ -456,19 +480,9 @@ const PREGUNTAS: GrupoPreguntas[] = [
         p: '¿Cómo encuentro un libro en las estanterías de la biblioteca?',
         r: (
           <>
-            Búscalo en el{' '}
-            <Link to="/catalogo-publico" className={ENLACE}>catálogo público</Link> y anota su signatura topográfica: el código
-            que aparece en la etiqueta del lomo. Los libros están ordenados por ese código. Si no lo encuentras, pregunta en
-            cualquier punto de atención.
-          </>
-        ),
-      },
-      {
-        p: '¿La biblioteca tiene convenios interbibliotecarios?',
-        r: (
-          <>
-            Sí, tenemos convenios con instituciones locales y nacionales. Consulta los detalles en la página de{' '}
-            <Link to="/prestamo-interbibliotecario" className={ENLACE}>préstamo interbibliotecario</Link>.
+            Primero busca el libro en el <Link to="/catalogo-publico" className={ENLACE}>catálogo público</Link>. Allí encuentras
+            la signatura topográfica, la colección y la disponibilidad del material. Con esos datos ve a las estanterías: las
+            fichas técnicas te ayudan a ubicarlo. El equipo de la Biblioteca también está disponible para ayudarte.
           </>
         ),
       },
@@ -479,71 +493,64 @@ const PREGUNTAS: GrupoPreguntas[] = [
     titulo: 'Préstamos',
     preguntas: [
       {
-        p: '¿Por cuánto tiempo se prestan los libros de la biblioteca?',
-        r: 'Depende de la colección. General: 7 días, renovables hasta 5 veces en línea y 5 veces de forma presencial. Literatura: 15 días, con las mismas renovaciones. Referencia: 2 días, sin renovación. Reserva: todo el día, en el horario de servicio. La hemeroteca y la videoteca tienen tiempos propios.',
-      },
-      {
-        p: '¿Qué hago si no puedo renovar un libro en línea?',
+        p: 'Intenté renovar el libro en línea y no me dejó. ¿Qué debo hacer?',
         r: (
           <>
-            Acércate al segundo piso de la biblioteca, escríbenos por Sofi (el chat institucional), al correo{' '}
-            <a href={`mailto:${CORREO_BIBLIOTECA}`} className={`${ENLACE} break-all`}>{CORREO_BIBLIOTECA}</a> o llámanos al {TELEFONO}.
+            Comunícate con nosotros para que revisemos la situación:
+            <ul className={`${LISTA} list-disc`}>
+              <li>En persona: segundo piso de la biblioteca.</li>
+              <li>Chat: escríbenos por Sofi, el chat institucional.</li>
+              <li>
+                Correo: <a href={`mailto:${CORREO_BIBLIOTECA}`} className={`${ENLACE} break-all`}>{CORREO_BIBLIOTECA}</a>
+              </li>
+              <li>Teléfono: {TELEFONO}</li>
+            </ul>
           </>
         ),
       },
       {
-        p: '¿Puedo reservar un libro que otra persona tiene prestado?',
+        /* El sitio al aire dice 8 días aquí y 7 en Préstamo de material impreso: se deja 7 hasta que Pao confirme. */
+        p: '¿Por cuánto tiempo se prestan los libros de la Biblioteca?',
         r: (
           <>
-            Sí. La reserva se hace desde el <Link to="/catalogo-publico" className={ENLACE}>catálogo público</Link> de la biblioteca.
+            Depende de la colección en la que esté el material:
+            <ul className={`${LISTA} list-disc`}>
+              <li><b>General:</b> 7 días. Se renueva hasta 5 veces en línea y 5 en persona, presentando el material.</li>
+              <li>
+                <b>Reserva:</b> todo el día, en el horario de servicio. Después de las 7:00 p. m., si hay más de un ejemplar, puedes
+                llevarlo y entregarlo al otro día antes de las 8:00 a. m.
+              </li>
+              <li><b>Literatura:</b> 15 días. Se renueva hasta 5 veces en línea y 5 en persona, presentando el material.</li>
+              <li><b>Referencia:</b> 2 días, sin renovación.</li>
+              <li>
+                <b>Tesis, trabajos de grado y casos:</b> los que tienen autorización del autor se consultan en el{' '}
+                <Link to="/repositorio-academico" className={ENLACE}>Repositorio académico</Link>. Los de consulta interna están en
+                Servicios Especializados de Información (SEI).
+              </li>
+              <li>
+                <b>Hemeroteca:</b> las revistas de exhibición, 3 horas (menos la actual); las de colección, 8 días, renovables hasta
+                2 veces.
+              </li>
+              <li>
+                <b>Videoteca:</b> 3 horas o lo que dure el video, en las 2 salas de video. Por derechos de autor no se presta a
+                domicilio.
+              </li>
+            </ul>
           </>
         ),
       },
-    ],
-  },
-  {
-    id: 'espacios',
-    titulo: 'Espacios y equipos',
-    preguntas: [
-      {
-        p: '¿Cómo reservo una sala de estudio?',
-        r: (
-          <>
-            Haz la reserva en el <Link to="/reserva-de-salas" className={ENLACE}>sistema institucional de reservas de salas</Link>.
-            Debes ser usuario activo, no tener multas ni sanciones y llegar a la hora reservada. Las salas de estudio se prestan
-            hasta por 2 horas, no renovables. En pregrado puedes hacer una reserva cada 3 días; en posgrado, una cada 15 días.
-            Si no vas a usarla, cancela la reserva para que otra persona pueda tomarla.
-          </>
-        ),
-      },
-      {
-        p: '¿Quiénes pueden pedir prestados los equipos de cómputo y cómo se hace?',
-        r: (
-          <>
-            Cualquier usuario activo de la Universidad sin multas ni sanciones vigentes. Ve al punto de circulación y préstamo
-            del segundo piso con tu carnet vigente y tu documento de identidad. Los equipos se usan solo dentro del campus. Más
-            detalles en <Link to="/prestamo-de-recursos-moviles" className={ENLACE}>préstamo de equipos</Link>.
-          </>
-        ),
-      },
-      {
-        p: '¿Por cuánto tiempo se prestan los equipos de cómputo?',
-        r: 'Entre 1 y 5 horas. Si necesitas más tiempo, puedes renovarlo por 3 horas más. Si te retrasas, pagas $5.000 por hora por cada elemento (portátil, cargador o diadema).',
-      },
-      { p: '¿Dónde puedo imprimir?', r: 'Puedes imprimir en el sótano del edificio de la biblioteca.' },
     ],
   },
   {
     id: 'recursos',
-    titulo: 'Recursos electrónicos',
+    titulo: 'Recursos digitales',
     preguntas: [
       {
-        p: 'Soy graduado: ¿a qué bases de datos tengo acceso?',
+        p: 'Soy un graduado, ¿a qué bases de datos tengo acceso?',
         r: (
           <>
-            Como graduado puedes consultar una selección de recursos electrónicos y bases de datos desde los equipos del campus.
-            Verifica que tu carnet de graduado esté activo y revisa los beneficios en{' '}
-            <Link to="/yo-soy/graduado" className={ENLACE}>Yo soy graduado</Link>.
+            A estas bases de datos suscritas: Springer, ScienceDirect, Taylor &amp; Francis, Oxford Academic, SAGE, Scopus y
+            DynaMedex. Encuentra los enlaces en <Link to="/yo-soy/graduado" className={ENLACE}>Yo soy graduado</Link>.
           </>
         ),
       },
@@ -551,8 +558,8 @@ const PREGUNTAS: GrupoPreguntas[] = [
         p: '¿Cómo consulto las bases de datos desde mi casa?',
         r: (
           <>
-            Las <Link to="/bases-de-datos" className={ENLACE}>bases de datos</Link> son de acceso remoto: puedes consultarlas
-            desde cualquier lugar con tu usuario único (documento de identidad y contraseña) y conexión a internet.
+            Las <Link to="/bases-de-datos" className={ENLACE}>bases de datos</Link> son de acceso remoto. Puedes consultarlas desde
+            cualquier lugar con tu usuario único y tu contraseña.
           </>
         ),
       },
@@ -560,39 +567,8 @@ const PREGUNTAS: GrupoPreguntas[] = [
         p: '¿Cómo consigo un artículo que la biblioteca no tiene?',
         r: (
           <>
-            Escribe a{' '}
-            <a href="mailto:basesdedatos@listas.icesi.edu.co" className={`${ENLACE} break-all`}>basesdedatos@listas.icesi.edu.co</a>{' '}
-            con el título y el autor del artículo, el nombre de la revista (si aplica) y la URL o el DOI. Te respondemos en un
-            máximo de 48 horas hábiles.
-          </>
-        ),
-      },
-    ],
-  },
-  {
-    id: 'formacion',
-    titulo: 'Formación e investigación',
-    preguntas: [
-      {
-        p: '¿Cómo programo una capacitación?',
-        r: (
-          <>
-            Diligencia el formulario de solicitud de formación de usuarios, ingresando con tu usuario único. Para sesiones
-            grupales, hazlo con al menos 8 días hábiles de antelación, porque se requiere una sala de cómputo. Si son hasta 3
-            personas, también puedes escribir a{' '}
-            <a href="mailto:basesdedatos@listas.icesi.edu.co" className={`${ENLACE} break-all`}>basesdedatos@listas.icesi.edu.co</a>{' '}
-            o acercarte al tercer piso, área de Servicios Especializados de Información (SEI). Mira las opciones en{' '}
-            <Link to="/formacion-y-asesoria" className={ENLACE}>formación y asesoría</Link>.
-          </>
-        ),
-      },
-      {
-        p: '¿Dónde reviso si mi trabajo tiene similitud con otros documentos?',
-        r: (
-          <>
-            Con el servicio de <Link to="/check-bit" className={ENLACE}>análisis de similitud</Link> de la biblioteca. Puedes
-            enviar tu documento por correo o, si tu profesor lo tiene activo en su curso de Samán o Intu, subirlo allí. Los
-            pasos están en la página del servicio.
+            Escribe a <CorreoSei /> con el título y el autor del artículo, el nombre de la revista (si aplica) y la URL o el DOI. Te
+            respondemos en un máximo de 48 horas hábiles.
           </>
         ),
       },
@@ -603,10 +579,143 @@ const PREGUNTAS: GrupoPreguntas[] = [
     titulo: 'Multas y sanciones',
     preguntas: [
       {
-        p: '¿Qué sucede si no entrego a tiempo un libro o un recurso?',
-        r: 'Se genera una multa: $7.000 por cada día de retraso y por cada libro; si el libro es de Reserva, $5.000 por cada hora. En los equipos, $5.000 por hora por cada elemento. Mientras tengas multas pendientes no puedes prestar, renovar ni reservar salas.',
+        p: '¿Qué sucede si no entrego a tiempo un libro o recurso?',
+        r: (
+          <>
+            Se te carga una multa que depende de la colección o del servicio:
+            <ul className={`${LISTA} list-disc`}>
+              <li>General, literatura, referencia y hemeroteca: $7.000 por día.</li>
+              <li>Reserva, videoteca y salas de video: $5.000 por hora de retraso.</li>
+              <li>Portátiles y diademas: $5.000 por hora de retraso.</li>
+            </ul>
+            Si entregas un equipo después de las 9:00 p. m. entre semana o de las 5:00 p. m. los sábados, o si lo abandonas, se
+            suspenden tus servicios de la Biblioteca por 2 meses. La Rectoría definió estos valores en la{' '}
+            <Externo href={RESOLUCION_MULTAS}>resolución 1.649 del 17 de octubre de 2025</Externo>.
+          </>
+        ),
       },
       { p: '¿Dónde consulto mis multas?', r: 'La multa queda cargada a tu usuario. Puedes verla en Banner como un pago pendiente o vencido.' },
+    ],
+  },
+  {
+    id: 'espacios',
+    titulo: 'Espacios y equipos',
+    preguntas: [
+      {
+        p: '¿Por cuánto tiempo se prestan los portátiles de la Biblioteca?',
+        r: 'Entre 1 y 5 horas. Cuando se cumple ese tiempo puedes renovarlo por 3 horas más o devolverlo en óptimas condiciones.',
+      },
+      {
+        p: '¿Quiénes pueden y cómo se realiza el préstamo de los equipos de cómputo de la Biblioteca?',
+        r: (
+          <>
+            Pueden pedirlos los estudiantes de pregrado y posgrado activos, los docentes e investigadores con vinculación vigente y los
+            colaboradores autorizados. Presenta tu carnet institucional vigente (físico o digital) y tu documento de identidad en el
+            segundo piso. No debes tener multas ni sanciones. Más detalles en{' '}
+            <Link to="/prestamo-de-recursos-moviles" className={ENLACE}>préstamo de equipos</Link>.
+          </>
+        ),
+      },
+      {
+        p: '¿Cómo reservo una sala de estudio?',
+        r: (
+          <>
+            Haz la reserva en el <Link to="/reserva-de-salas" className={ENLACE}>sistema de reservas de salas</Link>. Debes ser
+            usuario activo, no tener multas ni sanciones y llegar a la hora reservada. Las salas de estudio se prestan hasta por 2
+            horas, no renovables. En pregrado puedes hacer una reserva cada 3 días; en posgrado, una cada 15 días. Si no vas a usarla,
+            cancela la reserva para que otra persona pueda tomarla.
+          </>
+        ),
+      },
+      { p: '¿Dónde puedo imprimir?', r: 'Puedes imprimir en el sótano del edificio de la biblioteca.' },
+    ],
+  },
+  {
+    id: 'formacion',
+    titulo: 'Formación y asesoría',
+    preguntas: [
+      {
+        p: '¿Cómo programo una capacitación?',
+        r: (
+          <>
+            Diligencia el <Externo href={FORMULARIO_SERVICIOS}>formulario de solicitud de formación de usuarios</Externo> con tu
+            usuario único. Para sesiones grupales, hazlo con al menos 8 días hábiles de antelación, para verificar la disponibilidad y
+            la logística si se necesita un espacio. Si son hasta 3 personas, también puedes escribir a <CorreoSei /> o acercarte al
+            tercer piso, área de Servicios Especializados de Información (SEI).
+          </>
+        ),
+      },
+      {
+        p: '¿Dónde reviso si mi trabajo tiene similitud con otros documentos?',
+        r: (
+          <>
+            Con el servicio de análisis de similitud de la biblioteca. Envía tu documento a <CorreoSei /> o, si tu profesor lo tiene
+            activo en su curso de Samán o Intu, súbelo allí. Los pasos están en la{' '}
+            <Link to="/check-bit" className={ENLACE}>página del servicio</Link>.
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    id: 'compras',
+    titulo: 'Compras de material',
+    preguntas: [
+      {
+        p: '¿Cómo hago para solicitar la compra de un libro?',
+        r: (
+          <>
+            La compra de material está habilitada para profesores y colaboradores. Diligencia el{' '}
+            <Externo href={FORMULARIO_SERVICIOS}>formulario de solicitud</Externo> y ten en cuenta:
+            <ul className={`${LISTA} list-disc`}>
+              <li>Los campos con * son obligatorios.</li>
+              <li>
+                No modifiques el CENCO, salvo en compras de grupos de investigación con presupuesto propio para libros o de Educación
+                Continua.
+              </li>
+              <li>La compra requiere la autorización académica del jefe de departamento.</li>
+            </ul>
+            Si eres estudiante y te interesa un libro que no está en la colección, recomiéndalo en{' '}
+            <Externo href={FORMULARIO_SUGERENCIA}>este formulario</Externo>.
+          </>
+        ),
+      },
+      {
+        p: '¿Cómo sé cuál es el CENCO que debo ingresar en el formulario?',
+        r: (
+          <>
+            Depende del tipo de compra, por directriz de la Dirección Administrativa y Financiera:
+            <ul className={`${LISTA} list-disc`}>
+              <li>
+                <b>Actividades académicas de pregrado y posgrado, y apoyo a la investigación en general:</b> CENCO de la Biblioteca. Es
+                el que aparece por defecto, así que no necesitas cambiarlo.
+              </li>
+              <li><b>Proyectos de investigación</b> (con financiación interna o externa): CENCO propio del proyecto.</li>
+              <li>
+                <b>Educación Continua</b> (material que se entrega a los estudiantes, por ejemplo, en diplomados): CENCO de Educación
+                Continua.
+              </li>
+            </ul>
+            El material de actividades académicas y de proyectos de investigación se registra en la Biblioteca como parte del
+            inventario institucional.
+          </>
+        ),
+      },
+      {
+        p: 'Compré un material en un congreso, fuera de la universidad, y lo considero importante para el programa. ¿Debo informar a la Biblioteca?',
+        r: (
+          <>
+            Sí. Si eres profesor y compraste por fuera de la Biblioteca un material prioritario que no está en la colección, sigue estos
+            pasos:
+            <ol className={`${LISTA} list-decimal`}>
+              <li>Informa la compra a la Biblioteca para que se programe el gasto.</li>
+              <li>Haz una requisición de pago para el reembolso, con la firma del decano y del jefe de departamento.</li>
+              <li>Cuando se apruebe, la universidad tramita la requisición y te reembolsa el pago.</li>
+            </ol>
+            El cargo se asigna según el tipo de compra, igual que en la pregunta anterior.
+          </>
+        ),
+      },
     ],
   },
 ];
@@ -650,7 +759,7 @@ function PreguntaAcordeon({ pregunta, abierta, onCambiar }: { pregunta: Pregunta
 
 export function PreguntasFrecuentes() {
   const [filtros, setFiltros] = useState<string[]>([]);
-  const [abiertas, setAbiertas] = useState<Set<string>>(() => new Set(['general-1']));
+  const [abiertas, setAbiertas] = useState<Set<string>>(() => new Set(['general-0']));
   const grupos = filtros.length ? PREGUNTAS.filter((g) => filtros.includes(g.id)) : PREGUNTAS;
 
   const alternarFiltro = (id: string) =>
@@ -772,9 +881,9 @@ const TEMAS = [
 ];
 
 const REDES = [
-  { nombre: 'Facebook', url: 'https://www.facebook.com/biblioicesi' },
-  { nombre: 'Instagram', url: 'https://www.instagram.com/biblioicesi/' },
-  { nombre: 'YouTube', url: 'https://www.youtube.com/channel/UCdrU3JE_YnRw1uBaZVMO4qA/' },
+  { nombre: 'Facebook', url: URL_REDES.facebook },
+  { nombre: 'Instagram', url: URL_REDES.instagram },
+  { nombre: 'YouTube', url: URL_REDES.youtube },
   { nombre: 'TikTok', url: 'https://www.tiktok.com/@biblioicesi' },
 ];
 

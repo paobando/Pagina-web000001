@@ -1,7 +1,6 @@
 import { Fragment } from 'react';
 import { PageHeader } from '../components/UI';
-import { type SeccionCondiciones } from '../components/CondicionesDeUso';
-import { BOTON_NEGRO, BREADCRUMB_SERVICIOS, Columna, Condiciones, Pasos, TarjetaServicio, Vinetas } from '../components/PaginaServicio';
+import { BOTON_NEGRO, BREADCRUMB_SERVICIOS, Columna, Pasos, TarjetaServicio, Vinetas } from '../components/PaginaServicio';
 
 import ilustracionTocadiscos from '../assets/ilustraciones/tocadiscos.png';
 import iconoUsuario from '../assets/iconos/cultura/user.svg';
@@ -52,32 +51,6 @@ const REGLAS = [
   'Los tocadiscos y los audífonos no salen de la biblioteca.',
   'Toma los discos por los bordes y cuida la aguja.',
   'Si dañas la aguja, eres responsable y debes pagarla. El costo es de USD 69.',
-];
-
-/* En el Figma el contenido de las pestañas es de relleno: este texto lo redactó Claude (pendiente de validar). */
-const CONDICIONES: SeccionCondiciones[] = [
-  {
-    titulo: 'Autorizaciones y permisos',
-    puntos: [
-      'El servicio es para usuarios activos de la Universidad Icesi: estudiantes, profesores, colaboradores y graduados con carnet vigente.',
-      'El préstamo es personal y se registra a nombre de quien presenta el carnet o el documento.',
-    ],
-  },
-  {
-    titulo: 'Compromisos del usuario',
-    puntos: [
-      'Revisa el disco, la aguja y los audífonos con el auxiliar al recibirlos y al devolverlos.',
-      'No cambies la configuración del equipo ni conectes otros dispositivos.',
-      'Si algo se daña o se pierde, debes pagar su reparación o reponerlo.',
-    ],
-  },
-  {
-    titulo: 'Capacidad',
-    puntos: [
-      'Cada estación de escucha es para una persona a la vez.',
-      'Si hay otras personas esperando, la sesión dura hasta una hora.',
-    ],
-  },
 ];
 
 export function Tocadiscos() {
@@ -139,8 +112,6 @@ export function Tocadiscos() {
           </div>
         </Columna>
       </section>
-
-      <Condiciones secciones={CONDICIONES} />
     </div>
   );
 }

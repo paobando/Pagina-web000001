@@ -45,3 +45,12 @@ export const SITE_CONTENT: SearchableItem[] = [
   { id: 'profesor', title: 'Profesor e Investigador', type: 'Yo soy', source: 'Personalizado', path: '/yo-soy/profesor', description: 'Respaldo a la docencia, compras de material, vigilancia científica y datos institucionales.' },
   { id: 'graduado', title: 'Graduado (Egresado)', type: 'Yo soy', source: 'Personalizado', path: '/yo-soy/graduado', description: 'Acceso en sala de por vida, préstamos a domicilio y actividades culturales.' },
 ];
+
+const normalizar = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+/** Secciones del sitio que coinciden con el texto, sin distinguir mayúsculas ni tildes. */
+export function buscarEnSitio(texto: string) {
+  const q = normalizar(texto);
+  if (!q) return [];
+  return SITE_CONTENT.filter((item) => [item.title, item.description, item.type, item.source].some((c) => normalizar(c).includes(q)));
+}

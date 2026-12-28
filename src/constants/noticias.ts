@@ -1,155 +1,126 @@
 /* ------------------------------------------------------------------ */
 /* Noticias: una sola fuente para Inicio, Noticias y novedades y el    */
-/* detalle. Fechas relativas a hoy (como la agenda) para que el        */
-/* prototipo nunca muestre noticias de hace meses.                     */
+/* detalle. Son las publicadas en www.icesi.edu.co/biblioteca          */
+/* (noviembre de 2026), con su fecha real y la más reciente primero.   */
 /* ------------------------------------------------------------------ */
-import { daysFromNow, MONTHS } from './agenda';
-import fotoSalud from '../assets/images/cultura/salud.jpg';
-import fotoExposicion from '../assets/images/cultura/exposicion.jpg';
-import fotoHall from '../assets/images/noticias/hall-edificio.jpg';
-import fotoSala from '../assets/images/noticias/sala-lectura.jpg';
-import ilustracionDatos from '../assets/ilustraciones/datos-investigadora.png';
-import ilustracionTocadiscos from '../assets/ilustraciones/tocadiscos.png';
-import ilustracionInterbibliotecario from '../assets/ilustraciones/interbibliotecario-libro.png';
+import { MONTHS, MONTHS_LONG } from './agenda';
+import { MEDIOS } from './enlaces';
 
 export type Noticia = {
   id: number;
   title: string;
-  category: 'Recursos' | 'Cultura' | 'Servicios' | 'Formación' | 'Investigación';
-  daysAgo: number;
+  category: 'Recursos' | 'Servicios' | 'Actualizaciones' | 'Cultura' | 'Formación';
+  /** Fecha de publicación: AAAA-MM-DD */
+  fecha: string;
   /** Una línea para listados */
   excerpt: string;
   /** Entradilla del detalle */
   lead: string;
   /** Párrafos; una línea que termina en ":" abre una lista con lo que sigue */
   content: string[];
-  /** Enlace al evento o página relacionada */
+  /** Enlace a la página relacionada */
   link?: { label: string; path: string };
-  /** Foto (se muestra en blanco y negro, como en el Figma) o ilustración (a color, sobre fondo claro) */
-  imagen: { src: string; tipo: 'foto' | 'ilustracion' };
+  /** Banner publicado en el sitio al aire */
+  imagen: string;
 };
 
 export const NOTICIAS: Noticia[] = [
   {
-    id: 0, category: 'Recursos', daysAgo: 2,
-    title: 'Nuevas bases de datos especializadas en medicina',
-    excerpt: 'Cinco plataformas nuevas para la Facultad de Ciencias de la Salud.',
-    lead: 'La biblioteca suma cinco plataformas digitales especializadas para la investigación y la docencia de la Facultad de Ciencias de la Salud.',
+    id: 0, category: 'Servicios', fecha: '2026-11-26',
+    title: 'Horario especial de la Biblioteca en vacaciones',
+    excerpt: 'Fechas y horarios de atención entre el 28 de noviembre y el 1 de febrero.',
+    lead: 'Durante las vacaciones cambian los horarios de atención de la Biblioteca. Los contenidos digitales están disponibles todo el tiempo.',
     content: [
-      'Incluyen revistas de alto impacto, atlas anatómicos interactivos y medicina basada en la evidencia. Se consultan desde el campus o desde casa con tu usuario institucional.',
-      'Recursos destacados:',
-      'DynaMed: herramienta clínica para decisiones rápidas en el punto de atención.',
-      'LWW Health Library: textos fundamentales de medicina, videos y casos de estudio.',
-      'ClinicalKey (ampliación): más cobertura en especialidades quirúrgicas.',
-      "Acland's Video Atlas: anatomía humana en videos de alta definición.",
+      'El 18 y del 21 al 23 de diciembre, y del 4 al 8 de enero, el edificio está cerrado por adecuaciones y la atención es virtual.',
+      'Horarios:',
+      '28 de noviembre: sin atención.',
+      '1 al 12 de diciembre: horario habitual, excepto el jueves 3 (cierre de 3:00 a 5:00 p. m.) y el lunes 7 (cierre a las 12:00 m.).',
+      '14 al 17 de diciembre: lunes a jueves de 8:00 a. m. a 6:00 p. m.',
+      '18 y 21 al 23 de diciembre: atención virtual de 8:00 a. m. a 6:00 p. m.',
+      '24 de diciembre al 3 de enero: sin atención.',
+      '4 al 8 de enero: atención virtual de 8:00 a. m. a 6:00 p. m.',
+      '12 al 29 de enero: lunes a viernes de 8:00 a. m. a 6:00 p. m.',
+      'Desde el 1 de febrero de 2027: horario habitual.',
     ],
-    link: { label: 'Ver bases de datos de Ciencias de la salud', path: '/ciencias-de-la-salud' },
-    imagen: { src: fotoSalud, tipo: 'foto' },
+    link: { label: 'Consultar bases de datos', path: '/bases-de-datos' },
+    imagen: `${MEDIOS}/2026/11/banner-1024x451.png`,
   },
   {
-    id: 1, category: 'Cultura', daysAgo: 5,
-    title: 'Abre la exposición "Cartografías y memoria visual del Valle"',
-    excerpt: 'Mapas y fotografías de archivo sobre cómo cambiaron Cali y el Valle.',
-    lead: 'El hall del primer piso recibe durante todo el mes una muestra de mapas, documentos históricos y archivo fotográfico de la región.',
+    id: 1, category: 'Recursos', fecha: '2026-11-26',
+    title: 'WGSN: las tendencias del consumo',
+    excerpt: 'Una plataforma de pronóstico de tendencias para diseño, mercadeo, comunicación e innovación.',
+    lead: 'WGSN es una plataforma de pronóstico de tendencias que combina datos con el análisis de expertos.',
     content: [
-      'La exposición recorre la transformación de Cali y el Valle del Cauca, desde la arquitectura colonial del centro hasta los paisajes cañeros.',
-      'Detalles de la muestra:',
-      'Ubicación: hall central, piso 1.',
-      'Duración: todo el mes, en horario de biblioteca.',
-      'Visita guiada: con el curador, al mediodía.',
-      'Entrada libre para toda la comunidad.',
+      'Es útil para proyectos de diseño, mercadeo, comunicación e innovación.',
+      'Tres módulos:',
+      'Insight: pronósticos y análisis de consumo y cultura.',
+      'Interior: diseño de interiores y espacios.',
+      'City by City: consumo y estilo de vida por ciudad.',
     ],
-    link: { label: 'Ver en la agenda', path: '/agenda/evento/4' },
-    imagen: { src: fotoExposicion, tipo: 'foto' },
+    link: { label: 'Ir a Bases de datos', path: '/bases-de-datos' },
+    imagen: `${MEDIOS}/2026/11/banner-2-1024x451.png`,
   },
   {
-    id: 2, category: 'Servicios', daysAgo: 9,
-    title: 'Horario especial de la biblioteca en vacaciones',
-    excerpt: 'Toma nota de los cambios de horario durante las vacaciones de fin de año.',
-    lead: 'Durante las vacaciones de fin de año la biblioteca atiende en horario reducido.',
+    id: 2, category: 'Recursos', fecha: '2026-11-24',
+    title: 'Medici.tv llega a la Biblioteca: música clásica, ópera y danza en video',
+    excerpt: 'Conciertos, óperas, ballets, documentales y clases magistrales desde mediados del siglo XX.',
+    lead: 'Conciertos, óperas, ballets, documentales y clases magistrales, con grabaciones desde mediados del siglo XX.',
     content: [
-      'Los préstamos que venzan durante el cierre se renuevan automáticamente hasta el primer día hábil de enero. Las bases de datos y el repositorio siguen disponibles en línea todo el tiempo.',
-      'Antes de venir:',
-      'Consulta el horario vigente en el pie de página.',
-      'Reserva tu sala con anticipación: hay menos salas abiertas.',
-      'Si necesitas un libro con urgencia, escríbenos y lo dejamos separado.',
+      'También hay transmisiones en vivo que puedes volver a ver.',
+      'Cómo entrar:',
+      'Ingresa por Bases de datos.',
+      'Busca medici.tv.',
+      'Entra con tu usuario.',
     ],
-    link: { label: 'Reservar una sala', path: '/reserva-de-salas' },
-    imagen: { src: fotoHall, tipo: 'foto' },
+    link: { label: 'Ir a Bases de datos', path: '/bases-de-datos' },
+    imagen: `${MEDIOS}/2026/06/banner-1024x451.png`,
   },
   {
-    id: 3, category: 'Formación', daysAgo: 12,
-    title: 'Taller: cita en APA, 7.ª edición',
-    excerpt: 'Dos horas para aprender a citar y armar tu lista de referencias.',
-    lead: 'Vuelve el taller más pedido del semestre: citas, referencias y gestores bibliográficos en una sola sesión práctica.',
+    id: 3, category: 'Recursos', fecha: '2026-11-24',
+    title: 'BioAtlas Vet: anatomía veterinaria en 3D para estudiar y enseñar',
+    excerpt: 'Ocho especies para rotar, cortar, aislar y animar desde el navegador.',
+    lead: 'Un atlas de anatomía veterinaria en 3D donde puedes rotar, cortar, aislar y animar las estructuras.',
     content: [
-      'Es gratuito y abierto a estudiantes y profesores. Trae tu portátil para los ejercicios.',
-      'Lo que verás:',
-      'Citas directas e indirectas y cómo evitar el plagio.',
-      'Estructura y orden de la lista de referencias.',
-      'Mendeley y Zotero para automatizar las citas.',
+      'Funciona en el navegador, en español, inglés y portugués, y lo encuentras en Bases de datos.',
+      'Ocho especies:',
+      'Canino y felino.',
+      'Bovino, equino y porcino.',
+      'Roedor, ave y anuro.',
     ],
-    link: { label: 'Ver fecha en la agenda', path: '/agenda/evento/1' },
-    imagen: { src: fotoSala, tipo: 'foto' },
-  },
-  /* Noticias 4 a 6: redactadas por Claude para llenar "Otras noticias" del Figma (pendiente de validar). */
-  {
-    id: 4, category: 'Investigación', daysAgo: 16,
-    title: 'Publica tus datos de investigación en Datover',
-    excerpt: 'El repositorio de datos de la Universidad recibe conjuntos de datos de profesores y estudiantes.',
-    lead: 'Datover, el repositorio de datos de investigación de Icesi, te ayuda a guardar, citar y compartir los datos de tus proyectos.',
-    content: [
-      'Cada conjunto de datos recibe un identificador persistente para que otros investigadores puedan citarlo, y queda disponible con la licencia que tú elijas.',
-      'Antes de publicar:',
-      'Revisa que los datos no incluyan información personal sin anonimizar.',
-      'Prepara un archivo que explique las variables y cómo se recogieron.',
-      'Si tienes dudas, pide una asesoría en el tercer piso.',
-    ],
-    link: { label: 'Ir a Datover', path: '/datover' },
-    imagen: { src: ilustracionDatos, tipo: 'ilustracion' },
+    link: { label: 'Ir a Bases de datos', path: '/bases-de-datos' },
+    imagen: `${MEDIOS}/2026/06/bioatlas-1024x451.png`,
   },
   {
-    id: 5, category: 'Cultura', daysAgo: 20,
-    title: 'Llegan nuevos discos al Tocadiscos',
-    excerpt: 'Jazz, salsa y música colombiana se suman a la colección de LPs del tercer piso.',
-    lead: 'La colección de vinilos que escuchas en el Tocadiscos crece con nuevos títulos de jazz, salsa y música colombiana.',
+    id: 4, category: 'Actualizaciones', fecha: '2026-11-24',
+    title: 'Renovamos nuestro sitio web',
+    excerpt: 'Una página más clara para quienes estudian, investigan y crean.',
+    lead: 'La biblioteca tiene casa nueva en internet: una página más clara para quienes estudian, investigan y crean.',
     content: [
-      'Los discos se consultan en el catálogo público y se escuchan con audífonos en el módulo de atención del tercer piso.',
-      'Para escuchar:',
-      'Lleva tu carnet o tu documento de identidad.',
-      'Pide el LP y los audífonos en el módulo de atención.',
-      'Toma los discos por los bordes y cuida la aguja.',
+      'Está hecha alrededor de la investigación, la creatividad y la cultura.',
+      'En un solo lugar:',
+      'Bases de datos.',
+      'Reservas.',
+      'Acompañamiento.',
+      'Clubes, exposiciones y eventos.',
     ],
-    link: { label: 'Conoce el Tocadiscos', path: '/tocadiscos' },
-    imagen: { src: ilustracionTocadiscos, tipo: 'ilustracion' },
-  },
-  {
-    id: 6, category: 'Servicios', daysAgo: 26,
-    title: 'Pide libros a otras bibliotecas sin costo',
-    excerpt: 'Si no tenemos el libro que necesitas, lo traemos de una biblioteca aliada.',
-    lead: 'Con el préstamo interbibliotecario puedes pedir libros a las bibliotecas con las que tenemos convenio, en Cali y en el resto del país.',
-    content: [
-      'La biblioteca gestiona la solicitud por ti y te avisa cuando el libro está listo para recoger.',
-      'Ten en cuenta:',
-      'No debes tener multas ni sanciones vigentes.',
-      'Los préstamos nacionales tardan cerca de 10 días hábiles.',
-      'Aplican las condiciones de la biblioteca que presta el libro.',
-    ],
-    link: { label: 'Ver préstamo interbibliotecario', path: '/prestamo-interbibliotecario' },
-    imagen: { src: ilustracionInterbibliotecario, tipo: 'ilustracion' },
+    link: { label: 'Conoce quiénes somos', path: '/quienes-somos' },
+    imagen: `${MEDIOS}/2026/11/banner-1-1024x451.png`,
   },
 ];
 
-/** "7 dic 2026" */
+const partes = (n: Noticia) => {
+  const [anio, mes, dia] = n.fecha.split('-').map(Number);
+  return { anio, mes: mes - 1, dia };
+};
+
+/** "26 nov 2026" */
 export function fechaNoticia(n: Noticia) {
-  const d = daysFromNow(-n.daysAgo);
-  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  const { anio, mes, dia } = partes(n);
+  return `${dia} ${MONTHS[mes]} ${anio}`;
 }
 
-const MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-
-/** "7 de diciembre de 2026", como en el Figma de Noticias */
+/** "26 de noviembre de 2026", como en el Figma de Noticias */
 export function fechaNoticiaLarga(n: Noticia) {
-  const d = daysFromNow(-n.daysAgo);
-  return `${d.getDate()} de ${MESES_LARGOS[d.getMonth()]} de ${d.getFullYear()}`;
+  const { anio, mes, dia } = partes(n);
+  return `${dia} de ${MONTHS_LONG[mes].toLowerCase()} de ${anio}`;
 }

@@ -1,4 +1,4 @@
-import { User, GraduationCap, Users, ArrowRight, Bookmark, Database, Globe, FileText, Calendar, Music, Smartphone, ShieldCheck, FileSearch, ShoppingCart, Award } from 'lucide-react';
+import { User, GraduationCap, Users, ArrowRight, Bookmark, Database, Globe, FileText, Calendar, Music, Smartphone, ShieldCheck, FileSearch, ShoppingCart, Book, Video, ExternalLink } from 'lucide-react';
 import { PageHeader, WireframeCard, ServiceSLA } from '../components/UI';
 import { Link } from 'react-router-dom';
 import type React from 'react';
@@ -84,7 +84,7 @@ export function EstudianteDashboard() {
     { label: 'Análisis de similitud', path: '/check-bit', icon: <ShieldCheck />, desc: 'Verifica la originalidad y similitud académica en tus trabajos.' },
     { label: 'Contenidos digitales (Bases de datos)', path: '/bases-de-datos', icon: <Database />, desc: 'Accede a artículos, journals científicos y libros electrónicos.' },
     { label: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario', icon: <Globe />, desc: 'Solicita a otra biblioteca el libro o artículo que no tenemos.' },
-    { label: 'Cultura y creatividad', path: '/cultura-y-creatividad', icon: <Users />, desc: 'Participa en los 5 clubes, cine foro, vinilos y agenda cultural.' },
+    { label: 'Cultura y creatividad', path: '/cultura-y-creatividad', icon: <Users />, desc: 'Participa en los 4 clubes, cine foro, vinilos y agenda cultural.' },
     { label: 'Formación y asesoría', path: '/formacion-y-asesoria', icon: <GraduationCap />, desc: 'Talleres en normas APA, gestores y asesorías individuales.' },
     { label: 'Préstamo de material impreso', path: '/prestamo-de-material-impreso', icon: <Bookmark />, desc: 'Lleva libros físicos a casa con opción de renovación en línea.' },
     { label: 'Préstamo de equipos', path: '/prestamo-de-recursos-moviles', icon: <Smartphone />, desc: 'Préstamo de computadores portátiles y audífonos en campus.' },
@@ -139,107 +139,62 @@ export function ProfesorDashboard() {
   );
 }
 
+/** Bases de datos suscritas con acceso para graduados, según las Preguntas frecuentes del sitio al aire. */
+const BASES_GRADUADO = [
+  { nombre: 'Springer', slug: 'springerlink' },
+  { nombre: 'ScienceDirect', slug: 'sciencedirect' },
+  { nombre: 'Taylor & Francis', slug: 'taylor-francis' },
+  { nombre: 'Oxford Academic', slug: 'oxford-academic' },
+  { nombre: 'SAGE', slug: 'sage-journals' },
+  { nombre: 'Scopus', slug: 'scopus' },
+  { nombre: 'DynaMedex', slug: 'dynamedex' },
+];
+
 export function GraduadoDashboard() {
-  const FEATURED = ['/bases-de-datos', '/repositorio-academico', '/cultura-y-creatividad'];
+  const FEATURED = ['/bases-de-datos', '/catalogo-publico', '/cultura-y-creatividad'];
   const links = [
-    { label: 'Bases de datos en campus', path: '/bases-de-datos', icon: <Database />, desc: 'Entra a la biblioteca y consulta revistas y bases científicas desde nuestros equipos.' },
-    { label: 'Préstamo interbibliotecario', path: '/prestamo-interbibliotecario', icon: <Globe />, desc: 'Solicitud de libros en bibliotecas aliadas de la red RUAV.' },
-    { label: 'Cultura y creatividad', path: '/cultura-y-creatividad', icon: <Users />, desc: 'Clubes de lectura, exposiciones y talleres abiertos a egresados.' },
-    { label: 'Formación y asesoría', path: '/formacion-y-asesoria', icon: <GraduationCap />, desc: 'Asesorías especializadas de búsqueda y recuperación bibliográfica.' },
-    { label: 'Préstamo de material impreso', path: '/prestamo-de-material-impreso', icon: <Bookmark />, desc: 'Préstamo a domicilio de hasta 5 libros con carné de egresado.' },
-    { label: 'Repositorio académico', path: '/repositorio-academico', icon: <FileText />, desc: 'Consulta permanente y preservación de tu trabajo de grado.' },
-    { label: 'Reserva de salas', path: '/reserva-de-salas', icon: <Calendar />, desc: 'Espacios de estudio y reuniones profesionales en biblioteca.' },
-    { label: 'Tocadiscos', path: '/tocadiscos', icon: <Music />, desc: 'Estaciones analógicas de vinilos para desconexión y disfrute.' },
-  ];
-
-  const benefits = [
-    { title: 'Consulta en sala perpetua', desc: 'Acceso gratuito de por vida a todos los pisos de la biblioteca y consulta ilimitada de colecciones impresas.' },
-    { title: 'Préstamo externo a domicilio', desc: 'Retiro de hasta 5 libros de la colección general o literatura por un plazo renovable de 15 días.' },
-    { title: 'Contenidos digitales especiales', desc: 'Acceso a un catálogo seleccionado de recursos electrónicos y bases de datos desde el campus.' },
-    { title: 'Cultura y espacios', desc: 'Invitación preferencial a clubes de lectura, auditorios, audiciones analógicas de vinilos y talleres.' },
-  ];
-
-  const graduadoSLA = [
-    { compromiso: 'Activación y validación de afiliación de egresado en sistema de biblioteca', tiempo: '24 horas hábiles', canal: 'Oficina de Egresados al validar estatus' },
-    { compromiso: 'Préstamo físico de colecciones impresas nacionales en mostrador', tiempo: 'Menos de 5 minutos', canal: 'Puesto de préstamo y devolución (Piso 2)' },
-    { compromiso: 'Soporte de consulta en línea y localización de producción científica propia', tiempo: '48 horas hábiles', canal: 'servicios-biblioteca@listas.icesi.edu.co' },
+    { label: 'Bases de datos', path: '/bases-de-datos', icon: <Database />, desc: 'Consulta las siete bases de datos suscritas con acceso para graduados.' },
+    { label: 'Catálogo público', path: '/catalogo-publico', icon: <Book />, desc: 'Busca libros, revistas y recursos de la colección.' },
+    { label: 'Cultura y creatividad', path: '/cultura-y-creatividad', icon: <Users />, desc: 'Clubes, exposiciones y agenda cultural.' },
+    { label: 'Guías y tutoriales', path: '/guias-y-tutoriales', icon: <FileSearch />, desc: 'Material de apoyo para usar los recursos y servicios.' },
+    { label: 'Préstamo de material impreso', path: '/prestamo-de-material-impreso', icon: <Bookmark />, desc: 'Tiempos, renovaciones y devoluciones por colección.' },
+    { label: 'Repositorio académico', path: '/repositorio-academico', icon: <FileText />, desc: 'Trabajos de grado e investigación de Icesi.' },
+    { label: 'Repositorio audiovisual', path: '/repositorio-audiovisual', icon: <Video />, desc: 'Fotografías del Valle del Cauca.' },
+    { label: 'Tocadiscos', path: '/tocadiscos', icon: <Music />, desc: 'Escucha la colección de LPs en el tercer piso.' },
   ];
 
   return (
     <div>
-      <PageHeader 
-        title="Graduado" 
-        description="Beneficios y recursos exclusivos diseñados especialmente para mantener tu conexión con el conocimiento y respaldar tu desarrollo profesional."
+      <PageHeader
+        title="Graduado"
+        description="Accesos y recursos para que sigas conectado con la biblioteca después de graduarte."
         breadcrumbs={[{ label: 'Yo soy', path: '/yo-soy' }, { label: 'Graduado' }]}
       />
-      
+
       <section className="wireframe-section">
-        <p className="text-sm text-gray-600 mb-6">Sin carné ya puedes usar estos tres. Para llevar libros a casa, activa tu carné de egresado.</p>
-        <ProfileLinks links={links} featured={FEATURED} className="mb-16" restTitle="Con tu carné de egresado" />
+        <ProfileLinks links={links} featured={FEATURED} className="mb-16" restTitle="También puedes usar" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-16">
-          <div className="lg:col-span-2 space-y-8">
-            <h3 className="text-2xl font-black text-brand-gray tracking-tight">Tus beneficios como egresado Icesi</h3>
-            <p className="text-gray-500 leading-relaxed">
-              La Biblioteca de la Universidad Icesi considera a sus graduados como miembros permanentes de la comunidad del conocimiento. Al egresar, conservas acceso a herramientas especializadas que enriquecerán tu práctica profesional, investigación independiente o crecimiento cultural continuo.
-            </p>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {benefits.map((benefit, i) => (
-                <div key={i} className="border border-brand-border p-6 hover:border-brand-blue transition-colors">
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center text-brand-blue mt-0.5">
-                      <Award className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-brand-gray text-sm mb-1">{benefit.title}</h4>
-                      <p className="text-gray-500 text-xs leading-relaxed">{benefit.desc}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="border border-brand-border p-8 bg-brand-light/30 flex flex-col justify-between">
-            <div className="space-y-6">
-              <h4 className="text-xs font-black uppercase tracking-widest text-brand-gray flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-brand-yellow" />
-                ¿Cómo activar tus servicios?
-              </h4>
-              <p className="text-gray-500 text-xs leading-relaxed">
-                Para hacer uso de los servicios presenciales de préstamo a domicilio, debes contar con tu carné digital o físico de egresado expedido por la Oficina de Alianzas y Relaciones con Egresados.
-              </p>
-              
-              <ul className="space-y-4">
-                <li className="flex gap-3 text-xs">
-                  <span className="font-black text-brand-blue">01.</span>
-                  <span className="text-brand-gray font-medium">Verifica que tu carné de graduado esté activo en el portal institucional.</span>
-                </li>
-                <li className="flex gap-3 text-xs">
-                  <span className="font-black text-brand-blue">02.</span>
-                  <span className="text-brand-gray font-medium">Acércate al puesto de préstamo y devolución en el segundo piso en tu primera visita para activar el servicio de préstamo.</span>
-                </li>
-                <li className="flex gap-3 text-xs">
-                  <span className="font-black text-brand-blue">03.</span>
-                  <span className="text-brand-gray font-medium">Empieza a llevar colecciones impresas y a disfrutar de toda nuestra agenda cultural a su plenitud.</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="pt-8 border-t border-brand-border mt-8">
-              <a href="mailto:egresados@icesi.edu.co" className="wireframe-button-primary w-full text-center block text-xs py-3">
-                Contactar Oficina de Egresados
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="max-w-4xl mx-auto">
-          <ServiceSLA 
-            title="Biblioteca para egresados"
-            items={graduadoSLA}
-          />
+        <div className="bg-brand-light p-6 md:p-10">
+          <h2 className="text-2xl font-bold leading-[1.3] text-brand-gray">Tus bases de datos como graduado</h2>
+          <p className="mt-2 mb-6 text-base leading-[1.4] text-brand-gray-400">
+            Son siete bases suscritas. Entras desde cualquier lugar con tu usuario único y tu contraseña.
+          </p>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {BASES_GRADUADO.map((b) => (
+              <li key={b.slug}>
+                <a
+                  href={`https://www.icesi.edu.co/biblioteca/bases-de-datos/${b.slug}/`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex h-full items-center justify-between gap-3 border border-brand-border bg-white p-4 text-base font-bold text-brand-gray transition-colors hover:border-brand-blue hover:text-brand-blue"
+                >
+                  {b.nombre}
+                  <ExternalLink className="size-4 shrink-0 text-brand-muted group-hover:text-brand-blue" aria-hidden="true" />
+                  <span className="sr-only">(abre en otra pestaña)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

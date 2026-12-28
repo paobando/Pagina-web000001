@@ -108,7 +108,7 @@ export const EVENTS: AgendaEvent[] = [
   {
     id: 2, pillar: 'cultura', offset: 2, category: 'Clubes', club: 'lectura',
     title: 'Club lectura', fullTitle: 'Club de lectura: Voces latinoamericanas',
-    time: '4:00 p.m.', range: '04:00 PM - 05:30 PM', room: 'Terraza cultural',
+    time: '6:00 p.m.', range: '06:00 PM - 07:30 PM', room: 'Terraza cultural',
     desc: 'Conversatorio amigable sobre la obra "Distancia de rescate" de Samanta Schweblin.',
     spots: 'Entrada libre',
     bullets: [

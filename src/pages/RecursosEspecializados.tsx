@@ -1,9 +1,13 @@
 import { useState, useMemo } from 'react';
 import { Search, Book, FileText, Globe, HelpCircle, ArrowRight, Play, FileCheck, Download, ExternalLink, Info, Video, Headphones, Film, Mic, Image as ImageIcon, CheckCircle2, Clock, Share2, Tag, Calendar, User, Eye, X } from 'lucide-react';
 import { PageHeader, WireframeCard, ServiceSLA } from '../components/UI';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { abrirBusqueda } from '../constants/enlaces';
 
 export function CatalogoPublico() {
+  const [params] = useSearchParams();
+  const [texto, setTexto] = useState(params.get('q') ?? '');
+
   return (
     <div>
       <PageHeader 
@@ -23,22 +27,29 @@ export function CatalogoPublico() {
             <p className="text-white/80 text-sm mb-6 leading-relaxed max-w-2xl">
               EDS integra todo el catálogo bibliográfico físico de la estantería, libros electrónicos, revistas científicas y bases de datos suscritas en una única caja de búsqueda unificada.
             </p>
-            <div className="relative mb-4">
-              <input 
-                type="text" 
-                placeholder="Ingresa título, autor, signatura o materia en EDS..."
-                className="w-full h-14 md:h-16 pl-6 pr-28 text-base md:text-lg text-brand-gray rounded-lg border-none focus:ring-4 focus:ring-brand-yellow/30 bg-white"
+            <form
+              className="relative mb-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                abrirBusqueda('todo', texto);
+              }}
+            >
+              <input
+                type="search"
+                value={texto}
+                onChange={(e) => setTexto(e.target.value)}
+                aria-label="Buscar en el catálogo"
+                placeholder="Título, autor o tema"
+                className="w-full h-14 md:h-16 pl-6 pr-32 text-base md:text-lg text-brand-gray rounded-lg border-none focus:ring-4 focus:ring-brand-yellow/30 bg-white"
               />
-              <a 
-                href="https://biblioteca2.icesi.edu.co/cgi-olib/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="absolute right-2 top-1/2 -translate-y-1/2 h-10 md:h-12 px-5 bg-black text-white hover:bg-neutral-800 flex items-center justify-center rounded-md font-bold text-xs uppercase tracking-wider transition-colors gap-2"
+              <button
+                type="submit"
+                className="absolute right-2 top-1/2 -translate-y-1/2 h-10 md:h-12 px-5 bg-black text-white hover:bg-neutral-800 flex items-center justify-center rounded-md font-bold text-xs uppercase tracking-wider transition-colors gap-2 cursor-pointer"
               >
                 <span>Buscar</span>
-                <Search className="w-4 h-4" />
-              </a>
-            </div>
+                <Search className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </form>
             <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/15 text-xs font-bold text-white/80">
               <div className="flex items-center gap-4">
                 <Link to="/buscar-todo" className="hover:text-brand-yellow underline">Búsqueda avanzada</Link>
@@ -46,7 +57,7 @@ export function CatalogoPublico() {
                 <Link to="/yo-soy" className="hover:text-brand-yellow">Mi cuenta (Renovaciones de libros)</Link>
               </div>
               <a 
-                href="https://biblioteca2.icesi.edu.co/cgi-olib/" 
+                href="https://research.ebsco.com/c/umfcdn/search/results?limiters=&q=&type=0" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-brand-yellow hover:underline"

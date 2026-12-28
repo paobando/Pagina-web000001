@@ -1,11 +1,12 @@
-import { useState, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { Calendar, Book, Smartphone, Globe, Music, CheckCircle, ShoppingCart } from 'lucide-react';
 import { PageHeader, HubDirectory } from '../components/UI';
 import { Link } from 'react-router-dom';
+import { CondicionesDeUso } from '../components/CondicionesDeUso';
+import { CONDICIONES_SALAS } from '../constants/condiciones';
 import iconoCalendario from '../assets/iconos/calendar-check.svg';
 import iconoGrupo from '../assets/iconos/group.svg';
 import iconoTiempo from '../assets/iconos/time.svg';
-import iconoChevron from '../assets/iconos/chevron-down.svg';
 import ilustracionLlave from '../assets/ilustraciones/reserva-llave.png';
 
 export function ServiciosPrestamos() {
@@ -120,16 +121,7 @@ const RESERVA_RECOMENDACIONES = [
   'Mantén un volumen de voz moderado.',
 ];
 
-const RESERVA_CONDICIONES = [
-  'Cada reserva es por bloques de máximo 2 horas. Renovar bloques seguidos depende de la disponibilidad de salas.',
-  'Para reclamar la llave en el puesto de préstamo y devolución (piso 2) deben estar presentes los integrantes del grupo con su carné vigente.',
-  'Tienes 15 minutos de tolerancia: si el grupo no llega en ese tiempo, la reserva se libera automáticamente.',
-  'Las llaves, marcadores y controles se devuelven en el mismo puesto donde se recibieron.',
-];
-
 export function ReservaSalas() {
-  const [condicionesAbiertas, setCondicionesAbiertas] = useState(false);
-
   return (
     <div>
       <PageHeader
@@ -227,29 +219,7 @@ export function ReservaSalas() {
 
         {/* Condiciones de uso */}
         <div className="mt-10 md:mt-12 md:px-16">
-          <div className="bg-white border-b-[0.5px] border-brand-muted">
-            <button
-              type="button"
-              onClick={() => setCondicionesAbiertas((v) => !v)}
-              aria-expanded={condicionesAbiertas}
-              aria-controls="reserva-condiciones"
-              className="w-full flex items-center gap-4 p-4 text-left cursor-pointer"
-            >
-              <span className="flex-1 text-base font-bold leading-[1.3] text-black opacity-60">Condiciones de uso</span>
-              <img
-                src={iconoChevron}
-                alt=""
-                className={`size-4 brightness-0 opacity-60 transition-transform duration-200 ${condicionesAbiertas ? 'rotate-180' : ''}`}
-              />
-            </button>
-            {condicionesAbiertas && (
-              <ul id="reserva-condiciones" className="px-4 pb-5 flex flex-col gap-3 text-sm leading-[1.3] text-brand-gray-400">
-                {RESERVA_CONDICIONES.map((c) => (
-                  <li key={c} className="flex gap-2"><span aria-hidden="true">•</span>{c}</li>
-                ))}
-              </ul>
-            )}
-          </div>
+          <CondicionesDeUso secciones={CONDICIONES_SALAS} />
         </div>
       </section>
     </div>

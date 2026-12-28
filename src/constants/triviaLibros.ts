@@ -7,6 +7,8 @@
  * Si se agrega `portada` (URL de una imagen), se muestra la portada real en vez de la tipográfica.
  */
 
+import { urlBusqueda } from './enlaces';
+
 export type Animo = 'reir' | 'emocionarme' | 'inquietarme' | 'pensar' | 'escapar';
 export type Extension = 'corto' | 'medio' | 'largo';
 export type Formato = 'novela' | 'cuentos' | 'real' | 'distinto';
@@ -192,4 +194,4 @@ export function motivos(libro: Libro, r: Respuestas): string[] {
 
 /** Búsqueda del libro en el catálogo público (EDS), donde también se reserva. */
 export const urlCatalogo = (libro: Libro) =>
-  `https://research.ebsco.com/c/umfcdn/search/results?limiters=&q=${encodeURIComponent(`${libro.titulo} ${libro.autor}`)}&type=0`;
+  urlBusqueda('todo', `${libro.titulo} ${libro.autor}`);

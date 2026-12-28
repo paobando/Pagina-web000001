@@ -1,11 +1,12 @@
 import React from 'react';
-import { Search, Book, Database, FileText, ArrowRight, Newspaper, GraduationCap, ChevronDown, Video, DoorOpen, Laptop, ExternalLink, Quote, Music, CalendarDays, Film } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Search, Book, Database, FileText, ArrowRight, Newspaper, GraduationCap, ChevronDown, DoorOpen, Laptop, ExternalLink, Quote, Music, CalendarDays, Film } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { SectionReveal } from '../components/UI';
 import BookSlider, { BookCover, findBook } from '../components/BookSlider';
 import PisosExplorer from '../components/PisosExplorer';
-import { NOTICIAS } from '../constants/noticias';
+import { NOTICIAS, fechaNoticia } from '../constants/noticias';
+import { abrirBusqueda, urlBusqueda, type FuenteBusqueda } from '../constants/enlaces';
 import { type Pillar, WEEKDAYS, MONTHS, cap, daysFromNow, WEEK_EVENTS, WEEK_COUNT } from '../constants/agenda';
 
 // Identidad "Biblioteca · Territorio de saberes" (trazos extraídos del documento de marca)
@@ -58,7 +59,7 @@ const MOVIES = [
 ];
 const MUSIC = {
   title: 'Cielo de tambores', artist: 'Grupo Niche · 1990', by: 'Recomienda Camila, sala de vinilos',
-  note: 'Salsa caleña para estudiar con ritmo. Pídelo en el tocadiscos del piso 3.', path: '/https://open.spotify.com/intl-es/track/7d96r6zJJVM6eMeioysMq0?si=0597ad231df14422', color: '#B83A10',
+  note: 'Salsa caleña para estudiar con ritmo. Pídelo en el tocadiscos del piso 3.', path: 'https://open.spotify.com/intl-es/track/7d96r6zJJVM6eMeioysMq0?si=0597ad231df14422', color: '#B83A10',
 };
 const ARTICLE = {
   title: 'Estudios Gerenciales: el número más reciente', source: 'Revista de la Universidad Icesi · acceso abierto', by: 'Recomienda el equipo de investigación',
@@ -90,7 +91,7 @@ const BORROW_TILES: { label: string; path: string; externalUrl?: string; icon: R
 ];
 
 const FEATURED_STORY = {
-  description: 'Una tarde al mes leemos y conversamos sobre autores de la región. No necesitas haber terminado el libro ni ser parte de Icesi.',
+  description: 'Cada 15 días leemos y conversamos sobre autores de la región. No necesitas haber terminado el libro ni ser parte de Icesi.',
   quote: 'Llegué buscando un libro para una clase y me quedé por las conversaciones del jueves.',
   who: 'Valentina, estudiante de Diseño',
 };
@@ -114,8 +115,9 @@ function Eyebrow({ n, children, dark = false, className = '' }: { n?: string; ch
 /** Una fila de recomendado: miniatura + tipo + título + quién lo recomienda. */
 function RecoRow({ to, kind, title, meta, note, bar, children }: { to: string; kind: RecoKind; title: string; meta: string; note: string; bar: string; children: React.ReactNode }) {
   const Icon = { ir: CalendarDays, leer: Book, ver: Film, escuchar: Music, articulo: FileText }[kind];
-  return (
-    <Link to={to} className="group relative flex items-center gap-4 border border-white/25 hover:border-black hover:bg-black p-3.5 transition-colors">
+  const clase = 'group relative flex items-center gap-4 border border-white/25 hover:border-black hover:bg-black p-3.5 transition-colors';
+  const contenido = (
+    <>
       <span className={`absolute left-0 inset-y-0 w-1 ${bar}`} aria-hidden="true" />
       <span className="shrink-0 flex items-center justify-center w-14">{children}</span>
       <span className="flex flex-col gap-0.5 min-w-0">
@@ -125,38 +127,39 @@ function RecoRow({ to, kind, title, meta, note, bar, children }: { to: string; k
         <span className="text-xs text-white/80 truncate">{note}</span>
       </span>
       <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-white/60 group-hover:text-white" aria-hidden="true" />
+    </>
+  );
+  return to.startsWith('http') ? (
+    <a href={to} target="_blank" rel="noreferrer" className={clase}>
+      {contenido}
+      <span className="sr-only">(abre en otra pestaña)</span>
+    </a>
+  ) : (
+    <Link to={to} className={clase}>
+      {contenido}
     </Link>
   );
 }
 
 export default function Inicio() {
-  const navigate = useNavigate();
-
-  const filterOptions = [
-    { id: 'eds', label: 'Todo', placeholder: 'Libros, artículos, bases de datos, journals…', icon: <Search className="w-4 h-4" /> },
-    { id: 'fisica', label: 'Colección física', placeholder: 'Libros, revistas y material en estanterías…', icon: <Book className="w-4 h-4" /> },
+  // Mismas fuentes y direcciones del buscador del sitio al aire (constants/enlaces.ts).
+  const filterOptions: { id: FuenteBusqueda; label: string; placeholder: string; icon: React.ReactNode }[] = [
+    { id: 'todo', label: 'Todo', placeholder: 'Libros, artículos, bases de datos, journals…', icon: <Search className="w-4 h-4" /> },
+    { id: 'coleccion', label: 'Colección biblioteca', placeholder: 'Libros, revistas y material de la biblioteca…', icon: <Book className="w-4 h-4" /> },
     { id: 'repositorio', label: 'Repositorio académico', placeholder: 'Tesis, investigaciones y documentos de Icesi…', icon: <FileText className="w-4 h-4" /> },
-    { id: 'audiovisual', label: 'Repositorio audiovisual', placeholder: 'Conferencias, lecciones académicas y podcasts…', icon: <Video className="w-4 h-4" /> },
-    { id: 'eresources', label: 'Bases de datos', placeholder: 'Bases de datos científicas y recursos electrónicos…', icon: <Database className="w-4 h-4" /> },
+    { id: 'datos', label: 'Datos de investigación', placeholder: 'Conjuntos de datos publicados por Icesi…', icon: <Database className="w-4 h-4" /> },
+    { id: 'revistas', label: 'Revistas', placeholder: 'Revistas, journals y publicaciones científicas…', icon: <Newspaper className="w-4 h-4" /> },
     { id: 'google', label: 'Google Académico', placeholder: 'Artículos científicos en Google Académico…', icon: <GraduationCap className="w-4 h-4" /> },
-    { id: 'publicaciones', label: 'Revistas', placeholder: 'Revistas, journals y publicaciones científicas…', icon: <Newspaper className="w-4 h-4" /> },
   ];
 
   const [selectedFilter, setSelectedFilter] = React.useState(filterOptions[0]);
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
   const [searchQuery, setSearchQuery] = React.useState('');
 
+  const searchInput = React.useRef<HTMLInputElement>(null);
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (selectedFilter.id === 'audiovisual') { navigate('/repositorio-audiovisual'); return; }
-    if (selectedFilter.id === 'repositorio') { navigate('/repositorio-academico'); return; }
-    if (selectedFilter.id === 'fisica') { navigate('/catalogo-publico'); return; }
-    if (selectedFilter.id === 'eresources') { navigate('/bases-de-datos'); return; }
-    if (selectedFilter.id === 'google') {
-      window.open(`https://scholar.google.com/scholar?q=${encodeURIComponent(searchQuery)}`, '_blank');
-      return;
-    }
-    navigate(searchQuery.trim() ? `/buscar-todo?q=${encodeURIComponent(searchQuery)}` : '/buscar-todo');
+    if (!abrirBusqueda(selectedFilter.id, searchQuery)) searchInput.current?.focus();
   };
 
   // Noticias: misma fuente que Noticias y novedades y el detalle (constants/noticias.ts)
@@ -165,7 +168,7 @@ export default function Inicio() {
   const [featured, ...rest] = WEEK_EVENTS;
   const nextEvent = rest[0];
   const nextDate = daysFromNow(nextEvent.offset);
-  const book = findBook('El infinito en un junco')!;
+  const book = findBook('La hipótesis del amor')!;
   const [recoFilter, setRecoFilter] = React.useState<RecoKind | 'todo'>('todo');
   const show = (k: RecoKind) => recoFilter === 'todo' || recoFilter === k;
   const featuredDate = daysFromNow(featured.offset);
@@ -246,6 +249,7 @@ export default function Inicio() {
               <div className="w-px my-3 bg-brand-border shrink-0" />
 
               <input
+                ref={searchInput}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -373,7 +377,7 @@ export default function Inicio() {
                 )}
                 {show('leer') && (
                   <li>
-                    <RecoRow to="/catalogo-publico" kind="leer" title={book.title} meta={book.author} note={book.recommendedBy ? `Recomienda ${book.recommendedBy}` : book.location} bar="bg-brand-yellow">
+                    <RecoRow to={urlBusqueda('todo', `${book.title} ${book.author}`)} kind="leer" title={book.title} meta={book.author} note={`Novedad en ${book.categoryLabel}`} bar="bg-brand-yellow">
                       <span className="block w-10 [&>div]:mb-0 [&>div]:shadow-none"><BookCover book={book} /></span>
                     </RecoRow>
                   </li>
@@ -413,8 +417,6 @@ export default function Inicio() {
 
       {/* Para leer — sube: es lo que más invita a quedarse. Chips de ánimo + recomendaciones con nombre */}
       <BookSlider
-        compact
-        moods
         className="py-16 md:py-20 bg-white"
         eyebrow={<Eyebrow>Para leer</Eyebrow>}
         title={<>Lo nuevo en los <span className="text-brand-blue">estantes</span></>}
@@ -439,7 +441,6 @@ export default function Inicio() {
           </div>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-0 md:gap-6">
             {news.map((item) => {
-              const d = daysFromNow(-item.daysAgo);
               const pillar = NEWS_PILLAR[item.category];
               return (
                 <li key={item.id}>
@@ -447,7 +448,7 @@ export default function Inicio() {
                     <span className="flex items-center gap-2 text-sm">
                       <span className={`w-2.5 h-2.5 ${pillar ? PILLARS[pillar].dot : 'bg-brand-blue'}`} aria-hidden="true" />
                       <span className="font-bold text-brand-gray">{item.category}</span>
-                      <span className="text-brand-muted">· {d.getDate()} {MONTHS[d.getMonth()]}</span>
+                      <span className="text-brand-muted">· {fechaNoticia(item)}</span>
                     </span>
                     <h3 className="text-lg md:text-xl font-bold leading-[1.3] text-brand-gray group-hover:text-brand-blue transition-colors">{item.title}</h3>
                     <p className="text-base leading-[1.35] text-brand-gray/80">{item.excerpt}</p>

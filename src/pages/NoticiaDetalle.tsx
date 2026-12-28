@@ -2,11 +2,12 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, Share2, Printer, Tag, Clock, ChevronRight } from 'lucide-react';
 import { PageHeader } from '../components/UI';
+import FotoRemota from '../components/FotoRemota';
 import RelatedForYou from '../components/RelatedForYou';
 import type { Pillar } from '../constants/agenda';
 import { NOTICIAS, fechaNoticia } from '../constants/noticias';
 
-const PILLAR_DE_CATEGORIA: Record<string, Pillar> = { Recursos: 'investigacion', Cultura: 'cultura', Servicios: 'creatividad', Formación: 'investigacion', Investigación: 'investigacion' };
+const PILLAR_DE_CATEGORIA: Record<string, Pillar> = { Recursos: 'investigacion', Cultura: 'cultura', Servicios: 'creatividad', Actualizaciones: 'creatividad', Formación: 'investigacion' };
 
 export default function NoticiaDetalle() {
   const { id } = useParams();
@@ -50,7 +51,9 @@ export default function NoticiaDetalle() {
       <section className="wireframe-section">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
           <div className="lg:col-span-8">
-            
+            <div key={item.id} className="mb-10">
+              <FotoRemota src={item.imagen} alt="" className="aspect-[1024/451] w-full" />
+            </div>
             <div className="prose prose-brand max-w-none">
               <p className="text-xl font-medium text-brand-gray leading-relaxed mb-8">
                 {item.lead}

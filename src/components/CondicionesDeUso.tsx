@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 
-export type SeccionCondiciones = { titulo: string; puntos: string[] };
+export type SeccionCondiciones = { titulo: string; grupos: { subtitulo?: string; puntos: string[] }[] };
 
 /**
  * Acordeón "Condiciones de uso" del Figma "Bib UX 🐇 Página web" (componente 5215:114).
@@ -59,14 +59,25 @@ export function CondicionesDeUso({ secciones }: { secciones: SeccionCondiciones[
               ))}
             </div>
           )}
-          <ul role={secciones.length > 1 ? 'tabpanel' : undefined} className="flex flex-col gap-3 text-sm md:text-base leading-[1.3] text-brand-gray-400">
-            {seccion.puntos.map((p) => (
-              <li key={p} className="flex gap-2">
-                <span aria-hidden="true">•</span>
-                {p}
-              </li>
+          <div
+            role={secciones.length > 1 ? 'tabpanel' : undefined}
+            aria-label={secciones.length > 1 ? seccion.titulo : undefined}
+            className="flex flex-col gap-5 text-sm md:text-base leading-[1.3] text-brand-gray-400"
+          >
+            {seccion.grupos.map((g, i) => (
+              <div key={g.subtitulo ?? i} className="flex flex-col gap-3">
+                {g.subtitulo && <h3 className="font-bold text-brand-gray">{g.subtitulo}</h3>}
+                <ul className="flex flex-col gap-3">
+                  {g.puntos.map((p) => (
+                    <li key={p} className="flex gap-2">
+                      <span aria-hidden="true">•</span>
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       )}
     </div>

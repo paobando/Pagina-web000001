@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { PageHeader } from '../components/UI';
-import { CondicionesDeUso, type SeccionCondiciones } from '../components/CondicionesDeUso';
 
 import ilustracionDatos from '../assets/ilustraciones/datos-investigadora.png';
 import iconoBirrete from '../assets/iconos/repositorio/birrete.svg';
@@ -48,30 +47,6 @@ const DATOS_PASOS: [string, string][] = [
   ['Registra tus datos:', 'escríbenos y registramos tus datos en el repositorio.'],
   ['Describe tus datos:', 'te ayudamos a diligenciar el diccionario y la matriz de metadatos.'],
   ['Publica y cita:', 'recibes un DOI para citar tus datos en tu artículo o libro y enlazar los dos.'],
-];
-
-const DATOS_CONDICIONES: SeccionCondiciones[] = [
-  {
-    titulo: 'Licencias y citación',
-    puntos: [
-      'Cada conjunto de datos se publica con la licencia que elijas al registrarlo (recomendamos Creative Commons CC BY 4.0).',
-      'Quien reutilice los datos debe citarlos con su DOI y reconocer la autoría.',
-    ],
-  },
-  {
-    titulo: 'Datos sensibles',
-    puntos: [
-      'No se publican datos personales o sensibles sin consentimiento informado y sin anonimizar.',
-      'Si tus datos no pueden ser abiertos, puedes publicarlos con acceso restringido o con un periodo de embargo.',
-    ],
-  },
-  {
-    titulo: 'Responsabilidades',
-    puntos: [
-      'El investigador responde por la calidad de los datos y de su descripción.',
-      'La Biblioteca revisa los metadatos antes de publicar y preserva los datos a largo plazo.',
-    ],
-  },
 ];
 
 export function RepositorioDatos() {
@@ -150,14 +125,6 @@ export function RepositorioDatos() {
           </div>
         </Columna>
       </section>
-
-      <section className="pb-16 md:pb-20">
-        <div className="mx-auto max-w-[1488px] px-4 md:px-8 lg:px-[120px]">
-          <div className="md:px-16">
-            <CondicionesDeUso secciones={DATOS_CONDICIONES} />
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
@@ -183,30 +150,6 @@ const COLECCIONES: Coleccion[] = [
   { titulo: 'Investigación', texto: 'Artículos, libros y datos de los grupos de investigación.', icono: iconoMatraz, fondo: 'bg-brand-yellow', chip: 'bg-black', tinta: 'text-black' },
   { titulo: 'Sello editorial', texto: 'Lo que Icesi ha publicado, listo para leer.', icono: iconoEstanteria, fondo: 'bg-black', chip: 'bg-brand-yellow', tinta: 'text-white' },
   { titulo: 'Documentos', texto: 'Informes, boletines y memorias de la universidad.', icono: iconoDocumentos, fondo: 'bg-brand-purple', chip: 'bg-white', tinta: 'text-white' },
-];
-
-const ACADEMICO_CONDICIONES: SeccionCondiciones[] = [
-  {
-    titulo: 'Consulta y descarga',
-    puntos: [
-      'La consulta y la descarga son libres y gratuitas, sin necesidad de registrarte.',
-      'Algunos documentos pueden tener acceso restringido o un periodo de embargo por decisión de sus autores.',
-    ],
-  },
-  {
-    titulo: 'Citación',
-    puntos: [
-      'Cita cada documento con la referencia y el enlace permanente que aparecen en su ficha.',
-      'Si usas fragmentos, tablas o figuras, reconoce siempre la autoría.',
-    ],
-  },
-  {
-    titulo: 'Derechos de autor',
-    puntos: [
-      'Los documentos se publican con licencias Creative Commons: revisa en cada ficha qué usos permite.',
-      'Los autores conservan sus derechos; el uso comercial o la modificación requieren su autorización, salvo que la licencia lo permita.',
-    ],
-  },
 ];
 
 export function RepositorioAcademico() {
@@ -259,14 +202,6 @@ export function RepositorioAcademico() {
             </div>
           </div>
         </Columna>
-      </section>
-
-      <section className="pb-16 md:pb-20">
-        <div className="mx-auto max-w-[1488px] px-4 md:px-8 lg:px-[120px]">
-          <div className="md:px-16">
-            <CondicionesDeUso secciones={ACADEMICO_CONDICIONES} />
-          </div>
-        </div>
       </section>
     </div>
   );

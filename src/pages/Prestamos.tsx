@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useState, type ReactNode } from 'react';
 import { PageHeader } from '../components/UI';
-import { type SeccionCondiciones } from '../components/CondicionesDeUso';
+import { CONDICIONES_EQUIPOS, CONDICIONES_INTERBIBLIOTECARIO, CONDICIONES_MATERIAL } from '../constants/condiciones';
 import {
   BOTON_CONTORNO,
   BOTON_NEGRO,
@@ -72,29 +72,6 @@ const INTER_ANTES = [
   'El servicio funciona durante el semestre académico.',
 ];
 
-const INTER_CONDICIONES: SeccionCondiciones[] = [
-  {
-    titulo: 'Préstamo',
-    puntos: [
-      'El préstamo es personal: solo puede recoger el libro quien hizo la solicitud, con su carnet vigente.',
-      'En convenios nacionales, el plazo y la cantidad de libros los define la biblioteca que presta.',
-    ],
-  },
-  {
-    titulo: 'Devolución',
-    puntos: [
-      'Devuelve el libro en la biblioteca donde lo recogiste, en la fecha que te indicaron.',
-      'Si te retrasas, aplican las multas de la biblioteca que presta y puedes perder el acceso al servicio.',
-    ],
-  },
-  {
-    titulo: 'Material',
-    puntos: [
-      'Cada biblioteca decide qué material presta. Por lo general no se prestan obras de referencia, tesis ni revistas.',
-    ],
-  },
-];
-
 export function PrestamoInterbibliotecario() {
   const [directorioAbierto, setDirectorioAbierto] = useState(false);
   const cerrarDirectorio = useCallback(() => setDirectorioAbierto(false), []);
@@ -158,7 +135,7 @@ export function PrestamoInterbibliotecario() {
         </Columna>
       </section>
 
-      <Condiciones secciones={INTER_CONDICIONES} />
+      <Condiciones secciones={CONDICIONES_INTERBIBLIOTECARIO} />
 
       <DirectorioAliados abierto={directorioAbierto} onCerrar={cerrarDirectorio} />
     </div>
@@ -187,30 +164,6 @@ const EQUIPOS_ANTES = [
   'Usa el equipo solo dentro del campus.',
   'Eres responsable del equipo y sus accesorios.',
   'Si te retrasas, pagas $5.000 por hora por cada elemento (portátil, cargador o diadema).',
-];
-
-const EQUIPOS_CONDICIONES: SeccionCondiciones[] = [
-  {
-    titulo: 'Uso',
-    puntos: [
-      'El préstamo es personal: no prestes a otra persona el equipo que está a tu nombre.',
-      'Los equipos se usan solo dentro del campus y se devuelven en el mismo punto donde los recibiste.',
-    ],
-  },
-  {
-    titulo: 'Cuidado y daños',
-    puntos: [
-      'Revisa el equipo y sus accesorios con el auxiliar al recibirlos y al devolverlos.',
-      'Si el equipo o un accesorio se daña o se pierde, debes pagar su reparación o reponerlo.',
-    ],
-  },
-  {
-    titulo: 'Retrasos',
-    puntos: [
-      'Por cada hora de retraso pagas $5.000 por cada elemento (portátil, cargador o diadema).',
-      'Mientras tengas multas pendientes no puedes pedir otro préstamo.',
-    ],
-  },
 ];
 
 export function PrestamoEquipos() {
@@ -267,7 +220,7 @@ export function PrestamoEquipos() {
         </Columna>
       </section>
 
-      <Condiciones secciones={EQUIPOS_CONDICIONES} />
+      <Condiciones secciones={CONDICIONES_EQUIPOS} />
     </div>
   );
 }
@@ -277,7 +230,7 @@ export function PrestamoEquipos() {
 /* ---------------------------------------------------------------------------------------------- */
 
 const MATERIAL_COLECCIONES = [
-  { coleccion: 'Colección general', plazo: '7 días', detalle: 'hasta 5 ejemplares' },
+  { coleccion: 'Colección general y Gencer', plazo: '7 días', detalle: 'hasta 5 ejemplares' },
   { coleccion: 'Colección de reserva', plazo: 'Todo el día', detalle: 'Consulta interna' },
   { coleccion: 'Referencia', plazo: '2 días', detalle: 'hasta 2 ejemplares' },
   { coleccion: 'Colección de literatura', plazo: '15 días', detalle: 'hasta 5 ejemplares' },
@@ -313,32 +266,8 @@ const MATERIAL_RENOVAR: ReactNode[][] = [
       con tu código de estudiante o documento y el código de cada libro.
     </>,
     <><b>Por teléfono:</b> Llámanos al (602) 555 2334, ext. 4157, y dinos tu código o documento y el código del libro.</>,
+    <><b>Por chat:</b> Escríbenos por Sofi, el chat institucional.</>,
   ],
-];
-
-const MATERIAL_CONDICIONES: SeccionCondiciones[] = [
-  {
-    titulo: 'Préstamo',
-    puntos: [
-      'El préstamo es personal: no prestes a otra persona los libros que están a tu nombre.',
-      'El material de reserva y de referencia se consulta dentro de la Biblioteca o por el tiempo que indica cada colección.',
-    ],
-  },
-  {
-    titulo: 'Cuidado del material',
-    puntos: [
-      'No subrayes, dobles ni recortes los libros.',
-      'Si dañas o pierdes un libro, debes reponerlo con un ejemplar igual o con el que te indique la Biblioteca.',
-    ],
-  },
-  {
-    titulo: 'Multas',
-    puntos: [
-      'Pagas $7.000 por cada día de retraso y por cada libro.',
-      'Si el libro es de Reserva, pagas $5.000 por cada hora de retraso.',
-      'Mientras tengas multas pendientes no puedes prestar ni renovar.',
-    ],
-  },
 ];
 
 export function PrestamoMaterial() {
@@ -464,7 +393,7 @@ export function PrestamoMaterial() {
         </Columna>
       </section>
 
-      <Condiciones secciones={MATERIAL_CONDICIONES} />
+      <Condiciones secciones={CONDICIONES_MATERIAL} />
     </div>
   );
 }

@@ -4,14 +4,12 @@ import { BookOpen, Film } from 'lucide-react';
 import { PageHeader } from '../components/UI';
 import CulturaInteractiva from '../components/CulturaInteractiva';
 import TriviaLibros from '../components/TriviaLibros';
+import FotoRemota from '../components/FotoRemota';
+import { MEDIOS, REDES } from '../constants/enlaces';
 import { BOTON_CONTORNO, BOTON_NEGRO, BREADCRUMB_SERVICIOS, Campo, Dialogo, ENTRADA } from '../components/PaginaServicio';
 import { ALL_AGENDA, MONTHS_LONG, WEEKDAYS, daysFromNow, type ClubId, type WeekEvent } from '../constants/agenda';
 
 import ilustracionPintora from '../assets/ilustraciones/cultura-pintora.png';
-import fotoUxconnect from '../assets/images/cultura/uxconnect.jpg';
-import fotoExposicion from '../assets/images/cultura/exposicion.jpg';
-import fotoComunidad from '../assets/images/cultura/comunidad.jpg';
-import fotoSalud from '../assets/images/cultura/salud.jpg';
 import iconoPelicula from '../assets/iconos/cultura/film.svg';
 import iconoGaleria from '../assets/iconos/cultura/gallery.svg';
 import iconoEstante from '../assets/iconos/cultura/book-shelf.svg';
@@ -35,12 +33,12 @@ import iconoMas from '../assets/iconos/cultura/add-blanco.svg';
 /* Datos                                                                                          */
 /* ---------------------------------------------------------------------------------------------- */
 
-/* Fotos del Figma. Parecen de relleno (vienen del carrusel de Inicio): cambiarlas por fotos de actividades culturales. */
+/* Fotos publicadas en Cultura y creatividad del sitio al aire, en el mismo orden. */
 const GALERIA = [
-  { src: fotoUxconnect, alt: 'Afiche del evento UXConnect.26, Behind the Scenes' },
-  { src: fotoExposicion, alt: 'Visitantes recorren una sala de exposición de pinturas' },
-  { src: fotoComunidad, alt: 'Ilustración de una red de personas conectadas' },
-  { src: fotoSalud, alt: 'Equipo médico atiende a un paciente' },
+  { src: `${MEDIOS}/2026/11/1-1024x526.png`, alt: 'Personas pintan alrededor de una mesa en la biblioteca' },
+  { src: `${MEDIOS}/2026/11/3-1024x526.png`, alt: 'Personas reunidas alrededor de una mesa durante un taller' },
+  { src: `${MEDIOS}/2026/11/2-1024x526.png`, alt: 'Letrero de Icesi junto al edificio y los árboles del campus' },
+  { src: `${MEDIOS}/2026/11/4-1024x526.png`, alt: 'Personas hacen manualidades en una mesa de la biblioteca' },
 ];
 
 type FiltroId = 'todos' | ClubId | 'cine' | 'exposiciones';
@@ -113,13 +111,9 @@ function Galeria() {
 
   return (
     <div className="flex flex-col gap-3 md:gap-[27px]">
-      <img
-        src={GALERIA[activa].src}
-        alt={GALERIA[activa].alt}
-        width={690}
-        height={370}
-        className="aspect-[690/370] w-full object-cover"
-      />
+      <div key={activa}>
+        <FotoRemota src={GALERIA[activa].src} alt={GALERIA[activa].alt} className="aspect-[1024/526] w-full" />
+      </div>
       <div className="grid grid-cols-3 gap-3 md:gap-[27px]">
         {resto.map((g) => (
           <button
@@ -129,8 +123,7 @@ function Galeria() {
             aria-label={`Ver foto: ${g.alt}`}
             className="group relative h-16 cursor-pointer overflow-hidden md:h-[116px]"
           >
-            <img src={g.src} alt="" className="size-full scale-110 object-cover blur-[5.3px] transition duration-300 group-hover:blur-0 group-hover:scale-100" />
-            <span className="absolute inset-0 bg-black/50 transition-colors group-hover:bg-black/10" aria-hidden="true" />
+            <FotoRemota src={g.src.replace('1024x526', '300x154')} alt="" className="size-full transition-transform duration-300 group-hover:scale-105" />
           </button>
         ))}
       </div>
@@ -366,7 +359,7 @@ export function CulturaCreatividad() {
             })}
           </ul>
 
-          <a href="https://www.instagram.com" target="_blank" rel="noreferrer" className={`${BOTON_NEGRO} text-base`}>
+          <a href={REDES.instagram} target="_blank" rel="noreferrer" className={`${BOTON_NEGRO} text-base`}>
             Entérate de cada sesión en Instagram
             <img src={iconoInstagram} alt="" width={20} height={20} className="size-5" />
           </a>

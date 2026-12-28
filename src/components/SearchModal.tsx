@@ -17,7 +17,7 @@ const frequentSearches = [
   'jstor'
 ];
 
-import { SITE_CONTENT } from '../constants/searchableContent';
+import { buscarEnSitio } from '../constants/searchableContent';
 
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -26,11 +26,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   const quickResults = useMemo(() => {
     if (query.trim().length < 2) return [];
-    const q = query.toLowerCase();
-    return SITE_CONTENT.filter(item => 
-      item.title.toLowerCase().includes(q) || 
-      item.description.toLowerCase().includes(q)
-    ).slice(0, 5);
+    return buscarEnSitio(query).slice(0, 5);
   }, [query]);
 
   useEffect(() => {

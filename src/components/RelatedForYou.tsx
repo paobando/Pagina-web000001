@@ -24,7 +24,7 @@ export default function RelatedForYou({ pillar, excludeEventId }: { pillar: Pill
           <span className="block text-xs font-bold text-brand-blue mb-1">Para leer</span>
           <span className="block font-bold text-brand-gray leading-snug group-hover/book:text-brand-blue transition-colors">{book.title}</span>
           <span className="block text-sm text-gray-600">{book.author}</span>
-          <span className="block text-xs text-gray-500 mt-1">{book.available ? 'Disponible' : 'Prestado'} · {book.location}</span>
+          <span className="block text-xs text-gray-500 mt-1">{book.floor ? `Piso ${book.floor} · ${book.callNumber}` : book.categoryLabel}</span>
         </div>
       </Link>
       {event && (

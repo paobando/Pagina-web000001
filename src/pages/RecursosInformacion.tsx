@@ -60,7 +60,8 @@ export function RecursosInformacion() {
   );
 }
 
-import { SITE_CONTENT } from '../constants/searchableContent';
+import { buscarEnSitio } from '../constants/searchableContent';
+import { urlBusqueda } from '../constants/enlaces';
 
 export function BuscarTodo() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -75,16 +76,7 @@ export function BuscarTodo() {
     }
   }, [qParam]);
 
-  const searchResults = useMemo(() => {
-    if (!query.trim()) return [];
-    const normalizedQuery = query.toLowerCase();
-    return SITE_CONTENT.filter(item => 
-      item.title.toLowerCase().includes(normalizedQuery) || 
-      item.description.toLowerCase().includes(normalizedQuery) ||
-      item.type.toLowerCase().includes(normalizedQuery) ||
-      item.source.toLowerCase().includes(normalizedQuery)
-    );
-  }, [query]);
+  const searchResults = useMemo(() => buscarEnSitio(query), [query]);
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -107,12 +99,13 @@ export function BuscarTodo() {
           <form onSubmit={handleSearch} className="relative mb-16">
             <input 
               type="text" 
+              aria-label="Buscar en el sitio de la biblioteca"
               placeholder="Ingresa una sección, servicio, recurso o palabra clave..."
               className="w-full h-16 md:h-20 pl-8 pr-20 text-xl border-2 border-brand-blue focus:outline-none focus:ring-4 focus:ring-brand-blue/10 bg-white"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
-            <button type="submit" className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-brand-blue text-white flex items-center justify-center rounded-sm hover:bg-brand-blue/90 transition-colors">
+            <button type="submit" aria-label="Buscar" className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-brand-blue text-white flex items-center justify-center rounded-sm hover:bg-brand-blue/90 transition-colors">
               <Search className="w-6 h-6" />
             </button>
           </form>
@@ -181,6 +174,21 @@ export function BuscarTodo() {
                   <div className="flex justify-between items-center mb-8 pb-4 border-b border-brand-border">
                      <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Encontramos {searchResults.length} resultados para "{query}"</span>
                   </div>
+
+                  {query.trim() && (
+                    <a
+                      href={urlBusqueda('todo', query)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group mb-8 flex items-center justify-between gap-4 bg-brand-blue p-6 text-white transition-colors hover:bg-black"
+                    >
+                      <span className="flex min-w-0 flex-col gap-1 leading-[1.3]">
+                        <span className="text-lg font-bold break-words">Buscar «{query.trim()}» en el catálogo</span>
+                        <span className="text-sm">Libros, artículos, revistas y bases de datos. Abre en otra pestaña.</span>
+                      </span>
+                      <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </a>
+                  )}
 
                   <div className="space-y-8">
                      {searchResults.length > 0 ? searchResults.map((result) => (

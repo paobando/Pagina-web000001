@@ -3,7 +3,7 @@ import { Calendar as CalendarIcon, Clock, MapPin, ArrowLeft, Share2, Printer, Be
 import { PageHeader } from '../components/UI';
 import { Link, useParams } from 'react-router-dom';
 import RelatedForYou from '../components/RelatedForYou';
-import { daysFromNow, WEEKDAYS, MONTHS_LONG, cap, type Pillar, ALL_AGENDA } from '../constants/agenda';
+import { daysFromNow, daysUntil, WEEKDAYS, MONTHS_LONG, cap, type Pillar, ALL_AGENDA } from '../constants/agenda';
 
 /** Fecha relativa a hoy, para que la agenda nunca se vea vieja. */
 function at(offset: number) {
@@ -12,12 +12,14 @@ function at(offset: number) {
 }
 
 export function relativeDay(offset: number) {
-  if (offset === 0) return 'Hoy';
-  if (offset === 1) return 'Mañana';
+  const faltan = daysUntil(offset);
+  if (faltan === 0) return 'Hoy';
+  if (faltan === 1) return 'Mañana';
+  if (faltan > 13) return 'Próximamente';
   const d = daysFromNow(offset);
   // Semana de lunes a domingo: si el día cae antes que hoy en la semana, ya es la próxima.
   const dow = (x: Date) => (x.getDay() + 6) % 7;
-  return offset < 7 && dow(d) > dow(new Date()) ? 'Esta semana' : 'Próxima semana';
+  return faltan < 7 && dow(d) > dow(new Date()) ? 'Esta semana' : 'Próxima semana';
 }
 
 export const PILLAR_LABEL: Record<Pillar, string> = { investigacion: 'Conocimiento', creatividad: 'Creatividad', cultura: 'Cultura' };

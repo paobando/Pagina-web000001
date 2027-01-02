@@ -25,10 +25,19 @@ import { elementoDeRuta, varsDeElemento } from './constants/territorio';
 import { motion, AnimatePresence } from 'motion/react';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) return;
+    // La página nueva entra después de la animación de salida: se espera a que exista el ancla (máx. 2 s).
+    let intentos = 0;
+    const espera = window.setInterval(() => {
+      const destino = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (destino) destino.scrollIntoView();
+      if (destino || ++intentos > 20) window.clearInterval(espera);
+    }, 100);
+    return () => window.clearInterval(espera);
+  }, [pathname, hash]);
   return null;
 }
 

@@ -3,6 +3,7 @@
 /* Fechas relativas a hoy para que el prototipo nunca se vea viejo.    */
 /* ------------------------------------------------------------------ */
 
+import { diasDeCierre, sabadoSinAtencion } from './horario';
 import { type Pilar, pisoDePilar } from './territorio';
 
 export type Pillar = Pilar;
@@ -12,13 +13,27 @@ export const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', '
 export const MONTHS_LONG = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 export const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
-/** Fecha a `offset` días de hoy; si cae domingo (biblioteca cerrada) pasa al lunes. */
+/**
+ * Fecha a `offset` días de hoy. Salta el cierre de vacaciones (constants/horario.ts) para que ningún
+ * evento de ejemplo caiga con el edificio cerrado; si cae domingo
+ * (o sábado en vacaciones) pasa al lunes.
+ */
 export function daysFromNow(offset: number) {
   const d = new Date();
   d.setHours(12, 0, 0, 0);
+  const hoy = new Date(d);
   d.setDate(d.getDate() + offset);
+  if (offset >= 0) d.setDate(d.getDate() + diasDeCierre(hoy, d));
+  if (offset >= 0 && sabadoSinAtencion(d)) d.setDate(d.getDate() + 2);
   if (offset >= 0 && d.getDay() === 0) d.setDate(d.getDate() + 1);
   return d;
+}
+
+/** Días reales que faltan para `daysFromNow(offset)`: más que `offset` si en medio hay un cierre. */
+export function daysUntil(offset: number) {
+  const hoy = new Date();
+  hoy.setHours(12, 0, 0, 0);
+  return Math.round((daysFromNow(offset).getTime() - hoy.getTime()) / 86_400_000);
 }
 
 // Horario numérico (24 h). 0 = domingo.
@@ -205,13 +220,17 @@ const withPlace = (e: AgendaEvent): WeekEvent => {
 /** Todos los eventos, ordenados por fecha, con su lugar ("Piso 1 · Hall central"). */
 export const ALL_AGENDA: WeekEvent[] = [...EVENTS].sort((a, b) => a.offset - b.offset || a.id - b.id).map(withPlace);
 /** Lo que pasa en los próximos 7 días (lo que cuenta "Ver las N actividades de la semana"). */
-const THIS_WEEK = ALL_AGENDA.filter((e) => e.offset <= 6);
+const THIS_WEEK = ALL_AGENDA.filter((e) => e.offset <= 6 && daysUntil(e.offset) <= 7);
 export const WEEK_COUNT = THIS_WEEK.length;
 /** Inicio: el destacado (club de lectura, abierto a todos) primero y luego lo más próximo. */
-export const WEEK_EVENTS: WeekEvent[] = [
-  ...THIS_WEEK.filter((e) => e.id === 2),
-  ...THIS_WEEK.filter((e) => e.id !== 2 && !e.ongoing),
+const destacadoPrimero = (lista: WeekEvent[]) => [
+  ...lista.filter((e) => e.id === 2),
+  ...lista.filter((e) => e.id !== 2 && !e.ongoing),
 ];
+/** Vacío en vacaciones o cuando no hay actividades cerca: Inicio muestra entonces otro panel. */
+export const WEEK_EVENTS: WeekEvent[] = destacadoPrimero(THIS_WEEK);
+/** Los eventos de ejemplo sin mirar la fecha: solo para la vista previa `?estado=eventos` de Inicio. */
+export const SAMPLE_WEEK: WeekEvent[] = destacadoPrimero(ALL_AGENDA.filter((e) => e.offset <= 6));
 export const eventById = (id: number) => ALL_AGENDA.find((e) => e.id === id);
 
 /** "Miércoles 2 · 10:00 a.m." */

@@ -1,15 +1,18 @@
 import React from 'react';
 import { Search, Book, Database, FileText, ArrowRight, Newspaper, GraduationCap, ChevronDown, DoorOpen, Laptop, ExternalLink, Quote, Music, CalendarDays, Film } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { SectionReveal } from '../components/UI';
 import BookSlider, { BookCover, findBook } from '../components/BookSlider';
 import PisosExplorer from '../components/PisosExplorer';
+import { PanelSinEventos, PanelVacaciones } from '../components/SemanaSinEventos';
 import { NOTICIAS, fechaNoticia } from '../constants/noticias';
 import { abrirBusqueda, urlBusqueda, type FuenteBusqueda } from '../constants/enlaces';
-import { type Pillar, WEEKDAYS, MONTHS, cap, daysFromNow, WEEK_EVENTS, WEEK_COUNT } from '../constants/agenda';
+import { type Pillar, WEEKDAYS, MONTHS, cap, daysFromNow, WEEK_EVENTS, WEEK_COUNT, SAMPLE_WEEK } from '../constants/agenda';
+import { RUTA_HORARIO_VACACIONES, vacacionesEn } from '../constants/horario';
 
 // Identidad "Biblioteca · Territorio de saberes" (trazos extraídos del documento de marca)
+import ilustracionTerritorio from '../assets/territorio/territorio.svg';
 import simboloTierra from '../assets/territorio/simbolo-tierra.svg';
 import simboloFuego from '../assets/territorio/simbolo-fuego.svg';
 import simboloAgua from '../assets/territorio/simbolo-agua.svg';
@@ -66,6 +69,16 @@ const ARTICLE = {
   note: 'Investigación en gestión y economía hecha aquí, para leer en línea en 10 minutos.', path: 'https://www.icesi.edu.co/revistas/index.php/estudios_gerenciales/es/issue/archive',
 };
 
+/** Con el edificio cerrado solo se recomienda lo que se puede abrir desde casa (recursos reales de la Biblioteca). */
+const DESDE_CASA: { kind: RecoKind; tipo?: string; title: string; meta: string; note: string; path: string; bar: string; color: string }[] = [
+  { kind: 'escuchar', tipo: 'Conciertos', title: 'Medici.tv', meta: 'Música clásica, ópera y danza en video', note: 'Entra por Bases de datos con tu usuario.', path: '/noticia/2', bar: 'bg-tierra', color: '#1F7A45' },
+  { kind: 'ver', title: MOVIES[0].title, meta: MOVIES[0].meta, note: 'Recomienda el Club de cine · en YouTube', path: MOVIES[0].path, bar: 'bg-[#B4B8F0]', color: MOVIES[0].accent },
+  { kind: 'articulo', title: ARTICLE.title, meta: ARTICLE.source, note: ARTICLE.by, path: ARTICLE.path, bar: 'bg-brand-yellow', color: '#27272A' },
+  { kind: 'escuchar', tipo: 'Música', title: MUSIC.title, meta: MUSIC.artist, note: 'En Spotify', path: MUSIC.path, bar: 'bg-tierra', color: MUSIC.color },
+  { kind: 'articulo', tipo: 'Tendencias', title: 'WGSN: las tendencias del consumo', meta: 'Diseño, mercadeo, comunicación e innovación', note: 'Entra por Bases de datos con tu usuario.', path: '/noticia/1', bar: 'bg-brand-yellow', color: '#27272A' },
+];
+const RECO_ICON = { ir: CalendarDays, leer: Book, ver: Film, escuchar: Music, articulo: FileText };
+
 /** Cada pilar vive en un piso; su color viene del elemento de ese piso. */
 const PILLARS: Record<Pillar, { label: string; bar: string; dot: string; chipDark: string; symbol: string }> = {
   investigacion: { label: 'Conocimiento', bar: 'bg-aire', dot: 'bg-aire ring-1 ring-black/20', chipDark: 'bg-aire/15 text-aire', symbol: simboloAire },
@@ -113,15 +126,15 @@ function Eyebrow({ n, children, dark = false, className = '' }: { n?: string; ch
 }
 
 /** Una fila de recomendado: miniatura + tipo + título + quién lo recomienda. */
-function RecoRow({ to, kind, title, meta, note, bar, children }: { to: string; kind: RecoKind; title: string; meta: string; note: string; bar: string; children: React.ReactNode }) {
-  const Icon = { ir: CalendarDays, leer: Book, ver: Film, escuchar: Music, articulo: FileText }[kind];
+function RecoRow({ to, kind, tipo = RECO_LABEL[kind], title, meta, note, bar, children }: { to: string; kind: RecoKind; tipo?: string; title: string; meta: string; note: string; bar: string; children: React.ReactNode }) {
+  const Icon = RECO_ICON[kind];
   const clase = 'group relative flex items-center gap-4 border border-white/25 hover:border-black hover:bg-black p-3.5 transition-colors';
   const contenido = (
     <>
       <span className={`absolute left-0 inset-y-0 w-1 ${bar}`} aria-hidden="true" />
       <span className="shrink-0 flex items-center justify-center w-14">{children}</span>
       <span className="flex flex-col gap-0.5 min-w-0">
-        <span className="flex items-center gap-1.5 text-xs font-bold text-white/85"><Icon className="w-3.5 h-3.5" aria-hidden="true" />{RECO_LABEL[kind]}</span>
+        <span className="flex items-center gap-1.5 text-xs font-bold text-white/85"><Icon className="w-3.5 h-3.5" aria-hidden="true" />{tipo}</span>
         <span className="text-base font-bold leading-snug group-hover:text-brand-yellow transition-colors">{title}</span>
         <span className="text-sm text-white/90 truncate">{meta}</span>
         <span className="text-xs text-white/80 truncate">{note}</span>
@@ -165,19 +178,42 @@ export default function Inicio() {
   // Noticias: misma fuente que Noticias y novedades y el detalle (constants/noticias.ts)
   const news = NOTICIAS.slice(0, 3);
 
-  const [featured, ...rest] = WEEK_EVENTS;
-  const nextEvent = rest[0];
-  const nextDate = daysFromNow(nextEvent.offset);
+  // "Esta semana" cambia sola según la fecha: con eventos, sin eventos o en vacaciones.
+  // `?estado=eventos|sin-eventos|vacaciones` fuerza una versión para poder revisarlas todas.
+  const estadoForzado = useSearchParams()[0].get('estado');
+  const vacaciones =
+    estadoForzado === 'eventos' || estadoForzado === 'sin-eventos'
+      ? null
+      : (vacacionesEn(new Date()) ?? (estadoForzado === 'vacaciones' ? vacacionesEn(new Date(2026, 11, 29, 12)) : null));
+  // Con el edificio cerrado manda el horario, y todo lo recomendado se abre desde casa.
+  const desdeCasa = !!vacaciones?.edificioCerrado;
+  const weekEvents =
+    estadoForzado === 'eventos' ? SAMPLE_WEEK : estadoForzado === 'sin-eventos' || estadoForzado === 'vacaciones' || desdeCasa ? [] : WEEK_EVENTS;
+  const [featured, nextEvent] = weekEvents;
+  const nextDate = nextEvent && daysFromNow(nextEvent.offset);
+  const weekCount = estadoForzado === 'eventos' ? SAMPLE_WEEK.length : WEEK_COUNT;
   const book = findBook('La hipótesis del amor')!;
   const [recoFilter, setRecoFilter] = React.useState<RecoKind | 'todo'>('todo');
   const show = (k: RecoKind) => recoFilter === 'todo' || recoFilter === k;
-  const featuredDate = daysFromNow(featured.offset);
+  const featuredDate = featured && daysFromNow(featured.offset);
+  const recoFilters = RECO_FILTERS.filter((f) => f.id === 'todo' || (f.id === 'ir' ? !!nextEvent : !desdeCasa || DESDE_CASA.some((r) => r.kind === f.id)));
+  // La película del cineforo solo se recomienda si el cineforo está en la agenda de la semana.
+  const movies = featured ? MOVIES : MOVIES.filter((m) => !m.path.startsWith('/agenda'));
 
   return (
     <div className="flex flex-col">
       {/* 01 · Portada — Biblioteca · Territorio de saberes */}
       <section className="relative bg-white border-b border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-16">
+        <div className="relative max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-16">
+          {/* El territorio completo: ballena, árbol, colibrí y persona. Solo donde sobra espacio, para no bajar el buscador en móvil. */}
+          <motion.img
+            src={ilustracionTerritorio}
+            alt=""
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            className="hidden lg:block absolute right-8 inset-y-0 my-auto h-[92%] w-auto max-w-[34%] object-contain pointer-events-none"
+          />
           <div className="max-w-3xl relative z-10">
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm md:text-base text-brand-gray mb-4">
               <span className="font-bold text-agua">Biblioteca</span>
@@ -314,17 +350,30 @@ export default function Inicio() {
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <Eyebrow dark>Esta semana</Eyebrow>
-              <h2 className="section-title !text-white">Algo para ir, leer, ver <span className="text-brand-yellow">o escuchar</span></h2>
+              <Eyebrow dark>{!featured && vacaciones ? 'En vacaciones' : 'Esta semana'}</Eyebrow>
+              <h2 className="section-title !text-white">
+                {featured ? <>Algo para ir, leer, ver </> : desdeCasa ? <>Explora la Biblioteca </> : <>Algo para leer, ver </>}
+                <span className="text-brand-yellow">{desdeCasa ? 'desde casa' : 'o escuchar'}</span>
+              </h2>
             </div>
-            <Link to="/agenda" className="shrink-0 inline-flex items-center gap-1 text-base text-white hover:text-brand-yellow transition-colors">
-              Ver las {WEEK_COUNT} actividades de la semana <ArrowRight className="w-[18px] h-[18px]" />
-            </Link>
+            {featured && (
+              <div className="shrink-0 flex flex-col md:items-end gap-1">
+                {vacaciones && (
+                  <Link to={RUTA_HORARIO_VACACIONES} className="inline-flex items-center gap-1 text-base font-bold text-brand-yellow hover:text-white transition-colors">
+                    Consulta el horario de vacaciones <ArrowRight className="w-[18px] h-[18px]" />
+                  </Link>
+                )}
+                <Link to="/agenda" className="inline-flex items-center gap-1 text-base text-white hover:text-brand-yellow transition-colors">
+                  {weekCount === 1 ? 'Ver la actividad de la semana' : `Ver las ${weekCount} actividades de la semana`} <ArrowRight className="w-[18px] h-[18px]" />
+                </Link>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Destacado */}
-            <Link to={`/agenda/evento/${featured.id}`} className="group lg:col-span-7 relative flex flex-col gap-6 border border-white/25 hover:border-black hover:bg-black p-6 md:p-10 transition-colors">
+            {/* Destacado: un evento, el horario de vacaciones o planes sin fecha */}
+            {!featured && (vacaciones ? <PanelVacaciones vacaciones={vacaciones} /> : <PanelSinEventos />)}
+            {featured && <Link to={`/agenda/evento/${featured.id}`} className="group lg:col-span-7 relative flex flex-col gap-6 border border-white/25 hover:border-black hover:bg-black p-6 md:p-10 transition-colors">
               <span className={`absolute top-0 inset-x-0 h-1 ${FLOOR_BAR_ON_BLUE[featured.pillar]}`} aria-hidden="true" />
               <span className="flex items-center justify-between gap-3">
                 <span className="chip bg-brand-yellow text-black font-bold">Abierto a todos</span>
@@ -347,12 +396,12 @@ export default function Inicio() {
               <span className="self-start mt-auto inline-flex items-center gap-1 h-10 px-4 bg-white text-black text-sm font-bold group-hover:bg-brand-yellow transition-colors">
                 Quiero ir <ArrowRight className="w-4 h-4" />
               </span>
-            </Link>
+            </Link>}
 
             {/* Recomendados mezclados */}
             <div className="lg:col-span-5 flex flex-col gap-4">
               <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filtrar recomendados">
-                {RECO_FILTERS.map((f) => (
+                {recoFilters.map((f) => (
                   <button
                     key={f.id}
                     type="button"
@@ -365,7 +414,19 @@ export default function Inicio() {
                 ))}
               </div>
               <ul className="flex flex-col gap-2.5">
-                {show('ir') && (
+                {desdeCasa && DESDE_CASA.filter((r) => show(r.kind)).map((r, i) => {
+                  const Icono = RECO_ICON[r.kind];
+                  return (
+                    <li key={r.title} className={recoFilter === 'todo' && i > 2 ? 'hidden md:block' : undefined}>
+                      <RecoRow to={r.path} kind={r.kind} tipo={r.tipo} title={r.title} meta={r.meta} note={r.note} bar={r.bar}>
+                        <span className="w-14 h-14 flex items-center justify-center border border-white/25" style={{ backgroundColor: r.color }} aria-hidden="true">
+                          <Icono className="w-6 h-6 text-white" strokeWidth={1.75} />
+                        </span>
+                      </RecoRow>
+                    </li>
+                  );
+                })}
+                {nextEvent && show('ir') && (
                   <li>
                     <RecoRow to={`/agenda/evento/${nextEvent.id}`} kind="ir" title={nextEvent.fullTitle} meta={`${cap(WEEKDAYS[nextDate.getDay()])} ${nextDate.getDate()} · ${nextEvent.time}`} note={nextEvent.place} bar={FLOOR_BAR_ON_BLUE[nextEvent.pillar]}>
                       <span className="w-14 h-14 flex flex-col items-center justify-center border border-white/25">
@@ -375,14 +436,14 @@ export default function Inicio() {
                     </RecoRow>
                   </li>
                 )}
-                {show('leer') && (
+                {!desdeCasa && show('leer') && (
                   <li>
                     <RecoRow to={urlBusqueda('todo', `${book.title} ${book.author}`)} kind="leer" title={book.title} meta={book.author} note={`Novedad en ${book.categoryLabel}`} bar="bg-brand-yellow">
                       <span className="block w-10 [&>div]:mb-0 [&>div]:shadow-none"><BookCover book={book} /></span>
                     </RecoRow>
                   </li>
                 )}
-                {show('ver') && (recoFilter === 'ver' ? MOVIES : [MOVIES[0]]).map((movie) => (
+                {!desdeCasa && show('ver') && (recoFilter === 'ver' ? movies : [movies[0]]).map((movie) => (
                   <li key={movie.title}>
                     <RecoRow to={movie.path} kind="ver" title={movie.title} meta={movie.meta} note={movie.note} bar="bg-[#B4B8F0]">
                       <span className="w-14 h-14 flex items-center justify-center border border-white/25 relative overflow-hidden" style={{ backgroundColor: movie.accent }} aria-hidden="true">
@@ -393,7 +454,7 @@ export default function Inicio() {
                     </RecoRow>
                   </li>
                 ))}
-                {show('escuchar') && (
+                {!desdeCasa && show('escuchar') && (
                   <li className={recoFilter === 'todo' ? 'hidden md:block' : undefined}>
                     <RecoRow to={MUSIC.path} kind="escuchar" title={MUSIC.title} meta={MUSIC.artist} note={MUSIC.by} bar="bg-tierra">
                       <span className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: `radial-gradient(circle, ${MUSIC.color} 0 30%, #111 31% 100%)` }} aria-hidden="true">
@@ -402,7 +463,7 @@ export default function Inicio() {
                     </RecoRow>
                   </li>
                 )}
-                {show('articulo') && (
+                {!desdeCasa && show('articulo') && (
                   <li className={recoFilter === 'todo' ? 'hidden md:block' : undefined}>
                     <RecoRow to={ARTICLE.path} kind="articulo" title={ARTICLE.title} meta={ARTICLE.source} note={ARTICLE.by} bar="bg-[#B4B8F0]">
                       <span className="w-14 h-14 flex items-center justify-center bg-white text-black"><FileText className="w-6 h-6" /></span>
